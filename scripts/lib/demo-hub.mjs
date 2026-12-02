@@ -127,10 +127,11 @@ export function checkDemoHub(hub, catalog) {
     if (d.catalog && d.catalog !== d.code) fail(`${d.path}: catalog code differs from the demo code`);
   }
   if (!/^https:\/\/\S+$/.test(hub.production?.page || "") || !/^\d{4}-\d{2}-\d{2}$/.test(hub.production?.checkedAt || "") || !hub.production?.checkedAtTh) fail("production: page, checkedAt and checkedAtTh");
+  // registry_dataset_id as R01_DATASETS writes it: lower case words joined by _ or - (research.TH.local-administrative-organizations, 2026-12-02)
   const registryIds = new Set();
   for (const d of hub.demos) {
     if (!("registryId" in d) || !("production" in d)) fail(`${d.path}: registryId and production are required (null when absent)`);
-    if (d.registryId !== null && (!/^research\.TH\.[a-z_]+$/.test(d.registryId) || registryIds.has(d.registryId))) fail(`${d.path}: bad or repeated registryId ${d.registryId}`);
+    if (d.registryId !== null && (!/^research\.TH\.[a-z][a-z_-]*$/.test(d.registryId) || registryIds.has(d.registryId))) fail(`${d.path}: bad or repeated registryId ${d.registryId}`);
     if (d.registryId) registryIds.add(d.registryId);
     if (d.production !== null && d.production !== d.code) fail(`${d.path}: production must be null or the demo's own code`);
     if (d.catalog && !d.production) fail(`${d.path}: a catalog page needs a production code`);
