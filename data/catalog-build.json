@@ -55,7 +55,7 @@
     "scripts/lib/route-language.mjs": "4bcf9ab1d087c8f1982f838b2a6aaa9e08a8cb2c67867bdde210b49ef10466df",
     "scripts/lib/catalog-qr.mjs": "5262dde65a1e06b2bc501d4cc398d7092c8e406c1ddf0b56477abaefc92e3e21",
     "scripts/build-catalog.mjs": "c3b9e28352301dedb45bb890ae5e47c3284e7e8dd34375f9b64b8d564e54feac",
-    "src/demo-hub.json": "6db521c7865a19a9c0b4d0bd9ea9a6610aaa81e5d18de0a1ed825dd27fe547d8",
+    "src/demo-hub.json": "4a28b8b41a6785ba3bfed272be5fcd67c856b01936589e9fdc1c9de603c7c366",
     "src/runtime/demo-hub.js": "13aa9367cb56a7c7027bdfea4cce11ea17aea41dfc92f3f6f70b1ab4b8023fbc",
     "src/styles/demo-hub.css": "3396e9fadae35804e053f90ffa3fe470eca0b5da256fe6f8be7a1fc503770633",
     "scripts/lib/demo-hub.mjs": "24326b2d982393a9c2ddc3bd8603481a675c8a6898c72d0b8103b052840db2d4",
@@ -293,13 +293,13 @@
     "en/datasets/disaster-historical-impacts/index.html": "fcda26502ed650c4e9e819696caf8ac25d9b2307340ed6e1860eadb2efe90a8f",
     "en/datasets/events-hat-yai-flood-2025-11/index.html": "6631fa1e00acc17cc0711b7db613b273eb87c614b5205d3773a074937d4cf1ca",
     "en/datasets/events-quake-building-inspection/index.html": "2a4a9db5c600873d87c4794e7aa5688b0eb431174a685cc1be33f9adef2d518b",
-    "demos/index.html": "76673ff17f5e52edd893dc2c6fde51c353a5876ad6610ad10a8627de6305916b",
-    "en/demos/index.html": "fc1bfff557cdb05c00fe06e335dfd5b0f96ddc88bf862df1ad86955b9b63d5dd",
-    "demos/demos.json": "1758157ab8654b7178435c247a7b021c1289678a16d023322386398bba94f714",
-    "demos/llms.txt": "3228a4544db89d581f876a1ae79223236652a4d479fb643e71bfba051ac5e6fe",
+    "demos/index.html": "6a3ab1fff1d1ccb156a1e9441ebd058007b2f1e64486e79fae1484679c038576",
+    "en/demos/index.html": "af059fbdc50eb043201b26e574618411a93621542a4f7b6b02d17604f518d848",
+    "demos/demos.json": "18ac9df459fd7e8b573e6163042af904d7369c4114ffc944161f5871d7f63897",
+    "demos/llms.txt": "224c0de8003321b40bda771a491c48a9d7c5b08e6797136cf38fd8d2969188e0",
     "sitemap.xml": "c6410b3a5e7cd9a5aa3e2952834e05bf5b311a1a05a1a93254724f7ccc420bc4",
     "robots.txt": "cfb45d8b72d1d6391a6846917e35f40f8480ab6ef2c898ddb4ec1fd39eab7753",
-    "llms.txt": "9d1729d3a61718da2f3bcd758afc72c7227d4c1ee82a19a15eee5a5d58efa0a2"
+    "llms.txt": "08b6dd4394f3dca21d5ab8120fd827bca506413fb66c06568a11d8e4f6aeb891"
   },
   "counts": {
     "publicRecords": 43,
