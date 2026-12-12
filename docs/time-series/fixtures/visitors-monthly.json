@@ -1,0 +1,321 @@
+{
+ "schema": "citymeter-trend/1",
+ "measure": {
+  "id": "visitors",
+  "th": "ผู้เยี่ยมเยือน",
+  "en": "Visitors",
+  "unit": "คน-ครั้ง",
+  "unitEn": "visits",
+  "denominator": null,
+  "kind": "S1",
+  "additive": true
+ },
+ "source": {
+  "name": "กระทรวงการท่องเที่ยวและกีฬา · ผู้เยี่ยมเยือนและการพักแรม (ผ่าน CityMETER · Administrative Area)",
+  "file": "montri-th/administrativearea@a666ffb:data/provinces-data.json",
+  "retrievedAt": "2026-12-12T11:52+07:00",
+  "sha256": "36f52a96186b8524ab7d2c9a3aed12ef09b36531fe5353ba323ea2beda2b306d",
+  "rights": "CC Attribution ตามแค็ตตาล็อกของกระทรวงการท่องเที่ยวและกีฬา"
+ },
+ "time": {
+  "mode": "MONTH",
+  "grain": "month",
+  "start": "2024-11",
+  "end": "2026-11",
+  "preliminaryFrom": "2026-04",
+  "calendar": "gregorian"
+ },
+ "boundary": {
+  "level": "province",
+  "version": "CityMETER production base · 77 จังหวัด"
+ },
+ "segments": [
+  {
+   "id": "mots-month",
+   "from": "2024-11",
+   "to": "2026-11",
+   "definition": "ผู้เยี่ยมเยือนรายเดือนตามนิยามของกระทรวงการท่องเที่ยวและกีฬา คนไทยและต่างชาติรวมกัน"
+  }
+ ],
+ "areas": {
+  "TH": [
+   [
+    "2024-11",
+    30245279,
+    "measured"
+   ],
+   [
+    "2024-12",
+    33899719,
+    "measured"
+   ],
+   [
+    "2025-01",
+    31562465,
+    "measured"
+   ],
+   [
+    "2025-02",
+    29754488,
+    "measured"
+   ],
+   [
+    "2025-03",
+    30077158,
+    "measured"
+   ],
+   [
+    "2025-04",
+    31318587,
+    "measured"
+   ],
+   [
+    "2025-05",
+    29905356,
+    "measured"
+   ],
+   [
+    "2025-06",
+    28193992,
+    "measured"
+   ],
+   [
+    "2025-07",
+    28346010,
+    "measured"
+   ],
+   [
+    "2025-08",
+    28445499,
+    "measured"
+   ],
+   [
+    "2025-09",
+    27247049,
+    "measured"
+   ],
+   [
+    "2025-10",
+    29595503,
+    "measured"
+   ],
+   [
+    "2025-11",
+    30051886,
+    "measured"
+   ],
+   [
+    "2025-12",
+    34009684,
+    "measured"
+   ],
+   [
+    "2026-01",
+    32363632,
+    "measured"
+   ],
+   [
+    "2026-02",
+    31342700,
+    "measured"
+   ],
+   [
+    "2026-03",
+    29667733,
+    "measured"
+   ],
+   [
+    "2026-04",
+    31430496,
+    "measured"
+   ],
+   [
+    "2026-05",
+    30261943,
+    "measured"
+   ],
+   [
+    "2026-06",
+    28263117,
+    "measured"
+   ],
+   [
+    "2026-07",
+    29297852,
+    "measured"
+   ],
+   [
+    "2026-08",
+    28650552,
+    "measured"
+   ],
+   [
+    "2026-09",
+    26824277,
+    "measured"
+   ],
+   [
+    "2026-10",
+    29428987,
+    "measured"
+   ],
+   [
+    "2026-11",
+    null,
+    "not_yet"
+   ]
+  ],
+  "BKK": [
+   [
+    "2024-11",
+    4990842,
+    "measured"
+   ],
+   [
+    "2024-12",
+    5705200,
+    "measured"
+   ],
+   [
+    "2025-01",
+    4788549,
+    "measured"
+   ],
+   [
+    "2025-02",
+    4660225,
+    "measured"
+   ],
+   [
+    "2025-03",
+    4645416,
+    "measured"
+   ],
+   [
+    "2025-04",
+    4300436,
+    "measured"
+   ],
+   [
+    "2025-05",
+    4406680,
+    "measured"
+   ],
+   [
+    "2025-06",
+    4177945,
+    "measured"
+   ],
+   [
+    "2025-07",
+    4596034,
+    "measured"
+   ],
+   [
+    "2025-08",
+    4731637,
+    "measured"
+   ],
+   [
+    "2025-09",
+    4574251,
+    "measured"
+   ],
+   [
+    "2025-10",
+    5256980,
+    "measured"
+   ],
+   [
+    "2025-11",
+    5101509,
+    "measured"
+   ],
+   [
+    "2025-12",
+    5700977,
+    "measured"
+   ],
+   [
+    "2026-01",
+    4804054,
+    "measured"
+   ],
+   [
+    "2026-02",
+    4979158,
+    "measured"
+   ],
+   [
+    "2026-03",
+    5003513,
+    "measured"
+   ],
+   [
+    "2026-04",
+    4294250,
+    "measured"
+   ],
+   [
+    "2026-05",
+    4536642,
+    "measured"
+   ],
+   [
+    "2026-06",
+    4246420,
+    "measured"
+   ],
+   [
+    "2026-07",
+    4625344,
+    "measured"
+   ],
+   [
+    "2026-08",
+    4658711,
+    "measured"
+   ],
+   [
+    "2026-09",
+    4266238,
+    "measured"
+   ],
+   [
+    "2026-10",
+    5070255,
+    "measured"
+   ],
+   [
+    "2026-11",
+    null,
+    "not_yet"
+   ]
+  ]
+ },
+ "parents": {
+  "BKK": "TH"
+ },
+ "display": {
+  "chart": "line",
+  "transform": "none",
+  "scale": "landometer-series-10-v8",
+  "question": "ผู้เยี่ยมเยือนกรุงเทพฯ ใน 12 เดือนล่าสุดเพิ่มหรือลดจาก 12 เดือนก่อนหน้า",
+  "questionEn": "Did visits to Bangkok in the latest 12 months rise or fall against the 12 before",
+  "table": true
+ },
+ "direction": {
+  "rule": "monthly-12v12",
+  "flatPct": 2,
+  "minMeasured": 22,
+  "consistency": [
+   80,
+   60
+  ]
+ },
+ "notes": [
+  "เม.ย.–ต.ค. 2569 เป็นตัวเลขเบื้องต้นของแหล่ง",
+  "พ.ย. 2569 แหล่งยังไม่เผยแพร่ ณ วันที่อ่าน จึงเป็น not_yet ไม่ใช่ศูนย์",
+  "TH คือผลรวม 77 จังหวัดของแหล่งเดียวกัน (คน-ครั้ง บวกข้ามจังหวัดได้)"
+ ]
+}
