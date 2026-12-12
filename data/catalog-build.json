@@ -54,7 +54,7 @@
     "scripts/lib/preview-contract.mjs": "2be6afa92e3cca4fb26b3568e24c4948f6acd21eebbeb3420901d05dd5fd8b34",
     "scripts/lib/route-language.mjs": "4bcf9ab1d087c8f1982f838b2a6aaa9e08a8cb2c67867bdde210b49ef10466df",
     "scripts/lib/catalog-qr.mjs": "5262dde65a1e06b2bc501d4cc398d7092c8e406c1ddf0b56477abaefc92e3e21",
-    "scripts/build-catalog.mjs": "c3b9e28352301dedb45bb890ae5e47c3284e7e8dd34375f9b64b8d564e54feac",
+    "scripts/build-catalog.mjs": "646c3e4c3a8e4169e071f9178876c8d6464e86c819d41b4c4ab4977dba2de1e8",
     "src/demo-hub.json": "8193dcefc364615dad0fd5a9ff3531189ddcf5355b3cdcbc83f958691966744a",
     "src/runtime/demo-hub.js": "13aa9367cb56a7c7027bdfea4cce11ea17aea41dfc92f3f6f70b1ab4b8023fbc",
     "src/styles/demo-hub.css": "3396e9fadae35804e053f90ffa3fe470eca0b5da256fe6f8be7a1fc503770633",
@@ -299,7 +299,7 @@
     "demos/llms.txt": "891ff0594d8a9f0d109cfa13255a6fdef68c03225cd8edbb0c2006bab2d9b8f0",
     "sitemap.xml": "c6410b3a5e7cd9a5aa3e2952834e05bf5b311a1a05a1a93254724f7ccc420bc4",
     "robots.txt": "cfb45d8b72d1d6391a6846917e35f40f8480ab6ef2c898ddb4ec1fd39eab7753",
-    "llms.txt": "65bbd4233a7fafddf91a9e01c12077ecb00a17b8b15b68012cf582a770b3fd8e"
+    "llms.txt": "7c8de0f76d6813830ea2c2ee5fefbdb212ceda3ee37c4aee794771993da508cb"
   },
   "counts": {
     "publicRecords": 43,
