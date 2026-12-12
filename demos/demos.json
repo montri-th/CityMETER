@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "readAt": "2026-12-09",
+  "readAt": "2026-12-12",
   "robots": "noindex, nofollow",
   "pages": {
     "th": "https://montri-th.github.io/CityMETER/demos/",
@@ -8,9 +8,9 @@
   },
   "shell": {
     "name": "citymeter-shell",
-    "version": "0.6.9",
+    "version": "0.6.10",
     "list": "js/shell/datasets.js",
-    "sha256": "f7d1003f53e1e8127ef9b092f1f4d4469f5974f7d21a9f3fbe837f5d2ac1532b",
+    "sha256": "4c25b6bf3837a0f563a07c4684821719ea13ea920cab11439c5a6d85b711ec3a",
     "demos": 22
   },
   "registry": {
@@ -34,7 +34,7 @@
     "method": "each demo code opened as https://landometer.com/v3/citymeter?d=<code>: HTTP 200 with that dataset's own page title means production carries it; 404 means it does not yet. industrialEstate, cameraShops, luxuryBrands, pharmacy and transit answered 404; Commercial District, Fitness, University and Administrative Area write no code, and commercialDistrict, fitness, university and administrativeArea answered 404 too. road answers 301 to ?d=roadDna since (on 2026-12-04 it answered 200 with the page title of Road DNA, “รูปแบบโครงข่ายถนน”, by its prefix): production has no road dataset of its own. opticalShops answered 404 (2026-12-09). tourism answered 200 with the page title of the tourism dataset (“ความต้องการท่องเที่ยว: จำนวนนักท่องเที่ยวและค่าใช้จ่าย”); every other code answered 200 with its own dataset's page title, as on 2026-11-25, 2026-11-27 and 2026-12-04."
   },
   "sources": {
-    "list": "citymeter-shell 0.6.9 js/shell/datasets.js, the dataset picker in every demo header: path, name and group; every demo on 0.6.9 since 2026-12-09 (0.6.9 adds Optical Shops to 0.6.8's list; 0.6.8 added Road to 0.6.7's list; 0.6.7 added Administrative Area to 0.6.6's list; 0.6.6 added Tourism to 0.6.5's list; 0.6.5 changed only js/shell/header.js — the language link no longer writes its words again as it is pressed, so EN can be clicked in Safari — and kept 0.6.4's list, which marks Shopping Center as a demo with English on 0.6.3's list, which added Housing Estate)",
+    "list": "citymeter-shell 0.6.10 js/shell/datasets.js, the dataset picker in every demo header: path, name and group; every demo on 0.6.10 since 2026-12-12 (0.6.10 renames Tourism Tourist Destination, path touristdestination, owner 2026-12-12; 0.6.9 added Optical Shops to 0.6.8's list; 0.6.8 added Road to 0.6.7's list; 0.6.7 added Administrative Area to 0.6.6's list; 0.6.6 added Tourism to 0.6.5's list; 0.6.5 changed only js/shell/header.js — the language link no longer writes its words again as it is pressed, so EN can be clicked in Safari — and kept 0.6.4's list, which marks Shopping Center as a demo with English on 0.6.3's list, which added Housing Estate)",
     "groups": "dataset registry R01_DATASETS (dataset_group, demo_web_url), read 2026-11-18: the seventeen demos read the same groups as on 2026-11-16 (Hospital and School are Living since the owner's decision of 2026-11-12, registry change CHANGE-LIVING-HEALTH-EDUCATION-20261112-01; Location in the reading of 2026-11-08; University, research.TH.university, is Living and has a demo since 2026-11-12); Commercial District has its row since (research.TH.commercialdistrict, Location, as the owner asked on 2026-11-16); Housing Estate (research.TH.housing_estate) is Land and has a demo since 2026-11-18; read again 2026-11-25: all eighteen demos have the same groups; read again 2026-11-27: the eighteen demos have the same groups, and Tourism (research.TH.tourism_supply) is Location (group basis owner_confirmed_tourism_supply_location_2026-11-27) and has a demo since 2026-11-27; read again 2026-12-02: the nineteen demos have the same groups, and Administrative Area (research.TH.local-administrative-organizations, row 43) has no dataset_group yet: it is Location by the owner's answer of 2026-12-02 and has a demo since 2026-12-02; read again 2026-12-04: the twenty demos have the same groups (Administrative Area's row still has no dataset_group), and Road (research.TH.road, row 36) is Living with group review status proposed (group basis adapted_transport_infrastructure_grouping_research) and has a demo since 2026-12-04; the owner confirmed Living the same evening (VERBATIM: “ยืนยันเลย”) and the row now reads group review status reviewed (group basis owner_confirmed_road_living_2026-12-04) with demo_web_url https://montri-th.github.io/road/ (registry change CHANGE-ROAD-DEMO-LIVING-20261204-01, read back 2026-12-04); read again 2026-12-09: the twenty-one demos have the same groups (Administrative Area's row still has no dataset_group), and Optical Shops (research.TH.optical, row 9) is Location (group review status classified, group basis known_exact_industry_alias) and has a demo since 2026-12-09",
     "codes": "each demo's address code d, the production ?d= code (owner 2026-11-08); a demo whose dataset production does not carry yet writes its own code (Industrial Estate, Camera Shops, Luxury Brands, Pharmacy, Transit) or none (Commercial District, Fitness, University); `production` holds the code only where production carries it, checked 2026-11-25 (`production` above); Housing Estate writes estate, the production estate layer; Tourism writes tourism, the production tourism layer (product_dataset_id is still empty in the registry read 2026-11-27); Administrative Area writes none (the registry row has no product_dataset_id, read 2026-12-02); Road writes road, its own code: production has no road dataset (checked 2026-12-04, `production` above: ?d=road opens production's Road DNA by its prefix), although the registry row's product_dataset_id reads road (read 2026-12-04); the owner keeps road as that code (2026-12-04, VERBATIM: “ใช้ =road เลยครับ”); Optical Shops writes opticalShops, its own code: production has no optical dataset (checked 2026-12-09, `production` above: ?d=opticalShops answered 404) and the registry row has no product_dataset_id (read 2026-12-09)",
     "questions": "each demo page's meta description, quoted, read 2026-11-09; questionDraft.en is an unreviewed draft; University's read 2026-11-12; Commercial District's read 2026-11-16; Housing Estate's read 2026-11-18; Tourism's read 2026-11-27; Administrative Area's read 2026-12-02; Road's read 2026-12-04; Optical Shops' read 2026-12-09",
@@ -456,26 +456,26 @@
       }
     },
     {
-      "path": "tourism",
-      "name": "Tourism",
+      "path": "touristdestination",
+      "name": "Tourist Destination",
       "group": "Location",
       "registryId": "research.TH.tourism_supply",
       "code": "tourism",
       "production": "tourism",
-      "url": "https://montri-th.github.io/tourism/",
+      "url": "https://montri-th.github.io/touristdestination/",
       "languages": [
         "th",
         "en"
       ],
-      "urlEn": "https://montri-th.github.io/tourism/?lang=en",
+      "urlEn": "https://montri-th.github.io/touristdestination/?lang=en",
       "question": {
-        "th": "แหล่งท่องเที่ยวกระจุกอยู่ตรงไหน และรอบ ๆ มีกิจกรรมกับชุมชนอะไร"
+        "th": "แหล่งท่องเที่ยวอยู่ตรงไหน และรอบ ๆ พร้อมรับนักท่องเที่ยวแค่ไหน"
       },
       "questionDraft": {
-        "en": "Where do tourist attractions cluster, and which activities and communities are around them?"
+        "en": "Where are the tourist destinations, and how ready are their surroundings for visitors?"
       },
       "summary": {
-        "th": "แผนที่ 3 มิติของแหล่งท่องเที่ยว กิจกรรม และชุมชนทั่วประเทศ รายเขต/อำเภอ จากชุดข้อมูลท่องเที่ยวของ CityMETER"
+        "th": "แผนที่ 3 มิติของแหล่งท่องเที่ยวทั่วประเทศ กับห้องพัก รถไฟฟ้า กิจกรรมตลอดปี และชุมชนรอบแต่ละแหล่ง ระดับเทียบทุกพื้นที่"
       },
       "catalog": {
         "code": "tourism",
