@@ -8,7 +8,8 @@ The internal plan keeps material that does not belong in a public repo. This cop
 the owner's words and quotations of them, chat links, Google Drive file IDs, and everything named in the internal
 plan's `publicCopyRules`: private repositories with their paths, file names and commits, the team forum, the owner's
 name, the production API address, an internal system (its section, phase, tasks, surface, decisions and every
-mention), and the new-demo roadmap (its entries, per-demo tasks, names and dates). `publicCopyRules` itself is
+mention), the new-demo roadmap (its entries, per-demo tasks, names and dates), and the names of services that are
+not public (`privateTerms`, OD-T25). `publicCopyRules` itself is
 dropped, so neither this script nor its output contains those names. A `publicCopy` block names the source file, its
 revision and SHA-256. Every other field is copied unchanged. The script stops if anything it should remove is still
 in the output, so a passing run is the check.
@@ -33,9 +34,10 @@ MARK_API = '[ตัดออกในฉบับสาธารณะ: ที�
 MARK_SYSTEM = '[ตัดออกในฉบับสาธารณะ: ระบบภายใน]'
 MARK_DEMO = '[ตัดออกในฉบับสาธารณะ: เดโมใหม่]'
 MARK_DATE = '[ตัดออกในฉบับสาธารณะ: วันที่ของเดโมใหม่]'
+MARK_PRIVATE = '[ตัดออกในฉบับสาธารณะ: ชื่อบริการที่ไม่เปิดสาธารณะ]'
 REMOVED_LABEL = 'REMOVED_IN_PUBLIC_COPY'
 MARKS = {MARK_WORDS, MARK_CHAT, MARK_DRIVE, MARK_REPO, MARK_PATH, MARK_FILE, MARK_COMMIT, MARK_FORUM, MARK_API,
-         MARK_SYSTEM, MARK_DEMO, MARK_DATE, REMOVED_LABEL}
+         MARK_SYSTEM, MARK_DEMO, MARK_DATE, MARK_PRIVATE, REMOVED_LABEL}
 
 CHAT_RE = re.compile(r'https?://(?:www\.)?chat(?:gpt)?\.(?:com|openai\.com)/[^\s"“”\'<>)\]]+')
 # A Drive or Sheets file ID: 26-44 URL-safe characters starting with 1. Commit hashes and UUIDs
@@ -134,12 +136,13 @@ def main(src_path, out_path):
     names = [n for n in rules.get('ownerNames', []) if n]
     role = rules.get('ownerRole', 'owner')
     apis = [re.sub(r'^https?://', '', a).rstrip('/') for a in rules.get('apiBases', []) if a]
+    privates = [t for t in rules.get('privateTerms', []) if t]
     system = rules.get('internalSystem', {})
     roadmap = rules.get('roadmap', {})
     words = owner_words(plan)
     counts = dict.fromkeys(['ownerWords', 'quotedFragments', 'chatLinks', 'driveIds', 'repoNames', 'repoPaths',
                             'repoFileNames', 'repoCommits', 'forumNames', 'ownerName', 'apiAddress', 'systemStubs',
-                            'systemMentions', 'demoStubs', 'demoNames', 'demoDates'], 0)
+                            'systemMentions', 'demoStubs', 'demoNames', 'demoDates', 'privateTerms'], 0)
 
     # names that follow from the rules: commits pinned for the private repos, file names in their paths,
     # and the names of the new demos in the roadmap section
@@ -152,6 +155,7 @@ def main(src_path, out_path):
     forum_re = re.compile(rf'(?<![A-Za-z0-9-])#?(?:{alternation(forums)})(?![A-Za-z0-9])') if forums else None
     name_re = re.compile(rf'(?<![A-Za-z])(?:{alternation(names)})(?![A-Za-z-])') if names else None
     api_re = re.compile(rf'(?:https?://)?(?:{alternation(apis)})') if apis else None
+    private_re = re.compile(alternation(privates), re.I) if privates else None
     terms = system.get('terms', [])
     system_re = re.compile(rf'(?<![A-Za-z])(?:{alternation(terms)})(?![A-Za-z])', re.I) if terms else None
     stems = set()
@@ -307,6 +311,7 @@ def main(src_path, out_path):
         s = sub(stem_re, MARK_FILE, 'repoFileNames', s)
         s = sub(forum_re, MARK_FORUM, 'forumNames', s)
         s = sub(api_re, MARK_API, 'apiAddress', s)
+        s = sub(private_re, MARK_PRIVATE, 'privateTerms', s)
         s = sub(system_re, MARK_SYSTEM, 'systemMentions', s)
         s = sub(name_re, role, 'ownerName', s)
         s = sub(demo_repo_re, MARK_DEMO, 'demoNames', s)
@@ -339,7 +344,7 @@ def main(src_path, out_path):
 
     # 5. checks: nothing removed may remain
     found = [norm(s) for s in texts(plan)]
-    banned = repos + roots + forums + apis + sorted(commits) + sorted(stems) + demo_repos + list(terms)
+    banned = repos + roots + forums + apis + sorted(commits) + sorted(stems) + demo_repos + list(terms) + privates
     for s in found:
         assert not CHAT_RE.search(s) and 'chatgpt.com' not in s, s[:80]
         assert not any(is_drive_id(m.group(0)) for m in DRIVE_RE.finditer(s)), s[:80]
@@ -385,6 +390,7 @@ def main(src_path, out_path):
         ('รายการและงานรายเดโมของเดโมใหม่', 'demoStubs', MARK_DEMO),
         ('ชื่อเดโมใหม่ในข้อความ', 'demoNames', MARK_DEMO),
         ('วันที่ของเดโมใหม่', 'demoDates', MARK_DATE),
+        ('ชื่อบริการที่ไม่เปิดสาธารณะ', 'privateTerms', MARK_PRIVATE),
         ('ชื่อเจ้าของ', 'ownerName', role),
     ]
     public = {

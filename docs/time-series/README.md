@@ -3,7 +3,7 @@
 | เรื่อง | รายละเอียด |
 |---|---|
 | คืออะไร | แผนเพิ่มแผง “แนวโน้ม” ให้เดโม CityMETER ทุกเว็บ ฉบับคนอ่าน (ไฟล์นี้) และฉบับเครื่องอ่าน (`plan.json`) |
-| สถานะ | แผนรุ่น 1.8.0 (r9) · 12 ธ.ค. 2569 · ยังเป็นงานที่วางแผนไว้ เดโมยังไม่มีแผงแนวโน้ม |
+| สถานะ | แผนรุ่น 1.11.0 (r12) · 13 ธ.ค. 2569 · งานระยะ P0 เสร็จ: เดโมทุกเว็บใช้ citymeter-shell 0.7.1 · School เป็นเดโมแรกที่แสดงแผงแนวโน้ม (TS-10) · เดโมอื่นยังไม่มีแผงแนวโน้ม |
 | ขอบเขต | เดโม 22 เว็บบน citymeter.pages.dev · ชุดข้อมูลในทะเบียนที่ยังไม่มีเดโม · ข้อมูลจาก production CityMETER (อ่านอย่างเดียว) |
 | กติกาดีไซน์ | LDS 0.9.7 · lds-0.9.7-landometer-standalone-r1 · SHA-256 `d3085cbc…` |
 
@@ -17,7 +17,7 @@
 
 1. แผง “แนวโน้ม” ชุดเดียวในชุดกลาง `citymeter-shell` วางใต้แผนที่ (จอแคบอยู่ในแผ่นล่าง) · เรียง ประโยคสรุป → กราฟ → ป้ายทิศทาง → บรรทัดที่มา และมีปุ่มดูเป็นตาราง
 2. ข้อมูลอยู่ในไฟล์ `citymeter-trend/1` ที่สร้างตอน build จาก production หรือแหล่งทางการ พร้อม SHA-256 ของคำตอบดิบ · เบราว์เซอร์ไม่ดึง production เอง
-3. 64 งานใน 10 ระยะ (P0–P9) หนึ่งงานเท่ากับหนึ่ง pull request · นำร่อง 4 งาน TS-10 ถึง TS-13 (School · Factory และ Industrial Estate · Administrative Area · ประชากรตามวัย)
+3. 65 งานใน 10 ระยะ (P0–P9) หนึ่งงานเท่ากับหนึ่ง pull request · นำร่อง 4 งาน TS-10 ถึง TS-13 (School · Factory และ Industrial Estate · Administrative Area · ประชากรตามวัย)
 4. ไม่มีเส้นประมาณการ จนกว่าวิธีนั้นผ่านการทดสอบย้อนหลังและเจ้าของอนุมัติ (OD-T5)
 
 ## ไฟล์ในโฟลเดอร์นี้
@@ -25,7 +25,7 @@
 | ไฟล์ | ใช้ทำอะไร |
 |---|---|
 | `README.md` | อ่านก่อน: เป้าหมาย ลำดับอ่าน กติกาย่อ |
-| `plan.json` | แผนฉบับเครื่องอ่าน ฉบับสาธารณะ (ตัดข้อมูลภายในตาม OD-T19 OD-T20 OD-T21) |
+| `plan.json` | แผนฉบับเครื่องอ่าน ฉบับสาธารณะ (ตัดข้อมูลภายในตาม OD-T19 OD-T20 OD-T21 OD-T25 OD-T29) |
 | `SOURCES.md` | คำขอไปยัง production ที่แผนอ่าน: endpoint · เวลา · ขนาด · SHA-256 |
 | `CHANGELOG.md` | รอบแก้ของแผน |
 | `make_public_plan.py` | สคริปต์ที่สร้าง `plan.json` จากแผนฉบับภายใน และหยุดถ้ายังตัดไม่ครบ |
@@ -68,29 +68,30 @@
 | เดือนไหนคึกหรือเงียบตามรายการของแหล่ง | ช่วงที่นิยามต่างกันเป็นแนวโน้มเดียวกัน |
 | แหล่งตั้งเป้าเปิดอะไรเมื่อไร (ตามถ้อยคำของแหล่ง) | ทิศทางที่ผ่านมาจะเป็นแบบเดิมต่อไป |
 
-## ฉบับสาธารณะนี้ตัดอะไรออก (OD-T19 OD-T20 OD-T21)
+## ฉบับสาธารณะนี้ตัดอะไรออก (OD-T19 OD-T20 OD-T21 OD-T25 OD-T29)
 
-repo นี้เป็นสาธารณะ เจ้าของจึงให้ `plan.json` เป็นฉบับที่ตัดข้อมูลภายในออกจากแผนฉบับภายในตามตารางนี้ (คำตัดสิน OD-T19 OD-T20 OD-T21):
+repo นี้เป็นสาธารณะ เจ้าของจึงให้ `plan.json` เป็นฉบับที่ตัดข้อมูลภายในออกจากแผนฉบับภายในตามตารางนี้ (คำตัดสิน OD-T19 OD-T20 OD-T21 OD-T25 OD-T29):
 
 | ตัดอะไร | ช่องที่พบในรุ่นนี้ | แทนด้วย | จำนวน |
 |---|---|---|---|
-| คำพูดของเจ้าของ | `decision.ownerDecisions[].ownerWords` · `decision.ownerLog[].words` · `decision.ownerQuotedCautions.words[]` · `document.request.words` | `[ตัดออกในฉบับสาธารณะ: คำพูดของเจ้าของ]` | 49 |
-| ข้อความในเครื่องหมายคำพูดที่ยกจากคำพูดของเจ้าของ | `decision.ownerDecisions[].meaning` · `decision.ownerLog[].changed` · `decision.ownerLog[].interpretation` | `“[ตัดออก]”` | 7 |
+| คำพูดของเจ้าของ | `decision.ownerDecisions[].ownerWords` · `decision.ownerLog[].words` · `decision.ownerQuotedCautions.words[]` · `document.request.words` | `[ตัดออกในฉบับสาธารณะ: คำพูดของเจ้าของ]` | 63 |
+| ข้อความในเครื่องหมายคำพูดที่ยกจากคำพูดของเจ้าของ | `dataContracts.module.implementation[]` · `dataContracts.module.layout[]` · `decision.ownerDecisions[].meaning` · `decision.ownerLog[].changed` · `decision.ownerLog[].interpretation` | `“[ตัดออก]”` | 12 |
 | ลิงก์แชต ChatGPT | `followUpJobs[].chat` | `[ตัดออกในฉบับสาธารณะ: ลิงก์แชต]` | 6 |
 | รหัสไฟล์ Google Drive และ Google Sheets | `document.sources[].id` · `sourceUpgrade[].target` · `tasks[].repoPaths[]` | `[ตัดออกในฉบับสาธารณะ: รหัสไฟล์ Drive]` | 11 |
-| ชื่อ repo ภายในของ production | `document.sources[].ref` · `repo.pins` (ชื่อช่องย่อย) · `surfaces[].th` · `tasks[].doNot[]` | `[ตัดออกในฉบับสาธารณะ: ชื่อ repo ภายใน]` | 4 |
+| ชื่อ repo ภายในของ production | `document.sources[].ref` · `repo.notVerifiedHere[]` · `repo.pins` (ชื่อช่องย่อย) · `surfaces[].th` · `tasks[].doNot[]` | `[ตัดออกในฉบับสาธารณะ: ชื่อ repo ภายใน]` | 5 |
 | path ใน repo ภายในของ production | `tasks[].readFirst[]` · `tasks[].repoPaths[]` | `[ตัดออกในฉบับสาธารณะ: path ใน repo ภายใน]` | 13 |
 | ชื่อไฟล์ใน repo ภายในของ production ที่พบนอก path | `dataContracts.module.address` · `dataContracts.module.production_match` · `dataContracts.productionSeries[].chart` · `tasks[].steps[]` | `[ตัดออกในฉบับสาธารณะ: ชื่อไฟล์ใน repo ภายใน]` | 6 |
 | commit ของ repo ภายในของ production | `document.sources[].commit` · `repo.pins.*.commit` | `[ตัดออกในฉบับสาธารณะ: commit ของ repo ภายใน]` | 2 |
 | ชื่อฟอรัมของทีม | `decision.ownerLog[].changed` · `document.sources[].ref` · `notVerified[]` · `sourceUpgrade[].candidates` · `taskTemplates.NEW-DEMO.steps[]` · `tasks[].createPaths[]` และอีก 1 ช่อง | `[ตัดออกในฉบับสาธารณะ: ชื่อฟอรัมของทีม]` | 13 |
 | ที่อยู่ API ของ production | `document.sources[].ref` | `[ตัดออกในฉบับสาธารณะ: ที่อยู่ API ของ production]` | 3 |
-| แผนของระบบภายใน: ช่อง ระยะ งาน ด่าน ผิว และคำตัดสินที่ขวางเฉพาะงานเหล่านั้น · ชื่อระบบภายในในข้อความ | ช่องบนสุดหนึ่งช่อง (ชื่อและค่า) · `aiContext.mustNever[]` · `aiContext.oneLine` · `dataContracts.registryHygiene[]` · `decision.ownerDecisions[].decision` · `decision.ownerDecisions[].meaning` และอีก 40 ช่อง | `[ตัดออกในฉบับสาธารณะ: ระบบภายใน]` | 84 |
+| แผนของระบบภายใน: ช่อง ระยะ งาน ด่าน ผิว และคำตัดสินที่ขวางเฉพาะงานเหล่านั้น · ชื่อระบบภายในในข้อความ | ช่องบนสุดหนึ่งช่อง (ชื่อและค่า) · `aiContext.mustNever[]` · `aiContext.oneLine` · `dataContracts.registryHygiene[]` · `decision.ownerDecisions[].decision` · `decision.ownerDecisions[].meaning` และอีก 40 ช่อง | `[ตัดออกในฉบับสาธารณะ: ระบบภายใน]` | 87 |
 | รายการและงานรายเดโมของเดโมใหม่ · ชื่อเดโมใหม่ในข้อความ | `decision.ownerDecisions[].options[]` · `decision.ownerDecisions[].question` · `decision.ownerDecisions[].recommendation` · `decision.ownerDecisions[].rejectedAlternatives[]` · `newDemos.planned[].removed` · `sourceUpgrade[].demos` และอีก 11 ช่อง | `[ตัดออกในฉบับสาธารณะ: เดโมใหม่]` | 76 |
 | วันที่ของเดโมใหม่ | `decision.ownerDecisions[].decision` · `decision.ownerDecisions[].meaning` · `decision.ownerDecisions[].options[]` · `phases[].start` · `tasks[].earliestFinish` · `tasks[].earliestStart` | `[ตัดออกในฉบับสาธารณะ: วันที่ของเดโมใหม่]` | 58 |
-| ชื่อเจ้าของ | `decision.ownerDecisions[].decidedBy` · `decision.ownerLog[].by` · `document.owner` · `gates[].signoff` | แทนด้วยคำว่า `เจ้าของ` | 54 |
+| ชื่อบริการที่ไม่เปิดสาธารณะ | `decision.ownerDecisions[].authorChoice` · `decision.ownerDecisions[].options[]` · `decision.ownerDecisions[].question` · `notVerified[]` · `problems[].text` · `tasks[].statusTh` | `[ตัดออกในฉบับสาธารณะ: ชื่อบริการที่ไม่เปิดสาธารณะ]` | 7 |
+| ชื่อเจ้าของ | `decision.ownerDecisions[].decidedBy` · `decision.ownerLog[].by` · `document.owner` · `gates[].signoff` | แทนด้วยคำว่า `เจ้าของ` | 68 |
 | กติกาการตัดของแผนฉบับภายใน (มีชื่อที่ตัด) | `publicCopyRules` | ตัดทั้งช่อง | 1 |
 
-นอกจากที่ตารางนี้บอก ทุกช่องเหมือนแผนฉบับภายในทุกตัวอักษร · ป้าย VERBATIM หรือ PARTIAL ของช่องที่ตัดเปลี่ยนเป็น `REMOVED_IN_PUBLIC_COPY` · ช่อง `publicCopy` บอกไฟล์ต้นทาง รุ่น และ SHA-256 (`b58f486afd7fcb9c…` · 376,176 ไบต์)
+นอกจากที่ตารางนี้บอก ทุกช่องเหมือนแผนฉบับภายในทุกตัวอักษร · ป้าย VERBATIM หรือ PARTIAL ของช่องที่ตัดเปลี่ยนเป็น `REMOVED_IN_PUBLIC_COPY` · ช่อง `publicCopy` บอกไฟล์ต้นทาง รุ่น และ SHA-256 (`de15fd2a1c43579a…` · 430,475 ไบต์)
 
 ## ตรวจ
 
