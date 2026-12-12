@@ -2,3 +2,4 @@
 /.p0-private/
 /.p1-private/
 /node_modules/
+.cache/

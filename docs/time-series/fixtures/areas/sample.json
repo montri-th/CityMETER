@@ -1,0 +1,477 @@
+{
+ "about": "Sample of a demo area index (data/area-index.json shape) for the trend fixtures: the 77 production provinces and the two districts the tests use. Read from montri-th/hotel data/area-index.json (production base info).",
+ "provinces": [
+  {
+   "id": "BKK",
+   "code": "10",
+   "name": "กรุงเทพมหานคร",
+   "nameEn": "Bangkok"
+  },
+  {
+   "id": "SPK",
+   "code": "11",
+   "name": "สมุทรปราการ",
+   "nameEn": "Samut Prakan"
+  },
+  {
+   "id": "NBI",
+   "code": "12",
+   "name": "นนทบุรี",
+   "nameEn": "Nonthaburi"
+  },
+  {
+   "id": "PTE",
+   "code": "13",
+   "name": "ปทุมธานี",
+   "nameEn": "Pathum Thani"
+  },
+  {
+   "id": "AYA",
+   "code": "14",
+   "name": "พระนครศรีอยุธยา",
+   "nameEn": "Phra Nakhon Si Ayutthaya"
+  },
+  {
+   "id": "ATG",
+   "code": "15",
+   "name": "อ่างทอง",
+   "nameEn": "Ang Thong"
+  },
+  {
+   "id": "LRI",
+   "code": "16",
+   "name": "ลพบุรี",
+   "nameEn": "Lop Buri"
+  },
+  {
+   "id": "SBR",
+   "code": "17",
+   "name": "สิงห์บุรี",
+   "nameEn": "Sing Buri"
+  },
+  {
+   "id": "CNT",
+   "code": "18",
+   "name": "ชัยนาท",
+   "nameEn": "Chai Nat"
+  },
+  {
+   "id": "SRI",
+   "code": "19",
+   "name": "สระบุรี",
+   "nameEn": "Saraburi"
+  },
+  {
+   "id": "CBI",
+   "code": "20",
+   "name": "ชลบุรี",
+   "nameEn": "Chon Buri"
+  },
+  {
+   "id": "RYG",
+   "code": "21",
+   "name": "ระยอง",
+   "nameEn": "Rayong"
+  },
+  {
+   "id": "CTI",
+   "code": "22",
+   "name": "จันทบุรี",
+   "nameEn": "Chanthaburi"
+  },
+  {
+   "id": "TRT",
+   "code": "23",
+   "name": "ตราด",
+   "nameEn": "Trat"
+  },
+  {
+   "id": "CCO",
+   "code": "24",
+   "name": "ฉะเชิงเทรา",
+   "nameEn": "Chachoengsao"
+  },
+  {
+   "id": "PRI",
+   "code": "25",
+   "name": "ปราจีนบุรี",
+   "nameEn": "Prachin Buri"
+  },
+  {
+   "id": "NYK",
+   "code": "26",
+   "name": "นครนายก",
+   "nameEn": "Nakhon Nayok"
+  },
+  {
+   "id": "SKW",
+   "code": "27",
+   "name": "สระแก้ว",
+   "nameEn": "Sa Kaeo"
+  },
+  {
+   "id": "NMA",
+   "code": "30",
+   "name": "นครราชสีมา",
+   "nameEn": "Nakhon Ratchasima"
+  },
+  {
+   "id": "BRM",
+   "code": "31",
+   "name": "บุรีรัมย์",
+   "nameEn": "Buri Ram"
+  },
+  {
+   "id": "SRN",
+   "code": "32",
+   "name": "สุรินทร์",
+   "nameEn": "Surin"
+  },
+  {
+   "id": "SSK",
+   "code": "33",
+   "name": "ศรีสะเกษ",
+   "nameEn": "Si Sa Ket"
+  },
+  {
+   "id": "UBN",
+   "code": "34",
+   "name": "อุบลราชธานี",
+   "nameEn": "Ubon Ratchathani"
+  },
+  {
+   "id": "YST",
+   "code": "35",
+   "name": "ยโสธร",
+   "nameEn": "Yasothon"
+  },
+  {
+   "id": "CPM",
+   "code": "36",
+   "name": "ชัยภูมิ",
+   "nameEn": "Chaiyaphum"
+  },
+  {
+   "id": "ACR",
+   "code": "37",
+   "name": "อำนาจเจริญ",
+   "nameEn": "Amnat Charoen"
+  },
+  {
+   "id": "BKN",
+   "code": "38",
+   "name": "บึงกาฬ",
+   "nameEn": "Bueng Kan"
+  },
+  {
+   "id": "NBP",
+   "code": "39",
+   "name": "หนองบัวลำภู",
+   "nameEn": "Nong Bua Lam Phu"
+  },
+  {
+   "id": "KKN",
+   "code": "40",
+   "name": "ขอนแก่น",
+   "nameEn": "Khon Kaen"
+  },
+  {
+   "id": "UDN",
+   "code": "41",
+   "name": "อุดรธานี",
+   "nameEn": "Udon Thani"
+  },
+  {
+   "id": "LEI",
+   "code": "42",
+   "name": "เลย",
+   "nameEn": "Loei"
+  },
+  {
+   "id": "NKI",
+   "code": "43",
+   "name": "หนองคาย",
+   "nameEn": "Nong Khai"
+  },
+  {
+   "id": "MKM",
+   "code": "44",
+   "name": "มหาสารคาม",
+   "nameEn": "Maha Sarakham"
+  },
+  {
+   "id": "RET",
+   "code": "45",
+   "name": "ร้อยเอ็ด",
+   "nameEn": "Roi Et"
+  },
+  {
+   "id": "KSN",
+   "code": "46",
+   "name": "กาฬสินธุ์",
+   "nameEn": "Kalasin"
+  },
+  {
+   "id": "SNK",
+   "code": "47",
+   "name": "สกลนคร",
+   "nameEn": "Sakon Nakhon"
+  },
+  {
+   "id": "NPM",
+   "code": "48",
+   "name": "นครพนม",
+   "nameEn": "Nakhon Phanom"
+  },
+  {
+   "id": "MDH",
+   "code": "49",
+   "name": "มุกดาหาร",
+   "nameEn": "Mukdahan"
+  },
+  {
+   "id": "CMI",
+   "code": "50",
+   "name": "เชียงใหม่",
+   "nameEn": "Chiang Mai"
+  },
+  {
+   "id": "LPN",
+   "code": "51",
+   "name": "ลำพูน",
+   "nameEn": "Lamphun"
+  },
+  {
+   "id": "LPG",
+   "code": "52",
+   "name": "ลำปาง",
+   "nameEn": "Lampang"
+  },
+  {
+   "id": "UTT",
+   "code": "53",
+   "name": "อุตรดิตถ์",
+   "nameEn": "Uttaradit"
+  },
+  {
+   "id": "PRE",
+   "code": "54",
+   "name": "แพร่",
+   "nameEn": "Phrae"
+  },
+  {
+   "id": "NAN",
+   "code": "55",
+   "name": "น่าน",
+   "nameEn": "Nan"
+  },
+  {
+   "id": "PYO",
+   "code": "56",
+   "name": "พะเยา",
+   "nameEn": "Phayao"
+  },
+  {
+   "id": "CRI",
+   "code": "57",
+   "name": "เชียงราย",
+   "nameEn": "Chiang Rai"
+  },
+  {
+   "id": "MSN",
+   "code": "58",
+   "name": "แม่ฮ่องสอน",
+   "nameEn": "Mae Hong Son"
+  },
+  {
+   "id": "NSN",
+   "code": "60",
+   "name": "นครสวรรค์",
+   "nameEn": "Nakhon Sawan"
+  },
+  {
+   "id": "UTI",
+   "code": "61",
+   "name": "อุทัยธานี",
+   "nameEn": "Uthai Thani"
+  },
+  {
+   "id": "KPT",
+   "code": "62",
+   "name": "กำแพงเพชร",
+   "nameEn": "Kamphaeng Phet"
+  },
+  {
+   "id": "TAK",
+   "code": "63",
+   "name": "ตาก",
+   "nameEn": "Tak"
+  },
+  {
+   "id": "STI",
+   "code": "64",
+   "name": "สุโขทัย",
+   "nameEn": "Sukhothai"
+  },
+  {
+   "id": "PLK",
+   "code": "65",
+   "name": "พิษณุโลก",
+   "nameEn": "Phitsanulok"
+  },
+  {
+   "id": "PCT",
+   "code": "66",
+   "name": "พิจิตร",
+   "nameEn": "Phichit"
+  },
+  {
+   "id": "PNB",
+   "code": "67",
+   "name": "เพชรบูรณ์",
+   "nameEn": "Phetchabun"
+  },
+  {
+   "id": "RBR",
+   "code": "70",
+   "name": "ราชบุรี",
+   "nameEn": "Ratchaburi"
+  },
+  {
+   "id": "KRI",
+   "code": "71",
+   "name": "กาญจนบุรี",
+   "nameEn": "Kanchanaburi"
+  },
+  {
+   "id": "SPB",
+   "code": "72",
+   "name": "สุพรรณบุรี",
+   "nameEn": "Suphan Buri"
+  },
+  {
+   "id": "NPT",
+   "code": "73",
+   "name": "นครปฐม",
+   "nameEn": "Nakhon Pathom"
+  },
+  {
+   "id": "SKN",
+   "code": "74",
+   "name": "สมุทรสาคร",
+   "nameEn": "Samut Sakhon"
+  },
+  {
+   "id": "SKM",
+   "code": "75",
+   "name": "สมุทรสงคราม",
+   "nameEn": "Samut Songkhram"
+  },
+  {
+   "id": "PBI",
+   "code": "76",
+   "name": "เพชรบุรี",
+   "nameEn": "Phetchaburi"
+  },
+  {
+   "id": "PKN",
+   "code": "77",
+   "name": "ประจวบคีรีขันธ์",
+   "nameEn": "Prachuap Khiri Khan"
+  },
+  {
+   "id": "NST",
+   "code": "80",
+   "name": "นครศรีธรรมราช",
+   "nameEn": "Nakhon Si Thammarat"
+  },
+  {
+   "id": "KBI",
+   "code": "81",
+   "name": "กระบี่",
+   "nameEn": "Krabi"
+  },
+  {
+   "id": "PNA",
+   "code": "82",
+   "name": "พังงา",
+   "nameEn": "Phangnga"
+  },
+  {
+   "id": "PKT",
+   "code": "83",
+   "name": "ภูเก็ต",
+   "nameEn": "Phuket"
+  },
+  {
+   "id": "SNI",
+   "code": "84",
+   "name": "สุราษฎร์ธานี",
+   "nameEn": "Surat Thani"
+  },
+  {
+   "id": "RNG",
+   "code": "85",
+   "name": "ระนอง",
+   "nameEn": "Ranong"
+  },
+  {
+   "id": "CPN",
+   "code": "86",
+   "name": "ชุมพร",
+   "nameEn": "Chumphon"
+  },
+  {
+   "id": "SKA",
+   "code": "90",
+   "name": "สงขลา",
+   "nameEn": "Songkhla"
+  },
+  {
+   "id": "STN",
+   "code": "91",
+   "name": "สตูล",
+   "nameEn": "Satun"
+  },
+  {
+   "id": "TRG",
+   "code": "92",
+   "name": "ตรัง",
+   "nameEn": "Trang"
+  },
+  {
+   "id": "PLG",
+   "code": "93",
+   "name": "พัทลุง",
+   "nameEn": "Phatthalung"
+  },
+  {
+   "id": "PTN",
+   "code": "94",
+   "name": "ปัตตานี",
+   "nameEn": "Pattani"
+  },
+  {
+   "id": "YLA",
+   "code": "95",
+   "name": "ยะลา",
+   "nameEn": "Yala"
+  },
+  {
+   "id": "NWT",
+   "code": "96",
+   "name": "นราธิวาส",
+   "nameEn": "Narathiwat"
+  }
+ ],
+ "areas": {
+  "id": [
+   "4001",
+   "4018"
+  ],
+  "province": [
+   "KKN",
+   "KKN"
+  ]
+ }
+}

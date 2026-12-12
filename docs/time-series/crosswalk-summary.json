@@ -1,0 +1,552 @@
+{
+ "about": "Production area ids → demo addresses (time-series plan TS-04), built by scripts/trend/build_area_crosswalk.py from base/info/lv1 of every province. The mapping and the raw responses stay out of the repository (production ids are left out of the public copy, OD-T21); this file keeps what proves a rebuild: the counts and the bytes and SHA-256 of each response. Addresses follow js/shell/area-path.js (the production path, letter for letter), matched by code only.",
+ "counts": {
+  "D": 928,
+  "L": 847,
+  "M": 7774,
+  "P": 77,
+  "S": 7436
+ },
+ "problems": [],
+ "reads": [
+  {
+   "bytes": 31502,
+   "province": "ACR",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "664afa2202d8046ecb80a50fcf7a6590e32f88362c2c2492717fe08848da21e8"
+  },
+  {
+   "bytes": 35940,
+   "province": "ATG",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "9fb9b3c1c3b5adb7fd2ec76df8e1fa1c8d37b9b9b65b087eeb3ec6829fc55ca6"
+  },
+  {
+   "bytes": 94137,
+   "province": "AYA",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "48ee7af669627a7117f1a0f447537afe95f3bd189920d9ddff4b0cfc3a5d6692"
+  },
+  {
+   "bytes": 279493,
+   "province": "BKK",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "72f8890c81a23d71cf0ff9adf316e3ad558b5325aa79558eae5a44347d411956"
+  },
+  {
+   "bytes": 29196,
+   "province": "BKN",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "1e4e05606f2f2207bb6c9e6d60d5be7317c6df7cbdde8e1923ae84c476f4eea4"
+  },
+  {
+   "bytes": 105210,
+   "province": "BRM",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "431fa2e3d03d7b992ca9b9281fcff64efa652b8d035c4d77bb03430390b9e9b2"
+  },
+  {
+   "bytes": 50279,
+   "province": "CBI",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "26ece57a74edf855ef38bdd5b09f428d5eecc1b3c0a75ff91d06fb6cd1bdc96a"
+  },
+  {
+   "bytes": 54030,
+   "province": "CCO",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "3552656624a031e8473eee30103183c31a23e0639470cba12c4c99abf4d378ff"
+  },
+  {
+   "bytes": 107471,
+   "province": "CMI",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "9743e861c6530588ea48a07b910dc4c7fcfc50c29fa2def5e1aeb3227aaa8592"
+  },
+  {
+   "bytes": 29772,
+   "province": "CNT",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "808768276d4ee2dfe63093b7a8bb08382ddaf24b789ad6203d85a831b0a7fc7d"
+  },
+  {
+   "bytes": 71358,
+   "province": "CPM",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "3110e83728ae0a314926bcf695252ef955d424a236aec334c454158fb1e3b906"
+  },
+  {
+   "bytes": 38929,
+   "province": "CPN",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "fd2665e65bf64e103f7c15eb8e35236bfdffcfe311c8033ecf57758cdaeb3dfb"
+  },
+  {
+   "bytes": 70296,
+   "province": "CRI",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "43695304e1a0ac4a9d4f5d02042b1b0e3b8b2a812d850a7fbefb9cd2ef768f31"
+  },
+  {
+   "bytes": 41180,
+   "province": "CTI",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "036d2b0d5d63d161677f1bab195374bb75057daa3fa48db4c124e6da97479bbd"
+  },
+  {
+   "bytes": 30978,
+   "province": "KBI",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "e395b9aad5e93d03d3c5a1e5f46b9e05a7b59fd877d2287476de71ba2f026d15"
+  },
+  {
+   "bytes": 111741,
+   "province": "KKN",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "9baa0e8e4f7d915fe45af286aa689b1d703a79806c4a47230f88ee9ee96758ea"
+  },
+  {
+   "bytes": 45327,
+   "province": "KPT",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "4d4a2a1cf1f49785bbe7b60f6696dfcbcd5d76316ea127a43b8357d3772f3cc2"
+  },
+  {
+   "bytes": 58550,
+   "province": "KRI",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "c965a2a6dcc80acc60d3efb9694c7ab701a6a784e594d9973452c9622c2dcaf6"
+  },
+  {
+   "bytes": 74590,
+   "province": "KSN",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "a92d7ed9d2f77499799f40e5828e756ff9611752e81244b49a94190f61162434"
+  },
+  {
+   "bytes": 50928,
+   "province": "LEI",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "8b20425ec0a4e46f559e54c8a75710ed7844df87e18c94a0d848ab9064353b99"
+  },
+  {
+   "bytes": 53401,
+   "province": "LPG",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "7975140c1225ddafd9fdb489e27857c817288c26422b561d51257c3e16cd466f"
+  },
+  {
+   "bytes": 28511,
+   "province": "LPN",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "c96f97b086e8e3fd308248ecf8b5d45cff3bf491424fc5eb2f83396152fd286c"
+  },
+  {
+   "bytes": 66009,
+   "province": "LRI",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "a43f71b547c5ff0c07d21072b8b2bc5041dba3b4f39176f9ea87c4f9d35ff8b7"
+  },
+  {
+   "bytes": 28375,
+   "province": "MDH",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "9be1d02b0ab5f9ada4313a31e6d0108b9ccd74fa9b0458abb4fb171a244a77a8"
+  },
+  {
+   "bytes": 72744,
+   "province": "MKM",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "0c3b0a7dc3d5c260846ab17dae820e296b5f53a675ab1bbc64aa109f61bb88d4"
+  },
+  {
+   "bytes": 25840,
+   "province": "MSN",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "065158d01ba6e61e14dcad8518bb7e9d4775754ae6df2939366bfbd21b78b6b4"
+  },
+  {
+   "bytes": 52849,
+   "province": "NAN",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "f4f0a26cb46e8f28bd823e38716e9c72ffcebce6d48096d62062302b074da1e4"
+  },
+  {
+   "bytes": 25661,
+   "province": "NBI",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "9b0117dbdc05cf3120d28528daafb1afd94fb36c43dab6cfe4079eb981d322bd"
+  },
+  {
+   "bytes": 33331,
+   "province": "NBP",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "839d0298cdb6e51f3d64452790965e64d46cb9bbcc1c77fe68fcf3b308bcb133"
+  },
+  {
+   "bytes": 34689,
+   "province": "NKI",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "62d4bcaab081b136105e5d18d49fb0e1a9de7f931743879ae6a96069d1930a11"
+  },
+  {
+   "bytes": 164760,
+   "province": "NMA",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "ca3f704c26a86d609d85e113106c5cdccb302039c60e382f1aa085d310a31431"
+  },
+  {
+   "bytes": 53539,
+   "province": "NPM",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "a41b63d264f8c4332136c888abed88bd30ea309f84d0be01983eb7d12e8f9758"
+  },
+  {
+   "bytes": 58281,
+   "province": "NPT",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "10ebb612eb6ceac2c27705db26f87ef170b40cb2269c2799cdb36a585d9aca5c"
+  },
+  {
+   "bytes": 72873,
+   "province": "NSN",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "fc0ed78da23a8c470d9f2ee21026e0eb21d9c422dd8a6af24671645098039a78"
+  },
+  {
+   "bytes": 93224,
+   "province": "NST",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "06311ba60c0aa28912cb1c1e1d3af33bef80e324d8f1a316e74f4903f81aed5c"
+  },
+  {
+   "bytes": 44321,
+   "province": "NWT",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "ad4bbb5237b71dfb389dd1706bec2c765408211e99c5c01f6205a94491a11cb3"
+  },
+  {
+   "bytes": 23054,
+   "province": "NYK",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "9f356e1226198b555c6bc56648dbc1aeae2030662016e7c5506e2e002ffddf65"
+  },
+  {
+   "bytes": 46936,
+   "province": "PBI",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "822dbded0f620b35e22b8c481db648229c078ae397af038d77ec7b855c3bd773"
+  },
+  {
+   "bytes": 50892,
+   "province": "PCT",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "986bd0a7f24aca826be1fc9586c34debd9c8e21ece00189441b46a7f15c10b6a"
+  },
+  {
+   "bytes": 29769,
+   "province": "PKN",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "1e5536b66b115e892f92dbe9de20e9e42d4f696db028cf57c086aa83d1f85966"
+  },
+  {
+   "bytes": 9372,
+   "province": "PKT",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "248a57d3b618cc1a01c4e9783fc1dd05a7612aac3b9c5e0c38d9d876790b8103"
+  },
+  {
+   "bytes": 36161,
+   "province": "PLG",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "1df59fbddbcb7e8060ceb1d3d38ebb5aae1dc05aecc0baf986c1e6466242f1c4"
+  },
+  {
+   "bytes": 51646,
+   "province": "PLK",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "280dd8ed7da64918918e399506c276ac96136f2a2d912f9ab54a1d7cd0d0fe48"
+  },
+  {
+   "bytes": 26639,
+   "province": "PNA",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "577489489c65b5eff70993e6c8425c3be9e97a832be7a40f405d44659bf8a693"
+  },
+  {
+   "bytes": 64293,
+   "province": "PNB",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "14f9565460a4adc5b285245bda484c6ee7456d13d2f98ab3004ad6b43b4e57c0"
+  },
+  {
+   "bytes": 42324,
+   "province": "PRE",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "a4c8bfbf4e6d71fc06014e678edc25f181053decd2529eac8607a3ddcb74f7ae"
+  },
+  {
+   "bytes": 35916,
+   "province": "PRI",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "730554e046d7472e90020d6f775a6f2f0228dc40dab8a5e8e9ca2d8a3885eacc"
+  },
+  {
+   "bytes": 32893,
+   "province": "PTE",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "6bcc3d246ba0ac3086e8de5c74a60b531765e20ba750e19843bfcdbb64d9025e"
+  },
+  {
+   "bytes": 59342,
+   "province": "PTN",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "965d4d93e2ad7a7154961b4fd374ee125b99caeb04674141b631f8917678a9a6"
+  },
+  {
+   "bytes": 36403,
+   "province": "PYO",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "68e121ac2ab5b5c23279085e5aa0e8e23d67f81defce3f45c9371a9a7612f2f6"
+  },
+  {
+   "bytes": 56490,
+   "province": "RBR",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "20c71555b6d9fc400cd7ea0156acbb859a2a1726e5a5bee71a9f3d6f77b8fab2"
+  },
+  {
+   "bytes": 103236,
+   "province": "RET",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "b234d3d5336d7bb97d570cd96401bbfad0fb911063c05266131daa783ebd8eee"
+  },
+  {
+   "bytes": 16329,
+   "province": "RNG",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "aab86c0b7b5b1cacbc526082a4f244fb49373a248f4de27c03ed6c72a41fd1f9"
+  },
+  {
+   "bytes": 33174,
+   "province": "RYG",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "f40affeab9b6fbdef5a44787d4b6da7c2db8e89b365e0f22054da64ff9fd31a9"
+  },
+  {
+   "bytes": 22782,
+   "province": "SBR",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "8cf7483d10f90874842731eee7da48601b7d2d18843edb9ac7aecc4834c6f171"
+  },
+  {
+   "bytes": 69569,
+   "province": "SKA",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "d1287e2daab0cba94a2a1e224b3c8c4608ecb515490c5c53d08323dc21bfe440"
+  },
+  {
+   "bytes": 18943,
+   "province": "SKM",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "acbab8ff74c0300886438965c84404218dfa65dec0ecb9a1cb1092e682181f70"
+  },
+  {
+   "bytes": 20167,
+   "province": "SKN",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "ed412a33c02232793842d53c6c405a7cf1e85455bd32071f793d83d4ba1901ab"
+  },
+  {
+   "bytes": 34093,
+   "province": "SKW",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "428150da5c33cabdd1fc2cddda1b0911f79acbbd34136b9d228c14578a5fde2e"
+  },
+  {
+   "bytes": 71341,
+   "province": "SNI",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "82982a05deb865a8742b374461f8aff9259baa8fad7595cbfe14be7fe4a9332a"
+  },
+  {
+   "bytes": 70032,
+   "province": "SNK",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "2c4687fa6605a19cfedb2ea0fe8d7d00a5b3e7c0e9f0225740a937ced6bb1ef6"
+  },
+  {
+   "bytes": 62061,
+   "province": "SPB",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "36f44eaf34b72387c9ef582b1b78ea841a62bf089a52f2277c1c99a4d3d30101"
+  },
+  {
+   "bytes": 26218,
+   "province": "SPK",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "ef7dd5f0773c8585ed315cdc46fb8b896eb68ec3b61c40dbebd9e6dd63b9ea41"
+  },
+  {
+   "bytes": 57828,
+   "province": "SRI",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "cfd86caee21e97cc7aa898dab1d20dc1841e75f3841a9858549279bc60250cc1"
+  },
+  {
+   "bytes": 86717,
+   "province": "SRN",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "f39e00582596b5588d7cce869763f3d37db2f76dcf8aae7a87de11feac88ad43"
+  },
+  {
+   "bytes": 110825,
+   "province": "SSK",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "fbb19af1c13eec9e0c2cf178f32078d68afe50bcf05a6b813463c617b6e2c287"
+  },
+  {
+   "bytes": 47069,
+   "province": "STI",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "cca8ba74991cc6ad276d04beff9f1b9afa38995ff06041620ea0ea119469d44b"
+  },
+  {
+   "bytes": 21166,
+   "province": "STN",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "7ff20605fd10a6dcb5de05fd0c2eb3c0217b030ebba42df102f21714f5ab5f89"
+  },
+  {
+   "bytes": 35265,
+   "province": "TAK",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "21a3790e68baf076839f52f7b453b44bfd5c3e0c0a01f67bd7cb7a485ea80931"
+  },
+  {
+   "bytes": 49078,
+   "province": "TRG",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "961b08d3b00a68e191bdfbab13e2d92ccd9fc05d4df2ddb08b0c929c8145a2ba"
+  },
+  {
+   "bytes": 22221,
+   "province": "TRT",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "1f7e55fc4a129bb26d0af3cb45b35e5195b0101229bed16e9d67d2f68f25322b"
+  },
+  {
+   "bytes": 120566,
+   "province": "UBN",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "5ead09182e22cb5df478fd4f6d1e4625c14e6abc6e3653fab7577cce11348b64"
+  },
+  {
+   "bytes": 88485,
+   "province": "UDN",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "99a75d847be8442af867877bc50f8b3c6d69ebcf52c131af62398c3fadbe11b0"
+  },
+  {
+   "bytes": 35709,
+   "province": "UTI",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "20f63b8cca7d6a7647fc540bec36ab61fdf0057aa90fce17fb88be16f2cbf708"
+  },
+  {
+   "bytes": 38906,
+   "province": "UTT",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "3dcf07050b768890dcc7f3fd32aeb65c26984d0300ebc1e322147200dea45056"
+  },
+  {
+   "bytes": 31915,
+   "province": "YLA",
+   "retrievedAt": "2026-12-12T21:51+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "6b3b039590cda7a633b0f747275e6e39151a8f0aac2aab70c6c45071b6c42387"
+  },
+  {
+   "bytes": 43702,
+   "province": "YST",
+   "retrievedAt": "2026-12-12T21:50+07:00",
+   "route": "base/info/lv1/{province id}",
+   "sha256": "efda04eca219c8517123e0e5d8ad4d7cea07022bcc0642839d9bcba9a5056ff0"
+  }
+ ]
+}

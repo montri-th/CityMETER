@@ -1,0 +1,274 @@
+{
+ "schema": "citymeter-trend/1",
+ "measure": {
+  "id": "students-reported",
+  "th": "นักเรียนตามที่ระบบรายงาน",
+  "en": "Students as reported",
+  "unit": "คน",
+  "unitEn": "students",
+  "denominator": null,
+  "kind": "S1",
+  "additive": true
+ },
+ "source": {
+  "name": "CityMETER production · school (ทะเบียนนักเรียน)",
+  "endpoint": "school/info/lv0",
+  "retrievedAt": "2026-12-12T11:58:24+07:00",
+  "sha256": "840a6bd8f087009acd4b207b8aa1f0c27a73916a52531cfa00e7672a3bbb2781"
+ },
+ "time": {
+  "mode": "YEAR",
+  "grain": "year",
+  "start": "2007",
+  "end": "2026",
+  "preliminaryFrom": null,
+  "calendar": "gregorian"
+ },
+ "boundary": {
+  "level": "province",
+  "version": "CityMETER production base · 77 จังหวัด"
+ },
+ "segments": [
+  {
+   "id": "obec-only",
+   "from": "2007",
+   "to": "2021",
+   "definition": "นักเรียนในโรงเรียนสังกัด สพฐ. เท่านั้น (typeId 111)"
+  },
+  {
+   "id": "all-types",
+   "from": "2022",
+   "to": "2026",
+   "definition": "นักเรียนทุกสังกัดที่ production รายงาน (typeId 101–116)",
+   "note": "ต่อจากช่วงก่อนไม่ได้: ยอดประเทศกระโดดจาก 6,583,860 เป็น 10,914,036 คนเพราะนิยามเปลี่ยน ไม่ใช่นักเรียนเพิ่ม"
+  }
+ ],
+ "areas": {
+  "TH": [
+   [
+    "2007",
+    8001104,
+    "measured"
+   ],
+   [
+    "2008",
+    7851242,
+    "measured"
+   ],
+   [
+    "2009",
+    7765998,
+    "measured"
+   ],
+   [
+    "2010",
+    7647789,
+    "measured"
+   ],
+   [
+    "2011",
+    7506581,
+    "measured"
+   ],
+   [
+    "2012",
+    7306458,
+    "measured"
+   ],
+   [
+    "2013",
+    7102216,
+    "measured"
+   ],
+   [
+    "2014",
+    6982856,
+    "measured"
+   ],
+   [
+    "2015",
+    6909825,
+    "measured"
+   ],
+   [
+    "2016",
+    6799240,
+    "measured"
+   ],
+   [
+    "2017",
+    6801870,
+    "measured"
+   ],
+   [
+    "2018",
+    6742683,
+    "measured"
+   ],
+   [
+    "2019",
+    6619409,
+    "measured"
+   ],
+   [
+    "2020",
+    6570579,
+    "measured"
+   ],
+   [
+    "2021",
+    6583860,
+    "measured"
+   ],
+   [
+    "2022",
+    10914036,
+    "measured"
+   ],
+   [
+    "2023",
+    10743423,
+    "measured"
+   ],
+   [
+    "2024",
+    10559518,
+    "measured"
+   ],
+   [
+    "2025",
+    10387601,
+    "measured"
+   ],
+   [
+    "2026",
+    10134747,
+    "measured"
+   ]
+  ],
+  "KKN": [
+   [
+    "2007",
+    238675,
+    "measured"
+   ],
+   [
+    "2008",
+    231760,
+    "measured"
+   ],
+   [
+    "2009",
+    227253,
+    "measured"
+   ],
+   [
+    "2010",
+    220876,
+    "measured"
+   ],
+   [
+    "2011",
+    214144,
+    "measured"
+   ],
+   [
+    "2012",
+    205291,
+    "measured"
+   ],
+   [
+    "2013",
+    197813,
+    "measured"
+   ],
+   [
+    "2014",
+    191709,
+    "measured"
+   ],
+   [
+    "2015",
+    185695,
+    "measured"
+   ],
+   [
+    "2016",
+    182401,
+    "measured"
+   ],
+   [
+    "2017",
+    182137,
+    "measured"
+   ],
+   [
+    "2018",
+    179807,
+    "measured"
+   ],
+   [
+    "2019",
+    174972,
+    "measured"
+   ],
+   [
+    "2020",
+    173622,
+    "measured"
+   ],
+   [
+    "2021",
+    174031,
+    "measured"
+   ],
+   [
+    "2022",
+    299439,
+    "measured"
+   ],
+   [
+    "2023",
+    291303,
+    "measured"
+   ],
+   [
+    "2024",
+    283222,
+    "measured"
+   ],
+   [
+    "2025",
+    276369,
+    "measured"
+   ],
+   [
+    "2026",
+    265904,
+    "measured"
+   ]
+  ]
+ },
+ "parents": {
+  "KKN": "TH"
+ },
+ "display": {
+  "chart": "line",
+  "transform": "index",
+  "scale": "landometer-series-10-v8",
+  "question": "นักเรียนในจังหวัดเปลี่ยนไปอย่างไรเทียบกับทั้งประเทศ",
+  "questionEn": "How have students in the province changed against the whole country",
+  "table": true
+ },
+ "direction": {
+  "rule": "yearly-first-last",
+  "flatPct": 2,
+  "consistency": [
+   80,
+   60
+  ]
+ },
+ "notes": [
+  "คำบอกทิศทางคำนวณในแต่ละช่วงนิยามแยกกัน ไม่ข้ามรอยต่อปี 2565"
+ ]
+}

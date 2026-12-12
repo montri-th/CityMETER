@@ -1,0 +1,594 @@
+{
+ "schema": "citymeter-trend/1",
+ "measure": {
+  "id": "factory-flows",
+  "th": "โรงงานเริ่มและเลิกประกอบกิจการ",
+  "en": "Factories started and closed",
+  "unit": "แห่ง",
+  "unitEn": "factories",
+  "denominator": null,
+  "kind": "S3",
+  "additive": true,
+  "parts": [
+   {
+    "id": "start",
+    "th": "เริ่ม",
+    "en": "Started",
+    "sign": 1
+   },
+   {
+    "id": "cancel",
+    "th": "เลิก",
+    "en": "Closed",
+    "sign": -1
+   }
+  ]
+ },
+ "source": {
+  "name": "CityMETER production · factory (กรมโรงงานอุตสาหกรรม)",
+  "endpoint": "factory/start/info/lv0",
+  "retrievedAt": "2026-12-12T11:58:25+07:00",
+  "sha256": "cdca02012d1da85e257a50172d06703ee38d55fb2984084b9a17ea6936832e78",
+  "reads": [
+   {
+    "endpoint": "factory/cancel/info/lv0",
+    "retrievedAt": "2026-12-12T13:26:24+07:00",
+    "sha256": "aa96bcb3b85d0001478ee05bb040c5c4614022d8322347f3d2c9662af78cc337"
+   }
+  ]
+ },
+ "time": {
+  "mode": "MONTH",
+  "grain": "month",
+  "start": "2023-08",
+  "end": "2025-04",
+  "preliminaryFrom": null,
+  "calendar": "gregorian"
+ },
+ "boundary": {
+  "level": "province",
+  "version": "CityMETER production base · 77 จังหวัด"
+ },
+ "segments": [
+  {
+   "id": "diw-month",
+   "from": "2023-08",
+   "to": "2025-04",
+   "definition": "โรงงานที่เริ่มประกอบกิจการ และโรงงานที่ กรอ. จำหน่ายทะเบียน (ป้าย “เลิก”) ต่อเดือน ตามที่ production รายงาน"
+  }
+ ],
+ "areas": {
+  "TH": [
+   [
+    "2023-08",
+    81,
+    "measured",
+    "start"
+   ],
+   [
+    "2023-09",
+    136,
+    "measured",
+    "start"
+   ],
+   [
+    "2023-10",
+    138,
+    "measured",
+    "start"
+   ],
+   [
+    "2023-11",
+    118,
+    "measured",
+    "start"
+   ],
+   [
+    "2023-12",
+    119,
+    "measured",
+    "start"
+   ],
+   [
+    "2024-01",
+    106,
+    "measured",
+    "start"
+   ],
+   [
+    "2024-02",
+    111,
+    "measured",
+    "start"
+   ],
+   [
+    "2024-03",
+    121,
+    "measured",
+    "start"
+   ],
+   [
+    "2024-04",
+    96,
+    "measured",
+    "start"
+   ],
+   [
+    "2024-05",
+    110,
+    "measured",
+    "start"
+   ],
+   [
+    "2024-06",
+    126,
+    "measured",
+    "start"
+   ],
+   [
+    "2024-07",
+    122,
+    "measured",
+    "start"
+   ],
+   [
+    "2024-08",
+    111,
+    "measured",
+    "start"
+   ],
+   [
+    "2024-09",
+    157,
+    "measured",
+    "start"
+   ],
+   [
+    "2024-10",
+    145,
+    "measured",
+    "start"
+   ],
+   [
+    "2024-11",
+    112,
+    "measured",
+    "start"
+   ],
+   [
+    "2024-12",
+    127,
+    "measured",
+    "start"
+   ],
+   [
+    "2025-01",
+    114,
+    "measured",
+    "start"
+   ],
+   [
+    "2025-02",
+    101,
+    "measured",
+    "start"
+   ],
+   [
+    "2025-03",
+    82,
+    "measured",
+    "start"
+   ],
+   [
+    "2025-04",
+    97,
+    "measured",
+    "start"
+   ],
+   [
+    "2023-08",
+    299,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2023-09",
+    212,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2023-10",
+    86,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2023-11",
+    105,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2023-12",
+    60,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2024-01",
+    66,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2024-02",
+    65,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2024-03",
+    122,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2024-04",
+    75,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2024-05",
+    69,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2024-06",
+    57,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2024-07",
+    75,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2024-08",
+    59,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2024-09",
+    86,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2024-10",
+    47,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2024-11",
+    52,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2024-12",
+    50,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2025-01",
+    45,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2025-02",
+    52,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2025-03",
+    55,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2025-04",
+    82,
+    "measured",
+    "cancel"
+   ]
+  ],
+  "UTI": [
+   [
+    "2023-08",
+    null,
+    "no_data",
+    "start"
+   ],
+   [
+    "2023-09",
+    null,
+    "no_data",
+    "start"
+   ],
+   [
+    "2023-10",
+    null,
+    "no_data",
+    "start"
+   ],
+   [
+    "2023-11",
+    null,
+    "no_data",
+    "start"
+   ],
+   [
+    "2023-12",
+    null,
+    "no_data",
+    "start"
+   ],
+   [
+    "2024-01",
+    null,
+    "no_data",
+    "start"
+   ],
+   [
+    "2024-02",
+    null,
+    "no_data",
+    "start"
+   ],
+   [
+    "2024-03",
+    null,
+    "no_data",
+    "start"
+   ],
+   [
+    "2024-04",
+    null,
+    "no_data",
+    "start"
+   ],
+   [
+    "2024-05",
+    null,
+    "no_data",
+    "start"
+   ],
+   [
+    "2024-06",
+    1,
+    "measured",
+    "start"
+   ],
+   [
+    "2024-07",
+    null,
+    "no_data",
+    "start"
+   ],
+   [
+    "2024-08",
+    null,
+    "no_data",
+    "start"
+   ],
+   [
+    "2024-09",
+    null,
+    "no_data",
+    "start"
+   ],
+   [
+    "2024-10",
+    null,
+    "no_data",
+    "start"
+   ],
+   [
+    "2024-11",
+    null,
+    "no_data",
+    "start"
+   ],
+   [
+    "2024-12",
+    null,
+    "no_data",
+    "start"
+   ],
+   [
+    "2025-01",
+    null,
+    "no_data",
+    "start"
+   ],
+   [
+    "2025-02",
+    null,
+    "no_data",
+    "start"
+   ],
+   [
+    "2025-03",
+    null,
+    "no_data",
+    "start"
+   ],
+   [
+    "2025-04",
+    null,
+    "no_data",
+    "start"
+   ],
+   [
+    "2023-08",
+    1,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2023-09",
+    null,
+    "no_data",
+    "cancel"
+   ],
+   [
+    "2023-10",
+    null,
+    "no_data",
+    "cancel"
+   ],
+   [
+    "2023-11",
+    null,
+    "no_data",
+    "cancel"
+   ],
+   [
+    "2023-12",
+    null,
+    "no_data",
+    "cancel"
+   ],
+   [
+    "2024-01",
+    2,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2024-02",
+    1,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2024-03",
+    null,
+    "no_data",
+    "cancel"
+   ],
+   [
+    "2024-04",
+    null,
+    "no_data",
+    "cancel"
+   ],
+   [
+    "2024-05",
+    null,
+    "no_data",
+    "cancel"
+   ],
+   [
+    "2024-06",
+    null,
+    "no_data",
+    "cancel"
+   ],
+   [
+    "2024-07",
+    null,
+    "no_data",
+    "cancel"
+   ],
+   [
+    "2024-08",
+    null,
+    "no_data",
+    "cancel"
+   ],
+   [
+    "2024-09",
+    null,
+    "no_data",
+    "cancel"
+   ],
+   [
+    "2024-10",
+    null,
+    "no_data",
+    "cancel"
+   ],
+   [
+    "2024-11",
+    1,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2024-12",
+    null,
+    "no_data",
+    "cancel"
+   ],
+   [
+    "2025-01",
+    null,
+    "no_data",
+    "cancel"
+   ],
+   [
+    "2025-02",
+    1,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2025-03",
+    1,
+    "measured",
+    "cancel"
+   ],
+   [
+    "2025-04",
+    null,
+    "no_data",
+    "cancel"
+   ]
+  ]
+ },
+ "parents": {
+  "UTI": "TH"
+ },
+ "display": {
+  "chart": "inout",
+  "transform": "none",
+  "scale": "landometer-series-10-v8",
+  "question": "แต่ละเดือนมีโรงงานเริ่มและเลิกกี่แห่ง",
+  "questionEn": "How many factories started and closed each month",
+  "table": true
+ },
+ "direction": {
+  "rule": "monthly-12v12",
+  "flatPct": 2,
+  "minMeasured": 22,
+  "consistency": [
+   80,
+   60
+  ]
+ },
+ "notes": [
+  "เดือนที่คำตอบของ production ไม่มีแถวของพื้นที่เป็น no_data ไม่ใช่ศูนย์ จนกว่าแหล่งยืนยัน",
+  "production หยุดที่ เม.ย. 2568 · 21 เดือนยังไม่พอบอกทิศทาง (ต้องมีค่าวัดได้อย่างน้อย 22 จาก 24 เดือน)"
+ ]
+}
