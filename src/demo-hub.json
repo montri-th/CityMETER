@@ -4,10 +4,10 @@
   "origin": "https://montri-th.github.io",
   "shell": {
     "name": "citymeter-shell",
-    "version": "0.6.10",
+    "version": "0.6.11",
     "list": "js/shell/datasets.js",
-    "sha256": "4c25b6bf3837a0f563a07c4684821719ea13ea920cab11439c5a6d85b711ec3a",
-    "demos": 22
+    "sha256": "93b1a7bd7699987709d8469e468f0ba6a6118ddfb6a4eaff3b036992f42fc494",
+    "demos": 23
   },
   "registry": {
     "tab": "R01_DATASETS",
@@ -16,8 +16,8 @@
       "dataset_group",
       "demo_web_url"
     ],
-    "readAt": "2026-12-09",
-    "readAtTh": "9 ธ.ค. 2569",
+    "readAt": "2026-12-12",
+    "readAtTh": "12 ธ.ค. 2569",
     "except": {
       "th": "Administrative Area อยู่กลุ่ม Location ตามคำตอบของเจ้าของ 2 ธ.ค. 2569 เพราะแถวทะเบียน research.TH.local-administrative-organizations ยังไม่มี dataset_group",
       "en": "Administrative Area is in Location by the owner’s answer of 2026-12-02: its registry row, research.TH.local-administrative-organizations, has no dataset_group yet."
@@ -25,9 +25,9 @@
   },
   "production": {
     "page": "https://landometer.com/v3/citymeter",
-    "checkedAt": "2026-12-09",
-    "checkedAtTh": "9 ธ.ค. 2569",
-    "method": "each demo code opened as https://landometer.com/v3/citymeter?d=<code>: HTTP 200 with that dataset's own page title means production carries it; 404 means it does not yet. industrialEstate, cameraShops, luxuryBrands, pharmacy and transit answered 404; Commercial District, Fitness, University and Administrative Area write no code, and commercialDistrict, fitness, university and administrativeArea answered 404 too. road answers 301 to ?d=roadDna since (on 2026-12-04 it answered 200 with the page title of Road DNA, “รูปแบบโครงข่ายถนน”, by its prefix): production has no road dataset of its own. opticalShops answered 404 (2026-12-09). tourism answered 200 with the page title of the tourism dataset (“ความต้องการท่องเที่ยว: จำนวนนักท่องเที่ยวและค่าใช้จ่าย”); every other code answered 200 with its own dataset's page title, as on 2026-11-25, 2026-11-27 and 2026-12-04."
+    "checkedAt": "2026-12-12",
+    "checkedAtTh": "12 ธ.ค. 2569",
+    "method": "each demo code opened as https://landometer.com/v3/citymeter?d=<code>: HTTP 200 with that dataset's own page title means production carries it; 404 means it does not yet. industrialEstate, cameraShops, luxuryBrands, pharmacy and transit answered 404; Commercial District, Fitness, University and Administrative Area write no code, and commercialDistrict, fitness, university and administrativeArea answered 404 too. road answers 301 to ?d=roadDna since (on 2026-12-04 it answered 200 with the page title of Road DNA, “รูปแบบโครงข่ายถนน”, by its prefix): production has no road dataset of its own. opticalShops answered 404 (2026-12-09). tourism answered 200 with the page title of the tourism dataset (“ความต้องการท่องเที่ยว: จำนวนนักท่องเที่ยวและค่าใช้จ่าย”); every other code answered 200 with its own dataset's page title, as on 2026-11-25, 2026-11-27 and 2026-12-04. company answered 200 with the page title of its dataset (“บริษัทจดทะเบียน: สถานะและทุน”) on 2026-12-12; the other codes were not checked again that day."
   },
   "sources": {
     "list": "citymeter-shell 0.6.10 js/shell/datasets.js, the dataset picker in every demo header: path, name and group; every demo on 0.6.10 since 2026-12-12 (0.6.10 renames Tourism Tourist Destination, path touristdestination, owner 2026-12-12; 0.6.9 added Optical Shops to 0.6.8's list; 0.6.8 added Road to 0.6.7's list; 0.6.7 added Administrative Area to 0.6.6's list; 0.6.6 added Tourism to 0.6.5's list; 0.6.5 changed only js/shell/header.js — the language link no longer writes its words again as it is pressed, so EN can be clicked in Safari — and kept 0.6.4's list, which marks Shopping Center as a demo with English on 0.6.3's list, which added Housing Estate)",
@@ -234,6 +234,28 @@
       },
       "summary": {
         "th": "ย่านกลาง 395 ย่านทั่วประเทศ รวมย่านที่พัก 37 ย่าน เทียบกับ 16 ชุดข้อมูล CityMETER ทั้ง Land Location Living บนแผนที่ 3 มิติ"
+      },
+      "catalog": null
+    },
+    {
+      "path": "company",
+      "name": "Company",
+      "group": "Location",
+      "registryId": "research.TH.company",
+      "code": "company",
+      "production": "company",
+      "languages": [
+        "th",
+        "en"
+      ],
+      "question": {
+        "th": "นิติบุคคลที่จด VAT มีสำนักงานใหญ่และสาขาอยู่ที่ไหน และเกิดใหม่หรือเลิกไปมากแค่ไหน"
+      },
+      "questionDraft": {
+        "en": "Where do VAT-registered juristic persons have their head offices and branches, and how many are born or dissolved?"
+      },
+      "summary": {
+        "th": "แผนที่ 3 มิติของนิติบุคคลที่จด VAT ทั่วไทย: สำนักงานใหญ่ สาขา และจดใหม่/จดเลิกรายเดือน ไล่จากจังหวัดถึงตำบลและแขวง"
       },
       "catalog": null
     },
