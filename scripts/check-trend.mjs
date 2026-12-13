@@ -10,6 +10,7 @@
  * carries no number (missing is never zero); periods follow the grain and stay inside the file's time; one point per
  * period (and part); not_yet only after the last measured point; segments of one definition never overlap and every
  * point falls in one; parents are areas of the same file; and, with --areas, every area is in the demo's area index.
+ * A stock (`measure.stock`, citymeter-shell 0.7.2) is read by its 12-month averages; an S3 measure is never a stock.
  * --self-test runs the fixtures: the good ones must pass, each bad one must fail with the message it names in `$expect`.
  */
 import {readFileSync, readdirSync} from 'node:fs';
@@ -45,6 +46,8 @@ export function checkTrend(doc, {areas = null} = {}) {
     for (const k of ['id', 'th', 'en', 'unit']) if (typeof m[k] !== 'string' || !m[k]) err(`measure.${k}`, 'missing');
     if (!KINDS.includes(m.kind)) err('measure.kind', `must be one of ${KINDS.join(' ')}`);
     if (typeof m.additive !== 'boolean') err('measure.additive', 'must be true or false');
+    if (m.stock !== undefined && typeof m.stock !== 'boolean') err('measure.stock', 'must be true or false when given');
+    if (m.stock === true && m.kind === 'S3') err('measure.stock', 'an S3 measure counts flows, never a stock');
     if (m.parts !== undefined) {
       if (!Array.isArray(m.parts) || m.parts.length < 2) err('measure.parts', 'at least two parts');
       else m.parts.forEach((p, i) => { if (!isObj(p) || !p.id || !p.th || !p.en) err(`measure.parts[${i}]`, 'needs id, th and en'); });
@@ -103,6 +106,7 @@ export function checkTrend(doc, {areas = null} = {}) {
     if (!g.id) err(where, 'missing id');
     else if (ids.has(g.id)) err(where, 'duplicate id'); else ids.add(g.id);
     if (!g.definition) err(where, 'missing definition');
+    if (g.definitionEn !== undefined && (typeof g.definitionEn !== 'string' || !g.definitionEn)) err(where, 'definitionEn must be a non-empty string when given');
     if (grain && (!periodRe(grain).test(g.from || '') || !periodRe(grain).test(g.to || ''))) err(where, `from and to must be ${grain === 'month' ? 'yyyy-mm' : 'yyyy'}`);
     if (g.from > g.to) err(where, 'from is after to');
   });
