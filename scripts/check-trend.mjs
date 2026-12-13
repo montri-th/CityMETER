@@ -13,7 +13,7 @@
  * A stock (`measure.stock`, citymeter-shell 0.7.2) is read by its 12-month averages; an S3 measure is never a stock.
  * --self-test runs the fixtures: the good ones must pass, each bad one must fail with the message it names in `$expect`.
  */
-import {readFileSync, readdirSync} from 'node:fs';
+import {readFileSync, readdirSync, realpathSync} from 'node:fs';
 import {join, dirname, basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -235,7 +235,14 @@ function selfTest() {
   return failures;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+/** True when this file is the script node runs, also through a symlink or a relative path (P-T37: through a symlink the
+ * old test compared two different paths, checked nothing and exited 0). */
+export function isMain(moduleUrl = import.meta.url, argv1 = process.argv[1]) {
+  if (!argv1) return false;
+  try { return realpathSync(fileURLToPath(moduleUrl)) === realpathSync(argv1); } catch { return false; }
+}
+
+if (isMain()) {
   const args = process.argv.slice(2);
   if (args.includes('--self-test')) process.exit(selfTest() ? 1 : 0);
   const i = args.indexOf('--areas');
