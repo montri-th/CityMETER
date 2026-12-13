@@ -1,0 +1,742 @@
+{
+ "schema": "citymeter-new-demo-starter/1",
+ "version": "1.0.0",
+ "updated": "2026-12-14",
+ "task": "TS-71 (docs/time-series/plan.json, template NEW-DEMO)",
+ "purpose": {
+  "th": "สูตรเริ่มเดโมใหม่ของครอบครัว CityMETER ที่มีแผงแนวโน้มตั้งแต่วันแรก: เลือกเดโมต้นแบบ คัดไฟล์ที่ commit ที่ปัก แทนตัวตนและข้อมูลทีละขั้น แล้วตรวจด้วย scripts/check-new-demo.mjs",
+  "en": "How to start a new CityMETER family demo with a trend panel from day one: pick a reference demo, copy it at its pinned commit, replace its identity and data step by step, and check it with scripts/check-new-demo.mjs"
+ },
+ "readFirst": [
+  "docs/new-demo/STARTER.md",
+  "docs/time-series/README.md",
+  "docs/time-series/trend.schema.json",
+  "scripts/check-trend.mjs"
+ ],
+ "shell": {
+  "name": "citymeter-shell",
+  "version": "0.7.2",
+  "manifest": "js/shell/manifest.json",
+  "rule": {
+   "th": "ไฟล์ใน js/shell/ และไฟล์ใน shared ของ manifest เป็นไบต์เดียวกันทุกเดโม ห้ามแก้ใน repo เดียว ใช้ชุดกลางรุ่นล่าสุดของครอบครัว",
+   "en": "js/shell/ and the manifest's shared files are the same bytes in every demo: never edit them in one repository; use the family's newest shell"
+  }
+ },
+ "archetypes": [
+  {
+   "id": "brand-shops",
+   "th": "ร้านที่มีแบรนด์",
+   "en": "Branded shops",
+   "repo": "montri-th/opticalshops",
+   "commit": "4aa555b8349d46b4daef6f041e29bf1418b2ee49",
+   "version": "0.1.6",
+   "productId": "citymeter-optical-shops",
+   "themeKey": "citymeter-optical-theme",
+   "languages": "th en",
+   "dataScript": "scripts/build-data.py",
+   "trend": {
+    "has": false,
+    "add": {
+     "th": "คัด `js/trend-view.js` และ `tests/trend-view.test.js` ของ Grocery แล้วเขียน `trendAt` ใหม่ตามการเลือกพื้นที่ของหน้า (Optical Shops มีแค่จังหวัด: รหัสจังหวัดจาก `at=` หรือ `TH`) ต่อเข้าหน้าแบบที่ `js/app.js` ของ Grocery ทำ (`state.trend` · ตัวโหลดไฟล์ · `trendCtx` · ชิปช่วงเวลา) และเพิ่มส่วนแนวโน้มใน `renderOverview` ของ `js/panel.js` โดยให้ที่มาของไฟล์อยู่ใน `<span>` ของตัวเองในบรรทัดท้าย คำแปลของหัวข้อใส่ใน `js/lang-en.js` และส่ง `lang: LANG` จาก `js/shell/i18n.js`",
+     "en": "copy Grocery's `js/trend-view.js` and `tests/trend-view.test.js`, rewrite `trendAt` for the page's selection (Optical Shops has provinces only: the province code of `at=`, or `TH`), wire it the way Grocery's `js/app.js` does (`state.trend`, the file loader, `trendCtx`, the range chips), and add the section to `renderOverview` in `js/panel.js` with the file's source in its own `<span>` of the foot line; the heading's English goes in `js/lang-en.js` and `lang: LANG` comes from `js/shell/i18n.js`"
+    }
+   },
+   "useWhen": {
+    "th": "ร้านของแบรนด์ที่อยู่ในย่าน ศูนย์การค้า และจังหวัด จำนวนหลักร้อยถึงหลักพันแห่ง",
+    "en": "a brand's shops in neighbourhoods, shopping centers and provinces, hundreds to a few thousand of them"
+   }
+  },
+  {
+   "id": "many-points",
+   "th": "จุดจำนวนมาก",
+   "en": "Many points",
+   "repo": "montri-th/grocery",
+   "commit": "c56f42da0a48343febbe52289fbba0f073a4d99e",
+   "version": "0.5.0",
+   "productId": "citymeter-grocery",
+   "themeKey": "citymeter-grocery-theme",
+   "languages": "th",
+   "dataScript": "scripts/build-data.py",
+   "trend": {
+    "has": true,
+    "reads": [
+     "population"
+    ],
+    "files": [
+     "js/trend-view.js",
+     "js/app.js",
+     "js/panel.js",
+     "tests/trend-view.test.js"
+    ]
+   },
+   "useWhen": {
+    "th": "สถานที่หลายหมื่นแห่งหลายแบรนด์ ที่แผนที่และจำนวนตามพื้นที่เล่าเรื่อง",
+    "en": "tens of thousands of places of many brands, where the map and the counts by area tell the story"
+   }
+  },
+  {
+   "id": "areas",
+   "th": "เขตปกครอง",
+   "en": "Administrative areas",
+   "repo": "montri-th/administrativearea",
+   "commit": "08f4e910a152c4d8392a737381d8110d5333f6a9",
+   "version": "0.5.0",
+   "productId": "citymeter-administrativearea",
+   "themeKey": "citymeter-administrativearea-theme",
+   "languages": "th en",
+   "dataScript": "scripts/build-data.py",
+   "trend": {
+    "has": true,
+    "own": [
+     "population",
+     "population.age-0-14",
+     "population.age-15-59",
+     "population.age-60-plus",
+     "population.female-15-59",
+     "visitors",
+     "visitors-year",
+     "vehicles-new",
+     "vehicles-new-motorcycle",
+     "vehicles-new-all",
+     "companies",
+     "companies-capital",
+     "local-revenue"
+    ],
+    "builder": "scripts/build-trend.py",
+    "files": [
+     "js/trend-view.js",
+     "js/app.js",
+     "tests/trend-view.test.js"
+    ]
+   },
+   "useWhen": {
+    "th": "ชุดข้อมูลของพื้นที่ (จังหวัด อปท. แขวง) ไม่ใช่ของสถานที่ หรือชุดที่เผยแพร่ชุดบริบทให้เดโมอื่นอ่าน",
+    "en": "a dataset of areas (provinces, local governments, khwaeng) rather than places, or one that publishes context sets other demos read"
+   }
+  },
+  {
+   "id": "living-places",
+   "th": "สถานที่ฝั่ง Living",
+   "en": "Living places",
+   "repo": "montri-th/hospital",
+   "commit": "180504effd8b32870c027e1a1b83458f7ef2debb",
+   "version": "0.6.0",
+   "productId": "citymeter-hospital",
+   "themeKey": "citymeter-hospital-theme",
+   "languages": "th en",
+   "dataScript": "scripts/build-data.py",
+   "trend": {
+    "has": true,
+    "reads": [
+     "population.age-60-plus",
+     "population.age-15-59",
+     "population.age-0-14"
+    ],
+    "files": [
+     "js/trend-view.js",
+     "js/app.js",
+     "js/panel.js",
+     "tests/trend-view.test.js"
+    ]
+   },
+   "useWhen": {
+    "th": "สถานที่ที่ให้บริการคน (สถานพยาบาล โรงเรียน บริการ) โดยมีคนในพื้นที่เป็นบริบท",
+    "en": "places that serve people (health care, schools, services), with the people of the area as context"
+   }
+  },
+  {
+   "id": "land",
+   "th": "ฝั่ง Land",
+   "en": "Land",
+   "repo": "montri-th/housingestate",
+   "commit": "e8d934f27a7135700ddcbacc69129ea2ff681db6",
+   "version": "0.4.0",
+   "productId": "citymeter-housingestate",
+   "themeKey": "citymeter-housingestate-theme",
+   "languages": "th en",
+   "dataScript": "scripts/build-data.py",
+   "trend": {
+    "has": true,
+    "own": [
+     "launches by year, built in the page from the records (series kind S5, events, no direction word)"
+    ],
+    "reads": [
+     "population"
+    ],
+    "files": [
+     "js/trend-view.js",
+     "js/app.js",
+     "js/panel.js",
+     "tests/trend-view.test.js"
+    ]
+   },
+   "useWhen": {
+    "th": "โครงการหรือไซต์ที่ระเบียนมีวันที่ เช่น ปีเปิดตัว (ประวัติของสิ่งที่อยู่ในระเบียนวันนี้ ไม่ใช่ทั้งอดีต)",
+    "en": "projects or sites whose records carry a date such as a launch year (a history of what the records hold today, never the whole past)"
+   }
+  }
+ ],
+ "steps": [
+  {
+   "id": "S1",
+   "th": "แจ้งเจ้าของก่อนสร้าง repo (ใช้ชื่อที่เจ้าของอนุมัติ) · ระหว่างรอทำในเครื่องได้",
+   "en": "Tell the owner before creating the repository (the name the owner approved); work locally meanwhile"
+  },
+  {
+   "id": "S2",
+   "th": "เลือกต้นแบบตามตารางข้อ 2 (`archetypes`)",
+   "en": "Pick the reference whose useWhen fits (`archetypes`)"
+  },
+  {
+   "id": "S3",
+   "th": "คัดไฟล์ของต้นแบบที่ commit ที่ปักด้วย `git archive` ลงโฟลเดอร์ใหม่ แล้ว `git init` (ไม่พาประวัติของต้นแบบมา) · `npm test` ต้องผ่านก่อนแก้",
+   "en": "Copy the reference's files at the pinned commit with `git archive` into a new folder, then `git init` (the reference's history stays behind); `npm test` passes before any change"
+  },
+  {
+   "id": "S4",
+   "th": "แทนตัวตนทุกช่องตามข้อ 4 (`identity`) รุ่นเริ่ม `0.1.0` cache tag ใหม่ค่าเดียว แล้วค้นชื่อ รหัส และที่อยู่ของต้นแบบทั้งโฟลเดอร์ ทุกจุดที่เหลือต้องแทน หรือออกไปพร้อมไฟล์ของชุดข้อมูลต้นแบบ (ข้อ 6 และ 8)",
+   "en": "Replace every identity field (`identity`): version `0.1.0`, one new cache tag; then search the folder for the reference's name, id and addresses: every hit is replaced or leaves with the reference's dataset files (steps 6 and 8)"
+  },
+  {
+   "id": "S5",
+   "th": "ชุดกลาง: `js/shell/` และไฟล์ shared ตรง manifest ทุกไบต์ ใช้รุ่นล่าสุดของครอบครัว",
+   "en": "Shell: `js/shell/` and the shared files equal to the manifest, every byte, at the family's newest release"
+  },
+  {
+   "id": "S6",
+   "th": "ข้อมูล: เอาไฟล์ข้อมูล สคริปต์ และเทสต์ของชุดข้อมูลต้นแบบออก ส่งออกชีตวิจัยเป็น xlsx เก็บ SHA-256 ขนาด และจำนวนแถวในใบรับ ไม่ commit ไฟล์ส่งออก แล้วสร้าง `data/` ด้วย `scripts/build-data.py` · ค่าที่ไม่มีเป็น `no_data`",
+   "en": "Data: remove the reference's own dataset files, scripts and tests; export the research sheet as xlsx, keep its SHA-256, bytes and rows in a receipt, never commit the export; build `data/` with `scripts/build-data.py`; a missing value is `no_data`"
+  },
+  {
+   "id": "S7",
+   "th": "แผงแนวโน้มวันแรก: ชุดของตัวเองเมื่อระเบียนมีวันที่จริง และชุดบริบทที่อ่านผ่าน URL สัมพัทธ์ (`contextSets`)",
+   "en": "Trend panel from day one: a series of its own when the records carry real dates, and context sets read by a relative URL (`contextSets`)"
+  },
+  {
+   "id": "S8",
+   "th": "เขียน `AGENTS.md` `PRODUCT_STATEMENT.md` `DATA_METHOD.md` `README.md` `design-intent.json` และ `handoff/` ใหม่ให้เป็นของชุดข้อมูลใหม่ คงกติกาครอบครัวที่ยังใช้",
+   "en": "Rewrite `AGENTS.md`, `PRODUCT_STATEMENT.md`, `DATA_METHOD.md`, `README.md`, `design-intent.json` and `handoff/` for the new dataset, keeping the family rules that still apply"
+  },
+  {
+   "id": "S9",
+   "th": "ตรวจ: `npm test` · `check-trend.mjs` · `check-new-demo.mjs` · ดูหน้าไทยและอังกฤษบนจอกว้างและ 393 px",
+   "en": "Check: `npm test`, `check-trend.mjs`, `check-new-demo.mjs`, and look at Thai and English on a wide screen and at 393 px"
+  },
+  {
+   "id": "S10",
+   "th": "เปิด pull request รออนุมัติก่อน merge · ขึ้นเมนูครอบครัวในงาน family sync ของรอบ · ตรวจหน้าจริงหลังขึ้น",
+   "en": "Open a pull request and wait for approval before the merge; join the family menu in the round's family sync; audit the live page"
+  }
+ ],
+ "identity": [
+  {
+   "files": [
+    "package.json"
+   ],
+   "fields": [
+    "name",
+    "version"
+   ],
+   "th": "`name` (= productId รูปแบบ `citymeter-<id>`) · `version`",
+   "en": "`name` (= productId, `citymeter-<id>`) · `version`"
+  },
+  {
+   "files": [
+    "design-intent.json"
+   ],
+   "fields": [
+    "productVersion"
+   ],
+   "th": "`productVersion`",
+   "en": "`productVersion`"
+  },
+  {
+   "files": [
+    "handoff/product-brief.json"
+   ],
+   "fields": [
+    "productId",
+    "productVersion",
+    "repository",
+    "liveUrl",
+    "delivery.cacheTag",
+    "releaseTag"
+   ],
+   "th": "`productId` · `productVersion` · `repository` · `liveUrl` · `delivery.cacheTag` และ `releaseTag` เมื่อมี · ช่องอื่นที่มีที่อยู่ของต้นแบบ (เช่น `citymeterPagesUrl` `familyUrl`)",
+   "en": "`productId` · `productVersion` · `repository` · `liveUrl` · `delivery.cacheTag` and `releaseTag` when there · any other field holding the reference's addresses (e.g. `citymeterPagesUrl`, `familyUrl`)"
+  },
+  {
+   "files": [
+    "handoff/product-statement.json",
+    "handoff/implementation-plan.json"
+   ],
+   "optional": true,
+   "fields": [
+    "productId",
+    "productVersion"
+   ],
+   "th": "`productId` · `productVersion`",
+   "en": "`productId` · `productVersion`"
+  },
+  {
+   "files": [
+    "handoff/handoff.schema.json"
+   ],
+   "optional": true,
+   "fields": [
+    "properties.productId.const"
+   ],
+   "th": "`properties.productId.const`",
+   "en": "`properties.productId.const`"
+  },
+  {
+   "files": [
+    "index.html"
+   ],
+   "fields": [
+    "title",
+    "og:title",
+    "product-name",
+    "h1#dataset-title",
+    "help-public-site",
+    "og:url",
+    "hreflang",
+    "launch.js data-*",
+    "links",
+    "brand link",
+    "citymeter:languages",
+    "?v="
+   ],
+   "th": "`<title>` และ `og:title` (`<ชื่อ> · CityMETER`) · ชื่อในแถบหัว (`.product-name`) `h1#dataset-title` และลิงก์ช่วยเหลือ (`เว็บ <ชื่อ>`) · `og:url` และลิงก์ `hreflang` · `data-public` `data-name` `data-theme-key` (`citymeter-<id>-theme`) `data-reading` `data-reading-en` `data-boundary` `data-boundary-en` ของ `launch.js` · ลิงก์ไปหน้าเว็บและ repo · ลิงก์ CityMETER (`?d=<ชุดข้อมูล>` เฉพาะเมื่อชุดข้อมูลมีใน production) · `citymeter:languages` · ทุก `?v=` รวม import map",
+   "en": "`<title>` and `og:title` (`<name> · CityMETER`) · the header name (`.product-name`), `h1#dataset-title` and the help link (`เว็บ <name>`) · `og:url` and the `hreflang` links · `data-public`, `data-name`, `data-theme-key` (`citymeter-<id>-theme`), `data-reading`, `data-reading-en`, `data-boundary`, `data-boundary-en` of `launch.js` · the links to the live page and the repository · the CityMETER brand link (`?d=<dataset key>` only when the dataset is on production) · `citymeter:languages` · every `?v=` tag, the import map included"
+  },
+  {
+   "files": [
+    "js/app.js"
+   ],
+   "optional": true,
+   "fields": [
+    "THEME_KEY"
+   ],
+   "th": "`THEME_KEY` ให้เท่า `data-theme-key`",
+   "en": "`THEME_KEY`, equal to `data-theme-key`"
+  },
+  {
+   "files": [
+    "scripts/build-handoff.mjs"
+   ],
+   "optional": true,
+   "fields": [
+    "productId",
+    "repository",
+    "liveUrl"
+   ],
+   "th": "`productId` · `repository` · `liveUrl`",
+   "en": "`productId` · `repository` · `liveUrl`"
+  },
+  {
+   "files": [
+    "scripts/verify-live.mjs"
+   ],
+   "optional": true,
+   "fields": [
+    "--base"
+   ],
+   "th": "ค่าเริ่มต้นของ `--base`",
+   "en": "the default of `--base`"
+  },
+  {
+   "files": [
+    "site.webmanifest"
+   ],
+   "fields": [
+    "name",
+    "short_name"
+   ],
+   "th": "`name` (`<ชื่อ> · CityMETER`) · `short_name` (`<ชื่อ>`)",
+   "en": "`name` (`<name> · CityMETER`) · `short_name` (`<name>`)"
+  },
+  {
+   "files": [
+    "tests/"
+   ],
+   "fields": [
+    "productId"
+   ],
+   "th": "เทสต์ที่ปัก productId ของต้นแบบ (เช่น `tests/release.test.js` ของ Hospital)",
+   "en": "every test that pins the reference's productId (e.g. Hospital's `tests/release.test.js`)"
+  }
+ ],
+ "contextSets": [
+  {
+   "id": "population",
+   "path": "../administrativearea/data/trend/population/<CODE>.json",
+   "measure": "population",
+   "th": "คนในทะเบียน",
+   "en": "Registered population",
+   "unit": "คน",
+   "unitEn": "people",
+   "kind": "S1",
+   "grain": "month",
+   "stock": true,
+   "areas": {
+    "th": "ไฟล์ละจังหวัด (77 ไฟล์): ประเทศ จังหวัด และอำเภอหรือเขตของจังหวัด (928 อำเภอ/เขต รวมทุกไฟล์) · TH.json มีประเทศอย่างเดียว",
+    "en": "one file per province (77 files): the country, the province and its districts (928 districts in all) · TH.json holds the country alone"
+   }
+  },
+  {
+   "id": "population.age-0-14",
+   "path": "../administrativearea/data/trend/population/<CODE>.age-0-14.json",
+   "measure": "population-age-0-14",
+   "th": "คนอายุ 0–14 ปี",
+   "en": "People aged 0–14",
+   "unit": "คน",
+   "unitEn": "people",
+   "kind": "S1",
+   "grain": "month",
+   "stock": true,
+   "areas": {
+    "th": "ไฟล์ละจังหวัด (77 ไฟล์): ประเทศ จังหวัด และอำเภอหรือเขตของจังหวัด (928 อำเภอ/เขต รวมทุกไฟล์) · TH.age-0-14.json มีประเทศอย่างเดียว",
+    "en": "one file per province (77 files): the country, the province and its districts (928 districts in all) · TH.age-0-14.json holds the country alone"
+   }
+  },
+  {
+   "id": "population.age-15-59",
+   "path": "../administrativearea/data/trend/population/<CODE>.age-15-59.json",
+   "measure": "population-age-15-59",
+   "th": "คนอายุ 15–59 ปี",
+   "en": "People aged 15–59",
+   "unit": "คน",
+   "unitEn": "people",
+   "kind": "S1",
+   "grain": "month",
+   "stock": true,
+   "areas": {
+    "th": "ไฟล์ละจังหวัด (77 ไฟล์): ประเทศ จังหวัด และอำเภอหรือเขตของจังหวัด (928 อำเภอ/เขต รวมทุกไฟล์) · TH.age-15-59.json มีประเทศอย่างเดียว",
+    "en": "one file per province (77 files): the country, the province and its districts (928 districts in all) · TH.age-15-59.json holds the country alone"
+   }
+  },
+  {
+   "id": "population.age-60-plus",
+   "path": "../administrativearea/data/trend/population/<CODE>.age-60-plus.json",
+   "measure": "population-age-60-plus",
+   "th": "คนอายุ 60 ปีขึ้นไป",
+   "en": "People aged 60 and over",
+   "unit": "คน",
+   "unitEn": "people",
+   "kind": "S1",
+   "grain": "month",
+   "stock": true,
+   "areas": {
+    "th": "ไฟล์ละจังหวัด (77 ไฟล์): ประเทศ จังหวัด และอำเภอหรือเขตของจังหวัด (928 อำเภอ/เขต รวมทุกไฟล์) · TH.age-60-plus.json มีประเทศอย่างเดียว",
+    "en": "one file per province (77 files): the country, the province and its districts (928 districts in all) · TH.age-60-plus.json holds the country alone"
+   }
+  },
+  {
+   "id": "population.female-15-59",
+   "path": "../administrativearea/data/trend/population/<CODE>.female-15-59.json",
+   "measure": "population-female-15-59",
+   "th": "ผู้หญิงอายุ 15–59 ปี",
+   "en": "Women aged 15–59",
+   "unit": "คน",
+   "unitEn": "people",
+   "kind": "S1",
+   "grain": "month",
+   "stock": true,
+   "areas": {
+    "th": "ไฟล์ละจังหวัด (77 ไฟล์): ประเทศ จังหวัด และอำเภอหรือเขตของจังหวัด (928 อำเภอ/เขต รวมทุกไฟล์) · TH.female-15-59.json มีประเทศอย่างเดียว",
+    "en": "one file per province (77 files): the country, the province and its districts (928 districts in all) · TH.female-15-59.json holds the country alone"
+   }
+  },
+  {
+   "id": "visitors",
+   "path": "../administrativearea/data/trend/visitors.json",
+   "measure": "visitors",
+   "th": "ผู้เยี่ยมเยือน",
+   "en": "Visitors",
+   "unit": "คน-ครั้ง",
+   "unitEn": "visits",
+   "kind": "S1",
+   "grain": "month",
+   "areas": {
+    "th": "77 จังหวัด (ไม่มีเส้นของประเทศ)",
+    "en": "77 provinces (no line for the country)"
+   }
+  },
+  {
+   "id": "visitors-year",
+   "path": "../administrativearea/data/trend/visitors-year.json",
+   "measure": "visitors-year",
+   "th": "ผู้เยี่ยมเยือนรายปี",
+   "en": "Visitors by year",
+   "unit": "คน-ครั้ง",
+   "unitEn": "visits",
+   "kind": "S1",
+   "grain": "year",
+   "areas": {
+    "th": "77 จังหวัด (ไม่มีเส้นของประเทศ)",
+    "en": "77 provinces (no line for the country)"
+   }
+  },
+  {
+   "id": "vehicles-new",
+   "path": "../administrativearea/data/trend/vehicles-new.json",
+   "measure": "vehicles-new",
+   "th": "รถจดทะเบียนใหม่ รย.1–3",
+   "en": "New vehicle registrations, types 1–3",
+   "unit": "คัน",
+   "unitEn": "vehicles",
+   "kind": "S1",
+   "grain": "month",
+   "areas": {
+    "th": "ประเทศและ 77 จังหวัด",
+    "en": "the country and 77 provinces"
+   }
+  },
+  {
+   "id": "vehicles-new-motorcycle",
+   "path": "../administrativearea/data/trend/vehicles-new-motorcycle.json",
+   "measure": "vehicles-new-motorcycle",
+   "th": "รถจักรยานยนต์จดทะเบียนใหม่ รย.12",
+   "en": "New motorcycle registrations, type 12",
+   "unit": "คัน",
+   "unitEn": "vehicles",
+   "kind": "S1",
+   "grain": "month",
+   "areas": {
+    "th": "ประเทศและ 77 จังหวัด",
+    "en": "the country and 77 provinces"
+   }
+  },
+  {
+   "id": "vehicles-new-all",
+   "path": "../administrativearea/data/trend/vehicles-new-all.json",
+   "measure": "vehicles-new-all",
+   "th": "รถจดทะเบียนใหม่ทุกประเภทตาม พ.ร.บ.รถยนต์",
+   "en": "New registrations of every Motor Vehicle Act type",
+   "unit": "คัน",
+   "unitEn": "vehicles",
+   "kind": "S1",
+   "grain": "month",
+   "areas": {
+    "th": "ประเทศและ 77 จังหวัด",
+    "en": "the country and 77 provinces"
+   }
+  },
+  {
+   "id": "companies",
+   "path": "../administrativearea/data/trend/companies.json",
+   "measure": "companies",
+   "th": "นิติบุคคลจดทะเบียนใหม่และเลิก",
+   "en": "Businesses registered and dissolved",
+   "unit": "ราย",
+   "unitEn": "businesses",
+   "kind": "S3",
+   "grain": "month",
+   "parts": [
+    "new",
+    "dissolved"
+   ],
+   "areas": {
+    "th": "ประเทศและ 77 จังหวัด",
+    "en": "the country and 77 provinces"
+   }
+  },
+  {
+   "id": "companies-capital",
+   "path": "../administrativearea/data/trend/companies-capital.json",
+   "measure": "companies-capital",
+   "th": "ทุนจดทะเบียนของนิติบุคคลจดใหม่",
+   "en": "Registered capital of new businesses",
+   "unit": "ล้านบาท",
+   "unitEn": "million baht",
+   "kind": "S1",
+   "grain": "month",
+   "areas": {
+    "th": "ประเทศและ 77 จังหวัด",
+    "en": "the country and 77 provinces"
+   }
+  },
+  {
+   "id": "local-revenue",
+   "path": "../administrativearea/data/trend/local-revenue.json",
+   "measure": "local-revenue",
+   "th": "รายได้ อปท. ในจังหวัด",
+   "en": "Revenue of the local governments in the province",
+   "unit": "ล้านบาท",
+   "unitEn": "million baht",
+   "kind": "S1",
+   "grain": "year",
+   "calendar": "fiscal-th",
+   "areas": {
+    "th": "77 จังหวัด (ไม่มีเส้นของประเทศ) · BKK อยู่นอกขอบเขตของแหล่ง (out_of_scope)",
+    "en": "77 provinces (no line for the country) · BKK outside the source (out_of_scope)"
+   }
+  }
+ ],
+ "requiredFiles": [
+  "AGENTS.md",
+  "PRODUCT_STATEMENT.md",
+  "DATA_METHOD.md",
+  "README.md",
+  "design-intent.json",
+  "handoff/product-brief.json",
+  "index.html",
+  "package.json",
+  "js/shell/manifest.json",
+  "js/trend-view.js",
+  "trend.css",
+  "navigation.css",
+  "tests/shell.test.js",
+  "tests/trend-view.test.js"
+ ],
+ "checks": [
+  {
+   "id": "files",
+   "th": "มีไฟล์ครบตาม `requiredFiles`",
+   "en": "every file of requiredFiles is there"
+  },
+  {
+   "id": "shell",
+   "th": "ไฟล์ใน `js/shell/` และไฟล์ shared ตรง SHA-256 ใน manifest และรุ่นชุดกลางเท่า `shell.version` (ใส่ `--family` เพื่อเทียบ manifest กับเดโมอื่นของครอบครัว)",
+   "en": "every shell and shared file matches the manifest's SHA-256 and the shell is shell.version (with --family, the manifest equals another family demo's)"
+  },
+  {
+   "id": "discovery",
+   "th": "`index.html` มี `robots` `noindex, nofollow`",
+   "en": "index.html carries robots noindex, nofollow"
+  },
+  {
+   "id": "languages",
+   "th": "`index.html` ประกาศไทยและอังกฤษ (`citymeter:languages` = `th en`)",
+   "en": "index.html declares Thai and English"
+  },
+  {
+   "id": "versions",
+   "th": "รุ่นเดียวกันใน `package.json` `design-intent.json` และ JSON ของ `handoff/` ทุกไฟล์ · cache tag ใน `index.html` มีค่าเดียว ตรง `releaseTag` และ `delivery.cacheTag` ถ้ามี",
+   "en": "one version across package.json, design-intent.json and every handoff JSON; one cache tag in index.html, equal to releaseTag and delivery.cacheTag when there"
+  },
+  {
+   "id": "identity",
+   "th": "productId เดียวกันทุกจุดที่เครื่องอ่าน · ชื่อเดโมเดียวกันทุกจุดของหน้าและ `site.webmanifest` · `repository` `liveUrl` `data-public` และลิงก์ใน `index.html` เป็นที่อยู่ของเดโมนี้ · `data-theme-key` ตรง `THEME_KEY` · ไม่หลงเหลือ productId หรือ theme key ของต้นแบบ",
+   "en": "one productId in every machine spot; one display name in every spot of the page and in site.webmanifest; repository, liveUrl, data-public and the links of index.html are this demo's; data-theme-key equals THEME_KEY; no productId or theme key left from a reference"
+  },
+  {
+   "id": "trend",
+   "th": "`js/trend-view.js` ใช้ `./shell/trend.js` และมีไฟล์ของตัวเองใน `data/trend/` หรืออ่านชุดบริบทอย่างน้อยหนึ่งชุด",
+   "en": "js/trend-view.js uses ./shell/trend.js and has a file of its own in data/trend or reads at least one context set"
+  },
+  {
+   "id": "trend-files",
+   "th": "ทุกไฟล์ใน `data/trend/` ผ่าน `checkTrend` ของ `scripts/check-trend.mjs` (ยกเว้นไฟล์ receipts) และตรวจที่อยู่กับ `data/area-index.json` ถ้ามี",
+   "en": "every file in data/trend passes checkTrend of scripts/check-trend.mjs (receipts aside), its addresses checked against data/area-index.json when there is one"
+  },
+  {
+   "id": "hygiene",
+   "th": "ไม่มีไฟล์ตาราง (`.xlsx` `.xls` `.ods`) และไม่มีรหัสของชีต เอกสาร หรือไฟล์ Drive ทั้งในลิงก์และแบบเปล่า ในไฟล์ของเดโม",
+   "en": "no spreadsheet file (.xlsx, .xls, .ods) and no id of a sheet, a document or a Drive file, in a link or bare, in the demo's files"
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "th": "ทุกตัวเลขบอก ชุดข้อมูล · แหล่ง · วันที่ · ขอบเขต · ค่าที่ไม่มีเป็น no_data ไม่ใช่ 0",
+   "en": "every figure carries dataset · source · date · boundary; a missing value is no_data, never 0"
+  },
+  {
+   "id": "R2",
+   "th": "ไทยและอังกฤษ · noindex · LDS 0.9.7 สเกล 41 ค่า สีเดียวกันทั้งสองธีม · พื้นที่เป็น ไร่ หรือ ตร.กม. · ของรองไม่บังเนื้อหา",
+   "en": "Thai and English · noindex · LDS 0.9.7 full 41-sample scales, the same colours on both themes · areas in rai or km² · secondary items never cover the content"
+  },
+  {
+   "id": "R3",
+   "th": "ชุดบริบทอ่านจากเดโมเจ้าของชุดผ่าน URL สัมพัทธ์ (OD-T7) ไม่คัดลอกไฟล์ ไม่เรียก production เอง",
+   "en": "context sets are read from the demo that publishes them by a relative URL (OD-T7): never copied, never fetched from production"
+  },
+  {
+   "id": "R4",
+   "th": "ชุดบริบทคือบริบทของพื้นที่ ไม่ใช่ตัวเลขของสถานที่หรือลูกค้า",
+   "en": "a context set is the area's context, never a figure about the places or their customers"
+  },
+  {
+   "id": "R5",
+   "th": "ทิศทางตามกติกาของ js/shell/trend.js · ไม่มีเส้นประมาณการ (OD-T5) · หนึ่งนิยามต่อหนึ่งเส้น · หนึ่งบรรทัดที่มาต่อหนึ่งหน้าจอ",
+   "en": "direction words by the rules of js/shell/trend.js · no forecast line (OD-T5) · one definition per line · one provenance line per view"
+  },
+  {
+   "id": "R6",
+   "th": "สมุดรอบข้อมูลของหน้ารวม (docs/time-series/ledger/) นับระเบียนของเดโมตั้งแต่รอบแรก และแสดงบนเดโมเมื่อครบ 3 รอบ (TS-30)",
+   "en": "the hub's round ledger (docs/time-series/ledger/) counts the demo's records from its first round and shows on the demo after 3 rounds (TS-30)"
+  },
+  {
+   "id": "R7",
+   "th": "ไม่แก้ชุดกลางใน repo เดียว ขึ้นเมนูครอบครัวในงาน family sync ของรอบ",
+   "en": "never edit the shell in one repository; join the family menu in the round's family sync"
+  },
+  {
+   "id": "R8",
+   "th": "ไฟล์สาธารณะ commit และ pull request ไม่ยกคำพูดของเจ้าของ (เขียนว่า “ตามที่เจ้าของขอ”) ไม่มีรหัสชีตหรือไฟล์ Drive ไม่มีข้อมูลบุคคลหรือ credential",
+   "en": "public files, commits and pull requests never quote the owner (write “at the owner's request”), carry no sheet or Drive file id, no personal data and no credential"
+  }
+ ],
+ "dont": [
+  {
+   "id": "D1",
+   "th": "ไม่สร้าง repo ก่อนแจ้งเจ้าของ",
+   "en": "no repository before telling the owner"
+  },
+  {
+   "id": "D2",
+   "th": "ไม่เรียกจำนวนในทะเบียนที่เพิ่มว่าเป็นการเปิดร้าน (P-T07)",
+   "en": "a register that grows is never called shops opening (P-T07)"
+  },
+  {
+   "id": "D3",
+   "th": "ไม่แต่งประวัติให้ชุดที่ไม่มีวันที่",
+   "en": "no history for a set without dates"
+  },
+  {
+   "id": "D4",
+   "th": "ไม่เรียกชุดบริบทว่าจำนวนลูกค้า",
+   "en": "a context set is never called customers"
+  },
+  {
+   "id": "D5",
+   "th": "ไม่ใส่ราคา สัญญา หรือ pipeline",
+   "en": "no prices, contracts or pipeline"
+  }
+ ],
+ "acceptance": [
+  {
+   "id": "A1",
+   "th": "`npm test` ผ่าน",
+   "en": "npm test passes"
+  },
+  {
+   "id": "A2",
+   "th": "แผงแนวโน้มมีอย่างน้อยหนึ่งชุดพร้อมบรรทัดที่มาครบ",
+   "en": "the trend panel has at least one series with a full provenance line"
+  },
+  {
+   "id": "A3",
+   "th": "ไทยและอังกฤษ บน desktop และ 393 px ไม่มีข้อความล้นหรือถูกบัง",
+   "en": "Thai and English on desktop and at 393 px: nothing overflows or is covered"
+  },
+  {
+   "id": "A4",
+   "th": "จำนวนสถานที่ตรงชีตวิจัยที่ส่งออก",
+   "en": "the count of places equals the exported research sheet"
+  },
+  {
+   "id": "A5",
+   "th": "`check-new-demo.mjs` ผ่านทุกข้อ",
+   "en": "check-new-demo.mjs passes every check"
+  }
+ ],
+ "verify": [
+  "npm test",
+  "node <hub>/scripts/check-trend.mjs data/trend/*.json [--areas data/area-index.json]",
+  "node <hub>/scripts/check-new-demo.mjs . --family <a family demo>",
+  "audit the live page after publishing (Thai and English, desktop and 393 px)"
+ ]
+}
