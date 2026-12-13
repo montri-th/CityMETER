@@ -75,6 +75,10 @@
      "type": "boolean",
      "description": "Whether values of areas may be added up (counts of non-overlapping areas)."
     },
+    "stock": {
+     "type": "boolean",
+     "description": "true: a value is a level at a moment (people in the registry, shops open); false or absent: a value counts what happened in its period (visitors, new registrations). A monthly reading of a stock compares the averages of the paired months, never their sum; an S3 measure counts flows and is never a stock."
+    },
     "parts": {
      "type": "array",
      "minItems": 2,
@@ -283,6 +287,11 @@
      "definition": {
       "type": "string",
       "minLength": 1
+     },
+     "definitionEn": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The definition as an English page says it at a break; without it the English note names only the date."
      },
      "note": {
       "type": "string"
