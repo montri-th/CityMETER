@@ -2,10 +2,10 @@
  "publicCopy": {
   "of": "02-CityMETER__time-series-implementation-plan__v1__2026-12-12.json",
   "documentId": "citymeter-demo-time-series-plan",
-  "version": "1.11.0",
-  "revision": "r12",
-  "sourceBytes": 430475,
-  "sourceSha256": "de15fd2a1c43579aa70347726c62215a374b27c0c042c03e5766fdf9e527447e",
+  "version": "1.15.0",
+  "revision": "r16",
+  "sourceBytes": 459425,
+  "sourceSha256": "7314d06141cf837ad0c77bada383b0b7f1f7798b5a8dd04d314819922ac2453a",
   "decisions": [
    "OD-T19",
    "OD-T20",
@@ -17,12 +17,12 @@
   "removed": [
    {
     "what": "คำพูดของเจ้าของ",
-    "count": 63,
+    "count": 69,
     "marker": "[ตัดออกในฉบับสาธารณะ: คำพูดของเจ้าของ]"
    },
    {
     "what": "ข้อความในเครื่องหมายคำพูดที่ยกจากคำพูดของเจ้าของ",
-    "count": 12,
+    "count": 13,
     "marker": "“[ตัดออก]”"
    },
    {
@@ -32,7 +32,7 @@
    },
    {
     "what": "รหัสไฟล์ Google Drive และ Google Sheets",
-    "count": 11,
+    "count": 12,
     "marker": "[ตัดออกในฉบับสาธารณะ: รหัสไฟล์ Drive]"
    },
    {
@@ -92,12 +92,12 @@
    },
    {
     "what": "ชื่อบริการที่ไม่เปิดสาธารณะ",
-    "count": 7,
+    "count": 15,
     "marker": "[ตัดออกในฉบับสาธารณะ: ชื่อบริการที่ไม่เปิดสาธารณะ]"
    },
    {
     "what": "ชื่อเจ้าของ",
-    "count": 68,
+    "count": 74,
     "marker": "เจ้าของ"
    },
    {
@@ -116,8 +116,8 @@
  },
  "document": {
   "id": "citymeter-demo-time-series-plan",
-  "version": "1.11.0",
-  "revision": "r12",
+  "version": "1.15.0",
+  "revision": "r16",
   "file": "02-CityMETER__time-series-implementation-plan__v1__2026-12-12",
   "status": "p1_pilot_published",
   "title": {
@@ -201,6 +201,30 @@
     "revision": "r12",
     "date": "2026-12-13",
     "note": "r12 · 13 ธ.ค. 2569 · แก้ในไฟล์เดิม: School 0.7.0 แสดงแผงนักเรียนตามเวลาเป็นเดโมแรก (TS-10) · citymeter-shell 0.7.1 ให้เดโมข้อมูลใหญ่รอนานขึ้นและโหลดหน้าใหม่เองหนึ่งครั้ง (TS-35) · เจ้าของตัดสิน 00:40 00:57 และราว 01:27 น. (OD-T24 ถึง OD-T29) · merge 01:29–01:31 น. · citymeter.pages.dev ขึ้น 0.7.1 ครบ 23 เดโม (ตรวจ live 01:35–01:45 น.) · ฉบับสาธารณะสร้างจาก r12 และตัดเพิ่มสองเรื่อง"
+   },
+   {
+    "version": "1.12.0",
+    "revision": "r13",
+    "date": "2026-12-13",
+    "note": "r13 · 13 ธ.ค. 2569 · แก้ในไฟล์เดิม: บันทึกว่าระหว่างรอ merge ชุด 0.7.1 งานอื่น merge Company 0.4.2 และ pull request #7 ของ Company merge ต่อบนรุ่นนั้นโดยไม่ได้วางใหม่และทดสอบก่อน (P-T25) · ทดสอบ main หลัง merge ผ่าน 75/75 · สคริปต์ merge ตรวจว่า main ไม่ขยับแล้ว · ฉบับสาธารณะของ r12 merge แล้ว (pull request #47)"
+   },
+   {
+    "version": "1.13.0",
+    "revision": "r14",
+    "date": "2026-12-13",
+    "note": "r14 · 13 ธ.ค. 2569 · แก้ในไฟล์เดิม: เจ้าของตอบ OD-T30 เมื่อ 10:59 น. ให้เผยแพร่[ตัดออกในฉบับสาธารณะ: ชื่อบริการที่ไม่เปิดสาธารณะ] · รอบตามเวลาของ workflow สร้างและเผยแพร่แล้วตั้งแต่ 07:35 น. ด้วย main ที่มี 0.7.1 จึงไม่ได้สั่งซ้ำ · ตรวจหน้าจริงราว 11:10 น. ผ่าน · แผนชุดข้อมูลประกันสังคม 4 ชุดแยกเป็นไฟล์ของตัวเอง · ป้ายประกันสังคมในเดโม Hospital รออนุมัติ merge (pull request #30)"
+   },
+   {
+    "version": "1.14.0",
+    "revision": "r15",
+    "date": "2026-12-13",
+    "note": "r15 · 13 ธ.ค. 2569 · แก้ในไฟล์เดิม: เจ้าของอนุมัติ 14:38 น. · merge Hospital 0.5.16 (ป้ายสถานพยาบาลหลักประกันสังคม ปี 2569 · pull request #30 · 8e19d21) แล้วเผยแพร่พอร์ทัลหลักและ[ตัดออกในฉบับสาธารณะ: ชื่อบริการที่ไม่เปิดสาธารณะ] ตรวจหน้าจริงผ่านทั้งสองพอร์ทัล"
+   },
+   {
+    "version": "1.15.0",
+    "revision": "r16",
+    "date": "2026-12-13",
+    "note": "r16 · 13 ธ.ค. 2569 · แก้ในไฟล์เดิม: เจ้าของอนุมัติ 17:48 น. · TS-11 TS-12 TS-13 เผยแพร่แล้วพร้อม citymeter-shell 0.7.2 (TS-36) บน citymeter.pages.dev และ[ตัดออกในฉบับสาธารณะ: ชื่อบริการที่ไม่เปิดสาธารณะ] · TS-14 ตรวจหน้าจริงแล้ว รอเจ้าของดูภาพ (ด่าน G-T1) · งานชีตของ ChatGPT TS-31 TS-33 TS-70 เสร็จและ Claude ตรวจแล้ว · TS-30 TS-32 บันทึกรอบแรก 2026-12"
    }
   ],
   "verification": {
@@ -1177,18 +1201,20 @@
     ],
     "recommendation": "Claude แนะนำให้สั่งเอง: workflow ตั้งให้รันทุกชั่วโมงที่นาที 47 แต่ GitHub รันจริงครั้งล่าสุด 12 ธ.ค. 2569 15:28 น. · ประกอบและตรวจในเครื่องผ่านแล้วกับ head ชุดที่เผยแพร่ · ระหว่างรอ พอร์ทัลยังไม่มีแผงแนวโน้มและการรอโหลดของ 0.7.1",
     "blocks": [],
-    "status": "open",
-    "decision": null,
-    "ownerWords": null,
-    "ownerLog": null,
-    "decidedBy": null,
-    "decidedAt": null,
+    "status": "decided",
+    "decision": "สั่งเผยแพร่[ตัดออกในฉบับสาธารณะ: ชื่อบริการที่ไม่เปิดสาธารณะ]เองตอนนี้",
+    "ownerWords": "[ตัดออกในฉบับสาธารณะ: คำพูดของเจ้าของ]",
+    "ownerLog": "OL-29",
+    "decidedBy": "เจ้าของ",
+    "decidedAt": "2026-12-13T10:59+07:00",
     "delegatedToAuthor": false,
     "authorChoice": null,
-    "rejectedAlternatives": null,
-    "meaning": null,
-    "openRisk": null,
-    "scopeBasis": null
+    "rejectedAlternatives": [
+     "รอรอบตามเวลาของ workflow"
+    ],
+    "meaning": "เจ้าของอนุมัติให้เผยแพร่ แต่เมื่อได้คำตอบ รอบตามเวลาของ workflow (run 49046458748 · 07:35 น. 13 ธ.ค. 2569 · head f914ca0) ได้สร้างและเผยแพร่พอร์ทัลแล้ว (deployment 7b939795 · ตรวจหน้าจริงผ่าน 167/167 · 1,436 ไฟล์ · จุดแหล่งของ สปส. 139 จุด) จึงไม่ได้สั่งซ้ำ · Claude ตรวจใน Chrome ราว 11:10 น.: sso-source.json pin หน้ารวม e5f0bd1 · governmentoffice 68c68cf · office bfb82ce · factory 6960c66 · hospital c889c6f ตรงกับ main ขณะนั้น · ชุดกลางบนพอร์ทัลเป็น 0.7.1 และไฟล์ trend.js trend.css url.js launch.js navigation.css ตรงกันทั้ง 4 เดโม",
+    "openRisk": "ปิด 13 ธ.ค. 2569 14:43 น.: [ตัดออกในฉบับสาธารณะ: ชื่อบริการที่ไม่เปิดสาธารณะ]สร้างใหม่ด้วย hospital 8e19d21 (0.5.16) หลังเจ้าของอนุมัติ (OL-30) · run 49083198254 · deployment 047af7e6 · 168/168 live checks",
+    "scopeBasis": "OL-29 ข้อ 1"
    }
   ],
   "ownerLog": [
@@ -1432,6 +1458,51 @@
     "words": "[ตัดออกในฉบับสาธารณะ: คำพูดของเจ้าของ]",
     "changed": "ตัวเลือกที่เจ้าของเลือกในการ์ดคำถามสามข้อ ตามลำดับ: เผยแพร่ citymeter-shell 0.7.1 (OD-T27) · เผยแพร่ School 0.7.0 (OD-T28) · merge แผนฉบับสาธารณะจาก r12 หลังเผยแพร่ (OD-T29)",
     "interpretation": "เวลาเป็นค่าประมาณ (การ์ดคำถามไม่บันทึกเวลาตอบ)"
+   },
+   {
+    "id": "OL-29",
+    "at": "2026-12-13T10:59+07:00",
+    "by": "เจ้าของ",
+    "label": "REMOVED_IN_PUBLIC_COPY",
+    "words": "[ตัดออกในฉบับสาธารณะ: คำพูดของเจ้าของ]",
+    "changed": "ข้อ 1 ตอบ OD-T30 · ข้อ 2 เป็นแผนชุดข้อมูลประกันสังคม 4 ชุดที่แยกเป็นไฟล์ 02-CityMETER__sso-datasets-source-feasibility-and-plan__v1__2026-12-13.md (Drive [ตัดออกในฉบับสาธารณะ: รหัสไฟล์ Drive]) · ข้อ 3 Claude สกัดงานชุดเวลาเป็น skill 3 ตัว (citymeter-timeseries-01-trend-data, -02-shell-family-release, -03-plan-decisions) และเสนอผ่านการ์ดบันทึก skill · Claude ไม่เห็นว่าเจ้าของบันทึกแล้วหรือยัง",
+    "interpretation": "' / ' แทนการขึ้นบรรทัดในข้อความเดียวกัน"
+   },
+   {
+    "id": "OL-30",
+    "at": "2026-12-13T14:38+07:00",
+    "by": "เจ้าของ",
+    "label": "REMOVED_IN_PUBLIC_COPY",
+    "words": "[ตัดออกในฉบับสาธารณะ: คำพูดของเจ้าของ]",
+    "changed": "ตอบคำขอของ Claude ให้ merge pull request #30 ของ montri-th/hospital เข้า main แล้วเผยแพร่ทั้งพอร์ทัลหลักและ[ตัดออกในฉบับสาธารณะ: ชื่อบริการที่ไม่เปิดสาธารณะ] · merge 14:39:48 น. (8e19d21) · cloudflare-pages.yml run 49083065985 (deployment fb08e473 · 144/144) · sso-citymeter.yml run 49083198254 (deployment 047af7e6 · 168/168 · sso-source.json pin hospital 8e19d21)",
+    "interpretation": "อนุมัติเฉพาะ merge และเผยแพร่รอบนี้ตามที่ขอ"
+   },
+   {
+    "id": "OL-31",
+    "at": "2026-12-13T15:51+07:00",
+    "by": "เจ้าของ",
+    "label": "REMOVED_IN_PUBLIC_COPY",
+    "words": "[ตัดออกในฉบับสาธารณะ: คำพูดของเจ้าของ]",
+    "changed": "ให้ทำงานที่เหลือของแผนต่อจนจบ โดยการ merge แต่ละครั้งยังขออนุมัติก่อนตาม OL-26",
+    "interpretation": "ทำต่อตามลำดับระยะของแผน (P1 ก่อน แล้ว P2 P3) ไม่หยุดถ้าไม่ติด และถามเมื่อไม่มั่นใจ"
+   },
+   {
+    "id": "OL-32",
+    "at": "2026-12-13T15:56+07:00",
+    "by": "เจ้าของ",
+    "label": "REMOVED_IN_PUBLIC_COPY",
+    "words": "[ตัดออกในฉบับสาธารณะ: คำพูดของเจ้าของ]",
+    "changed": "ให้ ChatGPT ใน Chrome ทำงานชีตและงานวิจัยเว็บแทนเป็นค่าเริ่มต้น · skill delegate-to-chatgpt-in-chrome เสนอผ่านการ์ดและเจ้าของบันทึกแล้ว · ส่งงานชีต 3 แชต (TS-70 TS-31 TS-33 · ปีเปิดศูนย์การค้า · สมุดรอบข้อมูล TS-30 TS-32) และแชตรอบสองเมื่อแชตปีเปิดยาวเต็ม",
+    "interpretation": "ใช้กับทุกงานที่เหมาะ · Claude ยังเขียนใบสั่งและตรวจผลจริงด้วยสคริปต์ก่อนรับงานทุกครั้ง"
+   },
+   {
+    "id": "OL-33",
+    "at": "2026-12-13T17:48+07:00",
+    "by": "เจ้าของ",
+    "label": "REMOVED_IN_PUBLIC_COPY",
+    "words": "[ตัดออกในฉบับสาธารณะ: คำพูดของเจ้าของ]",
+    "changed": "ตอบคำขอของ Claude ให้ merge pull request 23 รายการ (หน้ารวม #48 · citymeter-shell 0.7.2 ใน 20 เดโม · Administrative Area 0.4.0 #7 · Factory 0.10.0 #38) แล้วเผยแพร่ citymeter.pages.dev และ[ตัดออกในฉบับสาธารณะ: ชื่อบริการที่ไม่เปิดสาธารณะ] · merge 17:48:33–17:50:44 น. · cloudflare-pages.yml run 49100569478 (deployment a3814241 · 144/144) · sso-citymeter.yml run 49100714202 (deployment 0eb34e54 · 169/169)",
+    "interpretation": "อนุมัติเฉพาะ merge และเผยแพร่ชุดนี้ตามที่ขอ (“[ตัดออก]” คือคำว่าอนุมัติที่พิมพ์ตกหล่น)"
    }
   ],
   "ownerQuotedCautions": {
@@ -3162,6 +3233,30 @@
   {
    "id": "P-T24",
    "text": "แผนฉบับ r11 เอ่ยชื่อ[ตัดออกในฉบับสาธารณะ: ชื่อบริการที่ไม่เปิดสาธารณะ] และฉบับสาธารณะที่ merge แล้ว (สร้างจาก r9) มีชื่อ repo ส่วนตัวของระบบเผยแพร่ ซึ่งกติกาตัดของ OD-T19 ถึง OD-T21 ยังไม่ครอบ"
+  },
+  {
+   "id": "P-T25",
+   "text": "สคริปต์ merge ของชุด 0.7.1 ตรวจเฉพาะ head และ mergeable ไม่ตรวจว่า main ขยับหลังตัด branch · งานอื่น merge Company 0.4.2 เมื่อ 01:29:36 น. แล้ว pull request #7 merge ต่อบนรุ่นนั้นเมื่อ 01:30:10 น. โดยยังไม่ได้ทดสอบผลรวม · สองรุ่นใช้เลข 0.4.2 และ cache tag 20261213-r5 ซ้ำกัน"
+  },
+  {
+   "id": "P-T26",
+   "text": "การอ่านรายเดือนของชุดกลาง 0.7.0–0.7.1 บวกค่า 12 เดือน ซึ่งถูกกับจำนวนต่อเดือน แต่ผิดกับค่าที่เป็นระดับ เช่น คนในทะเบียน (ประเทศไทยขึ้นว่า 788.60 ล้านคน) · พบตอนตรวจภาพ TS-13 ก่อนเผยแพร่ · แก้ใน citymeter-shell 0.7.2 ด้วย measure.stock"
+  },
+  {
+   "id": "P-T27",
+   "text": "หมายเหตุรอยต่อนิยามแสดงนิยามภาษาไทยบนหน้าอังกฤษ · แก้ด้วย segments[].definitionEn (0.7.2)"
+  },
+  {
+   "id": "P-T28",
+   "text": "กราฟแท่งที่มีน้อยช่วง (รายได้ อปท. 8 ปี · S3 ช่วง 1 ปี) แท่งแรกและแท่งสุดท้ายล้นขอบกราฟ · แก้ให้แท่งอยู่กลางช่องของตัวเอง (0.7.2)"
+  },
+  {
+   "id": "P-T29",
+   "text": "ข้อมูลประชากรของ production: มิ.ย. ส.ค. พ.ย. 2561 ขาดบางจังหวัด · อุทัยธานี มิ.ย. 2561 พิจิตร พ.ย. 2561 มีอำเภอไม่ครบ · กำแพงเพชร ส.ค. 2561 ยอดตกเดือนเดียว 7.5% · ยอดรวมขึ้นทุกจังหวัด ต.ค. 2558 และลดทุกจังหวัด ก.ย. 2563 ขณะที่กลุ่มอายุไม่เปลี่ยน · กรุงเทพฯ ก่อน ต.ค. 2560 ขาดสองเขต"
+  },
+  {
+   "id": "P-T30",
+   "text": "ข้อมูลโรงงานของ production: สถานะ active เปลี่ยนตามการเลิกของเดือนก่อนโดยไม่บวกโรงงานที่เริ่ม จึงเป็นกลุ่มรุ่น ไม่ใช่ยอดคงอยู่ · นครศรีธรรมราชหลายเดือนและกรุงเทพฯ มี.ค. 2567 ผลรวมอำเภอเกินจังหวัด"
   }
  ],
  "phases": [
@@ -3179,7 +3274,7 @@
    "gantt": "นำร่อง 4 เดโม",
    "start": "2026-12-22",
    "days": 10,
-   "taskDays": 14
+   "taskDays": 15
   },
   {
    "id": "P2",
@@ -3278,7 +3373,8 @@
     "TS-14"
    ],
    "nonBlocking": [
-    "TS-35"
+    "TS-35",
+    "TS-36"
    ],
    "criteria": [
     "ทุกกราฟประกาศคำถาม ตัวชี้วัด หน่วย ตัวหาร เวลา พื้นที่ ความละเอียด การแปลงค่า ความไม่แน่นอน รุ่นข้อมูล สเกล และตารางทางเลือก (DATAVIZ-01)",
@@ -3519,7 +3615,7 @@
    ],
    "prompt": "อ่าน docs/time-series/plan.json ของ montri-th/CityMETER แล้วสร้าง README SOURCES และ CHANGELOG ตามงาน TS-00 ห้ามแก้ไฟล์อื่น",
    "status": "done",
-   "statusTh": "เสร็จ 12 ธ.ค. 2569 21:27 น.: pull request #44 merge เข้า main ของ montri-th/CityMETER (merge commit 3c09d715b537 · commit งาน d96590fb9782 · push ครั้งแรก 20:59 น. และ force-push 21:25 น. หลังตัดตาม OD-T21) · งานตรวจของ repo (npm run check) ผ่านทั้งใน pull request และหลัง merge · GitHub Pages deploy ผ่าน · README.md plan.json SOURCES.md CHANGELOG.md make_public_plan.py และ llms.txt บน montri-th.github.io/CityMETER ตรงกับ main ทุกไบต์ (ตรวจ 21:28 น.) · plan.json สร้างจาก r9 (SHA-256 b58f486afd7f…) · r12: ฉบับสาธารณะ docs/time-series/plan.json สร้างใหม่จาก r12 ตาม OD-T25 และ OD-T29 · make_public_plan.py มีกติกา privateTerms (ชื่อบริการที่ไม่เปิดสาธารณะ) และ privateRepos เพิ่มชื่อ repo ของระบบเผยแพร่"
+   "statusTh": "เสร็จ 12 ธ.ค. 2569 21:27 น.: pull request #44 merge เข้า main ของ montri-th/CityMETER (merge commit 3c09d715b537 · commit งาน d96590fb9782 · push ครั้งแรก 20:59 น. และ force-push 21:25 น. หลังตัดตาม OD-T21) · งานตรวจของ repo (npm run check) ผ่านทั้งใน pull request และหลัง merge · GitHub Pages deploy ผ่าน · README.md plan.json SOURCES.md CHANGELOG.md make_public_plan.py และ llms.txt บน montri-th.github.io/CityMETER ตรงกับ main ทุกไบต์ (ตรวจ 21:28 น.) · plan.json สร้างจาก r9 (SHA-256 b58f486afd7f…) · r12: ฉบับสาธารณะ docs/time-series/plan.json สร้างใหม่จาก r12 ตาม OD-T25 และ OD-T29 · make_public_plan.py มีกติกา privateTerms (ชื่อบริการที่ไม่เปิดสาธารณะ) และ privateRepos เพิ่มชื่อ repo ของระบบเผยแพร่ · r13: pull request #47 merge 01:48 น. (merge commit e5f0bd1) · งานตรวจ catalog ผ่าน · plan.json บน montri-th.github.io ตรงทุกไบต์ · ต้นทางคือ r12 (SHA-256 de15fd2a1c43…) ซึ่งเป็นรุ่นก่อนหน้าของไฟล์เดียวกันใน Drive"
   },
   {
    "id": "TS-01",
@@ -3919,7 +4015,8 @@
    },
    "problemRefs": [
     "P-T02",
-    "P-T04"
+    "P-T04",
+    "P-T30"
    ],
    "dependsOn": [
     "TS-04",
@@ -3962,7 +4059,9 @@
     "ไม่เรียกว่าเศรษฐกิจพื้นที่โตหรือหด",
     "ไม่ใส่เดือนหลัง เม.ย. 2568 เป็นศูนย์"
    ],
-   "prompt": "ทำงาน TS-11 ใน montri-th/factory: สร้าง data/trend/factory-flows.json จาก production factory start/expand/cancel/active พร้อมสถานะ not_yet หลัง เม.ย. 2568"
+   "prompt": "ทำงาน TS-11 ใน montri-th/factory: สร้าง data/trend/factory-flows.json จาก production factory start/expand/cancel/active พร้อมสถานะ not_yet หลัง เม.ย. 2568",
+   "status": "done",
+   "statusTh": "เสร็จ 13 ธ.ค. 2569 (Factory 0.10.0 · Industrial Estate 1.4.0 · pull request #38 · merge 414eeed): โรงงานเริ่มและเลิกรายเดือน ส.ค. 2566 – เม.ย. 2568 ตามหน่วยคนงานหรือทะเบียน · ขยายกิจการเป็นแท่งของตัวเอง ไม่บวกในสุทธิ · เดือนหลัง เม.ย. 2568 เป็น not_yet เฉพาะประเทศและจังหวัด · เดือนที่ไม่มีแถวเป็น no_data · ทั้งประเทศเริ่ม 2,430 แห่ง คนงาน 85,449 คน (ตรวจใน build) · อำเภอจากรหัส ไม่ใช่จุดในขอบเขต · ความต่างจากแผน: ขยายกิจการไม่ซ้อนในแท่ง S3 · ไม่ใช้สถานะ active (P-T30) · นิคมแสดงจังหวัดตามทะเบียน ไม่วางอำเภอด้วยจุด (กติกาใน AGENTS ของ Industrial Estate) · npm test 224/224 · ไฟล์บนหน้าจริงตรง repo ทุกไบต์"
   },
   {
    "id": "TS-12",
@@ -4023,7 +4122,9 @@
    "doNot": [
     "ไม่บวกผู้มาเยือนข้ามจังหวัดแล้วเรียกเป็นจำนวนคน"
    ],
-   "prompt": "ทำงาน TS-12 ใน montri-th/administrativearea: สร้างไฟล์ trend จาก data/provinces-data.json แล้วแสดงในแผงแนวโน้มของชุดกลาง"
+   "prompt": "ทำงาน TS-12 ใน montri-th/administrativearea: สร้างไฟล์ trend จาก data/provinces-data.json แล้วแสดงในแผงแนวโน้มของชุดกลาง",
+   "status": "done",
+   "statusTh": "เสร็จ 13 ธ.ค. 2569 (Administrative Area 0.4.0): มุมมองประเทศและจังหวัดจบด้วย «แนวโน้ม» 4 เรื่อง: คนในทะเบียนรายเดือน (TS-13) · ผู้เยี่ยมเยือนรายเดือน (กราฟฤดูกาล 77 จังหวัด ไม่มียอดประเทศ เบื้องต้นตั้งแต่ เม.ย. 2569) · รถจดทะเบียนใหม่ รย.1–3 (ประเทศและ 77 จังหวัด ม.ค. 2564 – ต.ค. 2569) · รายได้ อปท. ปีงบ 2560–2567 (76 จังหวัด กรุงเทพฯ อยู่นอกแหล่ง) · การ์ดตัวเลขมีปุ่ม “ดูกราฟรายเดือน/รายปี” · ไฟล์เท่าตัวเลขที่การ์ดพิมพ์ (ตรวจใน build) · npm test 97/97"
   },
   {
    "id": "TS-13",
@@ -4043,7 +4144,8 @@
    },
    "problemRefs": [
     "P-T02",
-    "P-T10"
+    "P-T10",
+    "P-T29"
    ],
    "dependsOn": [
     "TS-04",
@@ -4085,7 +4187,9 @@
     "ไม่ใช้ Locale Insight เป็นจำนวนประชากร",
     "ไม่ดึงระดับตำบล 22 MB ในเบราว์เซอร์"
    ],
-   "prompt": "ทำงาน TS-13 ใน montri-th/administrativearea: สร้าง data/trend/population/<province>.json จาก production population D รายอำเภอ พร้อมกลุ่มอายุ"
+   "prompt": "ทำงาน TS-13 ใน montri-th/administrativearea: สร้าง data/trend/population/<province>.json จาก production population D รายอำเภอ พร้อมกลุ่มอายุ",
+   "status": "done",
+   "statusTh": "เสร็จ 13 ธ.ค. 2569 (Administrative Area 0.4.0 · pull request #7 · merge 2de21e0): data/trend/population/ 394 ไฟล์ 28.7 MB · ต่อจังหวัด 5 ไฟล์ (รวม · 0–14 · 15–59 · 60 ปีขึ้นไป · ผู้หญิง 15–59 ปี) แต่ละไฟล์มีประเทศ จังหวัด และอำเภอ ม.ค. 2556 – พ.ย. 2569 · ทุกไฟล์ไม่เกิน 300 KB (ใหญ่สุด 265,812 ไบต์) · ค่ารับงานตรง: ประเทศ 65,627,487 คน และขอนแก่น 60 ปีขึ้นไป 408,363 คน (พ.ย. 2569) · ผลรวมอำเภอเท่าจังหวัดและจังหวัดเท่าประเทศทุกเดือนทุกชุด · ความต่างจากแผน (รายงาน ไม่เลือกข้างเงียบ): สัญญากำหนดหนึ่งไฟล์หนึ่งตัวชี้วัด จึงแยกไฟล์ตามตัวชี้วัดแทนไฟล์เดียวต่อจังหวัด · ผู้ชาย 15–59 ปี = 15–59 ปี − ผู้หญิง 15–59 ปี · ค่าว่างไม่เป็นศูนย์: เดือนที่ขาดจังหวัดเป็น no_data และยอดประเทศเดือนนั้นปิด · จังหวัดที่นับไม่ครบปิดพร้อมยอดประเทศ · อำเภอที่แกว่งเดือนเดียวปิด 110 จุด · ยอดรวมแยกเส้นที่ ต.ค. 2558 และกรุงเทพฯ ที่ ต.ค. 2560 (P-T29) · อ่านเป็นค่าเฉลี่ย 12 เดือนเพราะเป็นระดับ (TS-36) · ไฟล์บนหน้าจริงตรง repo ทุกไบต์"
   },
   {
    "id": "TS-14",
@@ -4134,7 +4238,9 @@
    "doNot": [
     "ไม่บอกว่าเสร็จจากผล local"
    ],
-   "prompt": "ตรวจนำร่อง TS-10 TS-11 TS-12 TS-13 บน citymeter.pages.dev ตามด่าน G-T1 แล้วสรุปผลพร้อมเวลา"
+   "prompt": "ตรวจนำร่อง TS-10 TS-11 TS-12 TS-13 บน citymeter.pages.dev ตามด่าน G-T1 แล้วสรุปผลพร้อมเวลา",
+   "status": "in_progress",
+   "statusTh": "ตรวจหน้าจริง 13 ธ.ค. 2569 17:55–18:00 น.: ไฟล์แนวโน้มและโมดูลบน citymeter.pages.dev ตรง repo 22/22 ไฟล์ · release.json: Administrative Area 0.4.0 · Factory 0.10.0 · Industrial Estate 1.4.0 · School 0.7.2 ทุกเดโมชุดกลาง 0.7.2 · ขอนแก่น ไทย desktop 4 กราฟ · กรุงเทพฯ อังกฤษ 393 px ไม่มีไทยค้าง ไม่ล้น ตัวอักษรเล็กสุด 12 px ชิป 44 px · ชลบุรี Factory ไทย desktop 2 กราฟ · Industrial Estate อังกฤษ 393 px ผ่าน · [ตัดออกในฉบับสาธารณะ: ชื่อบริการที่ไม่เปิดสาธารณะ] pin commit ใหม่ทั้ง 4 เดโมและไบต์ตรง · ส่งภาพหน้าจอ 4 ภาพให้เจ้าของแล้ว · รอเจ้าของตอบรับหรือสั่งแก้ (G-T1)"
   },
   {
    "id": "TS-20",
@@ -4666,7 +4772,9 @@
    "doNot": [
     "ไม่นับการครอบคลุมเพิ่มเป็นร้านเปิดใหม่"
    ],
-   "prompt": "ร่างวิธีเก็บสมุดรอบข้อมูลรายเดือนตามงาน TS-30 แล้วส่งคำสั่งให้ ChatGPT"
+   "prompt": "ร่างวิธีเก็บสมุดรอบข้อมูลรายเดือนตามงาน TS-30 แล้วส่งคำสั่งให้ ChatGPT",
+   "status": "in_progress",
+   "statusTh": "รอบแรก 2026-12 (ChatGPT · Claude ตรวจแล้ว): ชีต 02-CityMETER__time-series-monthly-watch__v1__2026-12-13 แท็บ W01_ROUNDS 59 แถว: Transit 5 สาย (วัดได้ 3 · ยังไม่พบร้อยละ 2) · ร้านอาหาร 54 แบรนด์ (วัดได้ 52 · แหล่งขัดกัน 2) · ส่วนของ Claude (จำนวนรายพื้นที่ของทุกชุดจากรุ่นข้อมูลต่อรอบ) ยังไม่เริ่ม · แสดงบนเว็บเมื่อครบ 3 รอบ (G-T3)"
   },
   {
    "id": "TS-31",
@@ -4716,7 +4824,9 @@
    "doNot": [
     "Claude ไม่แก้ชีตเอง ให้ ChatGPT แก้"
    ],
-   "prompt": "เขียนคำสั่งให้ ChatGPT สแกนช่องเวลาใน research master ทุกชุดตามงาน TS-31"
+   "prompt": "เขียนคำสั่งให้ ChatGPT สแกนช่องเวลาใน research master ทุกชุดตามงาน TS-31",
+   "status": "done",
+   "statusTh": "เสร็จ 13 ธ.ค. 2569 (ChatGPT · Claude ตรวจชีตแล้ว): แท็บ R73_TIME_FIELDS 2,130 คอลัมน์เวลาใน 47 ชุด ไม่มีชุดที่อ่านไม่ได้ (checked 1,256 · source_period 542 · other 241 · event 27 · licensed 22 · opened 20 · closed 15 · launched 4 · built 3) · ปีเปิดศูนย์การค้า 2 รอบ 402 แห่ง (official 129 · press 30 · secondary 79 · not_found 152 · conflict 12) · ศูนย์การค้ารู้ปีเปิด 147 จาก 238 · คอมมูนิตี้มอลล์ 47 จาก 87 · community shopping center 60 จาก 87 · แชตรอบแรกยาวเต็ม จึงเปิดแชตรอบสอง"
   },
   {
    "id": "TS-32",
@@ -4767,7 +4877,9 @@
    "doNot": [
     "ไม่ลากเส้นระหว่างแหล่งที่นิยามสาขาต่างกัน"
    ],
-   "prompt": "ทำงาน TS-32 ใน montri-th/restaurant"
+   "prompt": "ทำงาน TS-32 ใน montri-th/restaurant",
+   "status": "in_progress",
+   "statusTh": "จุดแรกของ 54 แบรนด์อยู่ใน W01_ROUNDS รอบ 2026-12 พร้อมแหล่ง · 18 แถวใช้วันที่อ่าน (read_date) · Ebisu Ramen เก็บ “มากกว่า 70” ไว้ใน value_raw ไม่แปลงเป็นเลขเดียว · แสดงในโปรไฟล์แบรนด์เมื่อมี 3 จุด"
   },
   {
    "id": "TS-33",
@@ -4813,7 +4925,9 @@
    "doNot": [
     "ไม่ขอข้อมูลจากหน่วยงานโดยตรง"
    ],
-   "prompt": "เขียนคำสั่งให้ ChatGPT หาแหล่งชุดเวลาตามงาน TS-33"
+   "prompt": "เขียนคำสั่งให้ ChatGPT หาแหล่งชุดเวลาตามงาน TS-33",
+   "status": "done",
+   "statusTh": "เสร็จ 13 ธ.ค. 2569 (ChatGPT · Claude ตรวจแล้ว): R74_SERIES_SOURCES 4 แหล่ง: ธปท. จำนวนสาขาธนาคารรายจังหวัด 2 ชุด (2013-01 – 2025-06 และ 2024-07 – 2026-07 ช่วงซ้อนใช้เชื่อม) · กรมที่ดิน ห้องชุดจดทะเบียนรายเดือน 2022-12 – 2026-01 · การเคหะแห่งชาติ รายปี 2025–2026 · ทุกแหล่งมี URL สิทธิ์ และรอบ"
   },
   {
    "id": "TS-34",
@@ -5620,7 +5734,9 @@
     "Claude ไม่แก้ชีตเอง",
     "ไม่ใส่ demo_web_url ของเดโมที่ยังไม่ขึ้น"
    ],
-   "prompt": "เขียนคำสั่งให้ ChatGPT แก้ R01 ตามงาน TS-70"
+   "prompt": "เขียนคำสั่งให้ ChatGPT แก้ R01 ตามงาน TS-70",
+   "status": "done",
+   "statusTh": "เสร็จ 13 ธ.ค. 2569 (ChatGPT · Claude อ่าน R01 กลับแล้ว): optical และ tourism_supply ชี้ demo ที่ถูก · Administrative area และ province-visitors-monthly กลุ่ม Location ชี้ Administrative Area · population-registry-office กลุ่ม Living · เพิ่มแถว market_food_court (กลุ่ม Location ยังไม่มีเดโม) · ไม่มี id ซ้ำ"
   },
   {
    "id": "TS-71",
@@ -6949,7 +7065,8 @@
     "en": "Large-data demos wait longer and reload once (citymeter-shell 0.7.1)"
    },
    "problemRefs": [
-    "P-T23"
+    "P-T23",
+    "P-T25"
    ],
    "dependsOn": [
     "TS-05"
@@ -6988,7 +7105,66 @@
    ],
    "prompt": "ทำงาน TS-35: citymeter-shell 0.7.1 ให้เดโมข้อมูลใหญ่รอไฟล์นานขึ้น และโหลดหน้าใหม่เองหนึ่งครั้งก่อนขึ้นข้อความผิดพลาด",
    "status": "done",
-   "statusTh": "เสร็จ 13 ธ.ค. 2569: citymeter-shell 0.7.1 ในเดโม 22 repo และ Industrial Estate ใน Factory · ไฟล์ชุดกลางไบต์เดียวกันทุกที่ (launch.js 94ce971f3e0c · trend.css 72118e4f9b9e · manifest 6d1a6360de44) · เดโมที่รอไฟล์อย่างน้อย 90 วินาที 17 ตัว: Administrative Area Commercial District Company Factory Government Office Grocery Hospital Hotel Housing Estate Optical Shops Pharmacy Restaurant Road School Shopping Center Tourist Destination University · เดโมไฟล์เล็กที่ได้เฉพาะการโหลดใหม่จากหน้ารอโหลดกลาง: Camera Fitness Luxury Brands Office Transit และ Industrial Estate · npm test ผ่านทุก repo รวม 4,031 ข้อ (Commercial District 271/271 · Company 74/74) · pull request: Administrative Area #6 · Camera #25 · Commercial District #82 · Company #7 · Factory #36 · Fitness #23 · Government Office #27 · Grocery #24 · Hospital #28 · Hotel #27 · Housing Estate #10 · Luxury Brands #26 · Office #32 · Optical Shops #4 · Pharmacy #30 · Restaurant #28 · Road #51 · School #27 · Shopping Center #69 · Tourist Destination #7 · Transit #22 · University #13 · merge 01:29–01:31 น. ที่ commit ที่ทดสอบแล้ว · Company: งานอื่นออก Company 0.4.1 ระหว่างเตรียม (main ขยับจาก 830a441 เป็น 71a33c7) จึงวางชุดเดิมบน main ใหม่ ทดสอบซ้ำแล้ว merge ตามเงื่อนไขในคำอนุมัติ (OD-T27) · ก่อน merge ประกอบเว็บจาก head ทั้ง 23 ในเครื่องแล้ว family check ผ่าน และ[ตัดออกในฉบับสาธารณะ: ชื่อบริการที่ไม่เปิดสาธารณะ]ประกอบและตรวจผ่านกับ head ชุดเดียวกัน · GitHub Pages deploy ผ่านครบ 22 repo และไฟล์ชุดกลาง 6 ไฟล์บน montri-th.github.io ตรงทุกไบต์ 23/23 เว็บ · เผยแพร่ citymeter.pages.dev ด้วย run 49010650190 (17,633 ไฟล์ · อัปโหลดใหม่ 235 ไฟล์ · 144 / 144 live checks · family check ผ่าน) · run 49010419878 ที่ไม่ได้สั่งจากงานนี้ หยุดเองโดยไม่แตะ production เพราะหน้า Hotel บน GitHub Pages ยังไม่ตรงกับ commit ระหว่าง merge · ตรวจ live 01:35–01:45 น.: release.json ทุกเดโมเป็น 0.7.1 (23/23) · ไฟล์ชุดกลาง 6 ไฟล์บน citymeter.pages.dev เหมือนกันทุกเว็บ 23/23 (launch.js 704ca85567ed และ datasets.js ff67f14d1d03 เป็นฉบับที่ระบบเผยแพร่เขียนลิงก์ใหม่ ตรงกับที่ประกอบในเครื่อง) · ทดสอบบน Government Office: จำลองไฟล์ข้อมูลมาไม่ถึงระหว่างโหลด หน้าโหลดใหม่เองหนึ่งครั้ง (navigation type reload) แล้วพร้อม และล้างเครื่องหมายการลองซ้ำ · จำลอง 404 ขึ้นข้อความผิดพลาดทันทีโดยไม่โหลดใหม่ · เลขรุ่น: Administrative Area 0.3.5→0.3.6 · Camera 0.7.15→0.7.16 · Commercial District 0.10.9→0.10.10 · Company 0.4.1→0.4.2 · Factory 0.9.11→0.9.12 · Fitness 0.6.8→0.6.9 · Government Office 0.8.12→0.8.13 · Grocery 0.4.13→0.4.14 · Hospital 0.5.13→0.5.14 · Hotel 0.7.12→0.7.13 · Housing Estate 0.3.9→0.3.10 · Luxury Brands 0.8.8→0.8.9 · Office 0.6.8→0.6.9 · Optical Shops 0.1.4→0.1.5 · Pharmacy 0.5.10→0.5.11 · Restaurant 0.13.12→0.13.13 · Road 0.6.8→0.6.9 · School 0.6.12→0.6.13 · Shopping Center 0.15.6→0.15.7 · Tourist Destination 0.2.3→0.2.4 · Transit 0.4.8→0.4.9 · University 0.1.24→0.1.25 · Industrial Estate (ใน Factory) 1.3.11→1.3.12"
+   "statusTh": "เสร็จ 13 ธ.ค. 2569: citymeter-shell 0.7.1 ในเดโม 22 repo และ Industrial Estate ใน Factory · ไฟล์ชุดกลางไบต์เดียวกันทุกที่ (launch.js 94ce971f3e0c · trend.css 72118e4f9b9e · manifest 6d1a6360de44) · เดโมที่รอไฟล์อย่างน้อย 90 วินาที 17 ตัว: Administrative Area Commercial District Company Factory Government Office Grocery Hospital Hotel Housing Estate Optical Shops Pharmacy Restaurant Road School Shopping Center Tourist Destination University · เดโมไฟล์เล็กที่ได้เฉพาะการโหลดใหม่จากหน้ารอโหลดกลาง: Camera Fitness Luxury Brands Office Transit และ Industrial Estate · npm test ผ่านทุก repo รวม 4,031 ข้อ (Commercial District 271/271 · Company 74/74) · pull request: Administrative Area #6 · Camera #25 · Commercial District #82 · Company #7 · Factory #36 · Fitness #23 · Government Office #27 · Grocery #24 · Hospital #28 · Hotel #27 · Housing Estate #10 · Luxury Brands #26 · Office #32 · Optical Shops #4 · Pharmacy #30 · Restaurant #28 · Road #51 · School #27 · Shopping Center #69 · Tourist Destination #7 · Transit #22 · University #13 · merge 01:29–01:31 น. ที่ head ที่ทดสอบแล้ว (Company ดูด้านล่าง) · Company: งานอื่นออก Company 0.4.1 ระหว่างเตรียม (main ขยับจาก 830a441 เป็น 71a33c7) จึงวางชุดเดิมบน main ใหม่ ทดสอบซ้ำแล้วเปิด pull request #7 · จากนั้นงานอื่น merge Company 0.4.2 อีกรุ่นเมื่อ 01:29:36 น. และ pull request #7 merge ต่อบนรุ่นนั้นเมื่อ 01:30:10 น. โดยไม่ได้วางใหม่และทดสอบก่อนตามเงื่อนไขของ OD-T27 (P-T25 · สคริปต์ตรวจเฉพาะ head) · ทดสอบ main หลัง merge (02d3660) แล้วผ่าน 75/75 ไฟล์ชุดกลางตรง manifest 0.7.1 และ citymeter.pages.dev ใช้ commit นี้ · สองรุ่นใช้เลข 0.4.2 และ cache tag 20261213-r5 ซ้ำกัน · สคริปต์ merge ตรวจแล้วว่า main ต้องอยู่ที่จุดตัด branch ก่อน merge · ก่อน merge ประกอบเว็บจาก head ทั้ง 23 ในเครื่องแล้ว family check ผ่าน และ[ตัดออกในฉบับสาธารณะ: ชื่อบริการที่ไม่เปิดสาธารณะ]ประกอบและตรวจผ่านกับ head ชุดเดียวกัน · GitHub Pages deploy ผ่านครบ 22 repo และไฟล์ชุดกลาง 6 ไฟล์บน montri-th.github.io ตรงทุกไบต์ 23/23 เว็บ · เผยแพร่ citymeter.pages.dev ด้วย run 49010650190 (17,633 ไฟล์ · อัปโหลดใหม่ 235 ไฟล์ · 144 / 144 live checks · family check ผ่าน) · run 49010419878 ที่ไม่ได้สั่งจากงานนี้ หยุดเองโดยไม่แตะ production เพราะหน้า Hotel บน GitHub Pages ยังไม่ตรงกับ commit ระหว่าง merge · ตรวจ live 01:35–01:45 น.: release.json ทุกเดโมเป็น 0.7.1 (23/23) · ไฟล์ชุดกลาง 6 ไฟล์บน citymeter.pages.dev เหมือนกันทุกเว็บ 23/23 (launch.js 704ca85567ed และ datasets.js ff67f14d1d03 เป็นฉบับที่ระบบเผยแพร่เขียนลิงก์ใหม่ ตรงกับที่ประกอบในเครื่อง) · ทดสอบบน Government Office: จำลองไฟล์ข้อมูลมาไม่ถึงระหว่างโหลด หน้าโหลดใหม่เองหนึ่งครั้ง (navigation type reload) แล้วพร้อม และล้างเครื่องหมายการลองซ้ำ · จำลอง 404 ขึ้นข้อความผิดพลาดทันทีโดยไม่โหลดใหม่ · เลขรุ่น: Administrative Area 0.3.5→0.3.6 · Camera 0.7.15→0.7.16 · Commercial District 0.10.9→0.10.10 · Company 0.4.1→0.4.2 · Factory 0.9.11→0.9.12 · Fitness 0.6.8→0.6.9 · Government Office 0.8.12→0.8.13 · Grocery 0.4.13→0.4.14 · Hospital 0.5.13→0.5.14 · Hotel 0.7.12→0.7.13 · Housing Estate 0.3.9→0.3.10 · Luxury Brands 0.8.8→0.8.9 · Office 0.6.8→0.6.9 · Optical Shops 0.1.4→0.1.5 · Pharmacy 0.5.10→0.5.11 · Restaurant 0.13.12→0.13.13 · Road 0.6.8→0.6.9 · School 0.6.12→0.6.13 · Shopping Center 0.15.6→0.15.7 · Tourist Destination 0.2.3→0.2.4 · Transit 0.4.8→0.4.9 · University 0.1.24→0.1.25 · Industrial Estate (ใน Factory) 1.3.11→1.3.12"
+  },
+  {
+   "id": "TS-36",
+   "phase": "P1",
+   "priority": "high",
+   "estimateDays": 1,
+   "estimateLabel": "Hypothesis",
+   "earliestStart": "2026-12-22",
+   "earliestFinish": "2026-12-23",
+   "ownerDecision": [],
+   "title": {
+    "th": "อ่านค่าที่เป็นระดับด้วยค่าเฉลี่ย นิยามภาษาอังกฤษที่รอยต่อ และแท่งไม่ล้นกราฟ (citymeter-shell 0.7.2)",
+    "en": "Stocks read by their averages, English definitions at breaks, bars inside the chart (citymeter-shell 0.7.2)"
+   },
+   "problemRefs": [
+    "P-T26",
+    "P-T27",
+    "P-T28"
+   ],
+   "dependsOn": [
+    "TS-05"
+   ],
+   "surfaces": [
+    "S-DEMO"
+   ],
+   "readFirst": [
+    "montri-th/administrativearea:js/shell/trend.js"
+   ],
+   "repoPaths": [
+    "montri-th/administrativearea:js/shell/trend.js",
+    "montri-th/administrativearea:tests/shell.test.js",
+    "montri-th/CityMETER:docs/time-series/trend.schema.json",
+    "montri-th/CityMETER:scripts/check-trend.mjs"
+   ],
+   "createPaths": [],
+   "steps": [
+    "รูปแบบไฟล์ citymeter-trend/1 เพิ่มสองช่องที่ไม่บังคับ: measure.stock (ค่าที่เป็นระดับ ณ เวลาหนึ่ง · ชนิด S3 เป็น stock ไม่ได้) และ segments[].definitionEn",
+    "trend.js: การอ่านรายเดือนของ stock เทียบค่าเฉลี่ยของเดือนที่จับคู่ได้ ไม่บวก · ประโยคพูดว่า “เฉลี่ย 12 เดือนล่าสุด” · ร้อยละและจำนวนเดือนเท่าเดิม",
+    "หมายเหตุรอยต่อใช้ definitionEn บนหน้าอังกฤษ ถ้าไม่มีบอกเฉพาะเดือน",
+    "แท่งอยู่กลางช่องของตัวเอง (กราฟแท่งและ S3) แท่งแรกและแท่งสุดท้ายจึงไม่ล้นขอบ",
+    "ออกเป็นชุดกลางรุ่นเล็กให้ทุกเดโมในรอบเดียว (skill citymeter-timeseries-02-shell-family-release)"
+   ],
+   "acceptance": [
+    "เทสต์ใหม่ 3 ข้อใน tests/shell.test.js ผ่าน",
+    "ไฟล์แนวโน้มเดิมทุกไฟล์ยังผ่านตัวตรวจ",
+    "ภาพหน้าจอไม่มีอะไรล้นและหน้าอังกฤษไม่มีไทยค้าง"
+   ],
+   "verify": [
+    "npm test ในทุก repo",
+    "node scripts/check-trend.mjs --self-test",
+    "ตรวจ live: ไบต์ของ trend.js ทุกเดโม"
+   ],
+   "doNot": [
+    "ไม่เปลี่ยนกติกาการอ่าน (ร้อยละและจำนวนเดือนต้องเท่าเดิม)",
+    "ไม่เติมคำอธิบายภาษาไทยบนหน้าอังกฤษ"
+   ],
+   "prompt": "ทำงาน TS-36: citymeter-shell 0.7.2 อ่านค่าที่เป็นระดับด้วยค่าเฉลี่ย 12 เดือน แสดงนิยามภาษาอังกฤษที่รอยต่อ และให้แท่งอยู่ในกราฟ",
+   "status": "done",
+   "statusTh": "เสร็จ 13 ธ.ค. 2569: citymeter-shell 0.7.2 ในเดโม 22 repo และ Industrial Estate · trend.js 2d35d013 · manifest b0f5631a · หน้ารวม #48 (384dd95) รูปแบบไฟล์เพิ่ม measure.stock และ definitionEn · self-test ดีผ่าน 3 ผิดล้ม 12 · npm test ผ่านทุก repo รวม 4,177 ข้อ · pull request 23 รายการ merge 17:48:33–17:50:44 น. ที่ commit ที่ทดสอบแล้ว · Office: งานอื่นออก Office 0.6.14 ระหว่างเตรียม (main ขยับ dcb39d3 → dde8d2e) ตัวกันชนหยุด merge จึงตัด branch ใหม่บน main ใหม่ เป็น 0.6.15 ทดสอบ 201/201 แล้วจึง merge · GitHub Pages ผ่านครบ 23 repo · citymeter.pages.dev run 49100569478 (18,060 ไฟล์ · อัปโหลดใหม่ 569 · 144/144 live checks · family check ชุดกลาง 0.7.2 ทุกเดโม) · [ตัดออกในฉบับสาธารณะ: ชื่อบริการที่ไม่เปิดสาธารณะ] run 49100714202 (1,451 ไฟล์ · 169/169)"
   }
  ],
  "risks": [
@@ -7006,7 +7182,6 @@
  "notVerified": [
   "ไม่ได้เปิดหน้าเว็บจริงด้วยเบราว์เซอร์ในรอบนี้ (อ่านจาก repo ที่ pin)",
   "ไม่ได้ตรวจ repo ระบบเผยแพร่ซึ่งเป็น private",
-  "ไม่ได้อ่านหัวคอลัมน์ของชีตวิจัยทุกชุด (งาน TS-31)",
   "ไม่ได้ยืนยันความหมายของเลขปีในใบอนุญาต ขย1 กับ อย.",
   "ไม่ได้อ่าน /info ของ condoOffer และ flood-impact",
   "รายชื่อแท็บของชีตปลายทางอ่านจาก R02_SHEET_MAP ณ 1–2 ธ.ค. 2569 เท่านั้น อาจมีแท็บใหม่หลังจากนั้น (ใบสั่งงานให้ ChatGPT ตรวจก่อนตั้งชื่อ)",
@@ -7019,11 +7194,15 @@
   "ยังไม่มีแหล่งนักเรียนทุกสังกัดรายจังหวัด 2550–2564 (A-G1)",
   "ยังไม่ได้ไฟล์ขยายกิจการของ กรอ. (เปลี่ยนเส้นทางหรือ HTTP 403)",
   "ยังไม่ได้แก้เดโม (TS-64 ถึง TS-66) · ทุกการ push ต้องบอก repo branch ไฟล์ และข้อมูลที่เป็นสาธารณะก่อน",
-  "ยังไม่ได้ตั้ง Keep forever ให้รุ่น r9 ของไฟล์แผนใน Drive ซึ่งเป็นต้นทางของฉบับสาธารณะใน repo (Drive อาจลบรุ่นเก่าอัตโนมัติหลัง 30 วัน) · ยังไม่ได้ตรวจว่า citymeter.pages.dev คัดโฟลเดอร์ docs/time-series ไปด้วยหรือไม่",
+  "ยังไม่ได้ตั้ง Keep forever ให้รุ่น r12 ของไฟล์แผนใน Drive (.json 01:51 น. 13 ธ.ค. 2569) ซึ่งเป็นต้นทางของฉบับสาธารณะใน repo (Drive อาจลบรุ่นเก่าอัตโนมัติหลัง 30 วัน) · ยังไม่ได้ตรวจว่า citymeter.pages.dev คัดโฟลเดอร์ docs/time-series ไปด้วยหรือไม่",
   "ตารางแปลงรหัสพื้นที่ (TS-04) ยังไม่ได้เก็บไว้ในที่ที่ทีมเข้าถึง นอกจาก workspace ของงานนี้",
-  "ฉบับสาธารณะของ r12 ส่งเข้า montri-th/CityMETER ผ่าน pull request ตาม OD-T29 · ผล merge อยู่ใน docs/time-series/CHANGELOG.md ของหน้ารวม และจะบันทึกในรอบแก้ถัดไป",
-  "[ตัดออกในฉบับสาธารณะ: ชื่อบริการที่ไม่เปิดสาธารณะ]ยังสร้างจาก main ของ 12 ธ.ค. 2569 15:28 น. ก่อน 0.7.0 และ 0.7.1: workflow ตั้งให้รันทุกชั่วโมง แต่ GitHub ไม่ได้รันตามเวลา · สั่งเผยแพร่เองต้องได้อนุมัติ (OD-T30)",
-  "งานระยะ P1 ของเดโมอื่น (TS-11 ถึง TS-14) ยังไม่เริ่ม"
+  "Company: เลข 0.4.2 มีสองชุดในประวัติ (ของงานอื่น และชุดที่รวม 0.7.1) · รุ่นถัดไปของ Company ควรขึ้นเลขใหม่จาก main ปัจจุบัน (02d3660 · citymeter-shell 0.7.1)",
+  "skill ชุดเวลา 3 ตัวเสนอผ่านการ์ดแล้ว 13 ธ.ค. 2569 · ถ้าเจ้าของบันทึก ใช้แทนการอ่านแผนฉบับเต็มเมื่อทำงานชุดเวลารอบถัดไป",
+  "TS-14: เจ้าของยังไม่ได้ตอบรับหรือสั่งแก้นำร่อง P1 (ด่าน G-T1) · ภาพหน้าจอ 4 ภาพส่งในแชตแล้ว 13 ธ.ค. 2569",
+  "citymeter.pages.dev มี 18,060 ไฟล์ จากเพดาน 20,000 ของ Cloudflare Pages Free · เดโมใหม่ระยะ P7–P9 ต้องวางแผนจำนวนไฟล์ก่อนสร้าง",
+  "TS-30 ส่วนของ Claude (จำนวนรายพื้นที่ของทุกชุดต่อรอบจากรุ่นข้อมูล) ยังไม่เริ่ม",
+  "ที่อยู่ API ของ production อยู่ใน metadata ของไฟล์ข้อมูลสาธารณะสองไฟล์มาก่อนรอบนี้ (Administrative Area data/provinces-data.json · Commercial District data/people/meta.json) · ยังไม่ได้แก้ รายงานเจ้าของแล้ว",
+  "ไฟล์ประชากรกรุงเทพฯ โหลดครั้งแรกบนหน้าจริงใช้ 7.1 วินาที (แคชของ Cloudflare ยังว่าง) · กราฟประชากรขึ้นหลังกราฟอื่น"
  ],
  "aiContext": {
   "oneLine": "Add a shared, evidence-first time-series panel to the CityMETER demo family and feed the same trend files to [ตัดออกในฉบับสาธารณะ: ระบบภายใน], without forecasting.",
