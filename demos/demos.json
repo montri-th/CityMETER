@@ -295,13 +295,13 @@
       ],
       "urlEn": "https://montri-th.github.io/company/?lang=en",
       "question": {
-        "th": "นิติบุคคลที่จด VAT มีสำนักงานใหญ่และสาขาอยู่ที่ไหน และเกิดใหม่หรือเลิกไปมากแค่ไหน"
+        "th": "นิติบุคคลและผู้ประกอบการอื่นที่จด VAT มีสำนักงานใหญ่และสาขาอยู่ที่ไหน และนิติบุคคลเกิดใหม่หรือเลิกไปมากแค่ไหน"
       },
       "questionDraft": {
-        "en": "Where do VAT-registered juristic persons have their head offices and branches, and how many are born or dissolved?"
+        "en": "Where do juristic persons and other VAT registrants have their head offices and branches, and how many juristic persons are born or dissolved?"
       },
       "summary": {
-        "th": "แผนที่ 3 มิติของนิติบุคคลที่จด VAT ทั่วไทย: สำนักงานใหญ่ สาขา และจดใหม่/จดเลิกรายเดือน ไล่จากจังหวัดถึงตำบลและแขวง"
+        "th": "แผนที่ 3 มิติของนิติบุคคลและผู้ประกอบการอื่นที่จด VAT ทั่วไทย: สำนักงานใหญ่ สาขา และนิติบุคคลจดใหม่/จดเลิกรายเดือน ไล่จากจังหวัดถึงตำบลและแขวง"
       },
       "catalog": null
     },
