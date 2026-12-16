@@ -1,8 +1,8 @@
 {
  "schema": "citymeter-new-demo-starter/1",
- "version": "1.0.0",
- "updated": "2026-12-14",
- "task": "TS-71 (docs/time-series/plan.json, template NEW-DEMO)",
+ "version": "1.1.0",
+ "updated": "2026-12-16",
+ "task": "TS-71 · TS-39 (docs/time-series/plan.json, template NEW-DEMO)",
  "purpose": {
   "th": "สูตรเริ่มเดโมใหม่ของครอบครัว CityMETER ที่มีแผงแนวโน้มตั้งแต่วันแรก: เลือกเดโมต้นแบบ คัดไฟล์ที่ commit ที่ปัก แทนตัวตนและข้อมูลทีละขั้น แล้วตรวจด้วย scripts/check-new-demo.mjs",
   "en": "How to start a new CityMETER family demo with a trend panel from day one: pick a reference demo, copy it at its pinned commit, replace its identity and data step by step, and check it with scripts/check-new-demo.mjs"
@@ -15,7 +15,7 @@
  ],
  "shell": {
   "name": "citymeter-shell",
-  "version": "0.7.2",
+  "version": "0.7.4",
   "manifest": "js/shell/manifest.json",
   "rule": {
    "th": "ไฟล์ใน js/shell/ และไฟล์ใน shared ของ manifest เป็นไบต์เดียวกันทุกเดโม ห้ามแก้ใน repo เดียว ใช้ชุดกลางรุ่นล่าสุดของครอบครัว",
@@ -28,8 +28,8 @@
    "th": "ร้านที่มีแบรนด์",
    "en": "Branded shops",
    "repo": "montri-th/opticalshops",
-   "commit": "4aa555b8349d46b4daef6f041e29bf1418b2ee49",
-   "version": "0.1.6",
+   "commit": "e5bc53c002af6dfe8f55495b0e17c021c38ab008",
+   "version": "0.1.9",
    "productId": "citymeter-optical-shops",
    "themeKey": "citymeter-optical-theme",
    "languages": "th en",
@@ -51,8 +51,8 @@
    "th": "จุดจำนวนมาก",
    "en": "Many points",
    "repo": "montri-th/grocery",
-   "commit": "c56f42da0a48343febbe52289fbba0f073a4d99e",
-   "version": "0.5.0",
+   "commit": "e83e5eb91681b3d3cb9d2267a8dbc3ac19f733d5",
+   "version": "0.5.2",
    "productId": "citymeter-grocery",
    "themeKey": "citymeter-grocery-theme",
    "languages": "th",
@@ -79,8 +79,8 @@
    "th": "เขตปกครอง",
    "en": "Administrative areas",
    "repo": "montri-th/administrativearea",
-   "commit": "08f4e910a152c4d8392a737381d8110d5333f6a9",
-   "version": "0.5.0",
+   "commit": "35344d8a54aa5ba05f5b21c891f5fe3312a0fbd9",
+   "version": "0.7.0",
    "productId": "citymeter-administrativearea",
    "themeKey": "citymeter-administrativearea-theme",
    "languages": "th en",
@@ -100,7 +100,12 @@
      "vehicles-new-all",
      "companies",
      "companies-capital",
-     "local-revenue"
+     "local-revenue",
+     "births-deaths",
+     "moves",
+     "employment",
+     "electricity-residential",
+     "electricity-business"
     ],
     "builder": "scripts/build-trend.py",
     "files": [
@@ -119,8 +124,8 @@
    "th": "สถานที่ฝั่ง Living",
    "en": "Living places",
    "repo": "montri-th/hospital",
-   "commit": "180504effd8b32870c027e1a1b83458f7ef2debb",
-   "version": "0.6.0",
+   "commit": "54d5cb29aaf3dad19ada052fddcc6b4d2714dcdc",
+   "version": "0.7.1",
    "productId": "citymeter-hospital",
    "themeKey": "citymeter-hospital-theme",
    "languages": "th en",
@@ -149,8 +154,8 @@
    "th": "ฝั่ง Land",
    "en": "Land",
    "repo": "montri-th/housingestate",
-   "commit": "e8d934f27a7135700ddcbacc69129ea2ff681db6",
-   "version": "0.4.0",
+   "commit": "f7e08ebf56b3a3b0732e091d70c994db0bc537c0",
+   "version": "0.4.2",
    "productId": "citymeter-housingestate",
    "themeKey": "citymeter-housingestate-theme",
    "languages": "th en",
@@ -219,8 +224,8 @@
   },
   {
    "id": "S9",
-   "th": "ตรวจ: `npm test` · `check-trend.mjs` · `check-new-demo.mjs` · ดูหน้าไทยและอังกฤษบนจอกว้างและ 393 px",
-   "en": "Check: `npm test`, `check-trend.mjs`, `check-new-demo.mjs`, and look at Thai and English on a wide screen and at 393 px"
+   "th": "ตรวจ: `npm test` · `check-trend.mjs` · `check-new-demo.mjs` (รวมงบไฟล์ข้อ 11) · ดูหน้าไทยและอังกฤษบนจอกว้างและ 393 px",
+   "en": "Check: `npm test`, `check-trend.mjs`, `check-new-demo.mjs` (with the file budget of section 11), and look at Thai and English on a wide screen and at 393 px"
   },
   {
    "id": "S10",
@@ -370,7 +375,7 @@
  "contextSets": [
   {
    "id": "population",
-   "path": "../administrativearea/data/trend/population/<CODE>.json",
+   "path": "../administrativearea/data/trend/population-pack/<CODE>.json",
    "measure": "population",
    "th": "คนในทะเบียน",
    "en": "Registered population",
@@ -380,13 +385,17 @@
    "grain": "month",
    "stock": true,
    "areas": {
-    "th": "ไฟล์ละจังหวัด (77 ไฟล์): ประเทศ จังหวัด และอำเภอหรือเขตของจังหวัด (928 อำเภอ/เขต รวมทุกไฟล์) · TH.json มีประเทศอย่างเดียว",
-    "en": "one file per province (77 files): the country, the province and its districts (928 districts in all) · TH.json holds the country alone"
+    "th": "ไฟล์ละจังหวัด (77 ไฟล์) ไฟล์เดียวมีครบ 5 ชุดของคนในทะเบียน: ประเทศ จังหวัด และอำเภอหรือเขตของจังหวัด (928 อำเภอ/เขต รวมทุกไฟล์) · TH.json มีประเทศอย่างเดียว",
+    "en": "one file per province (77 files) holding all five registered-population series: the country, the province and its districts (928 districts across the files) · TH.json holds the country only"
+   },
+   "pack": {
+    "schema": "citymeter-trend-pack/1",
+    "read": "trendFromPack(pack, 'population')"
    }
   },
   {
    "id": "population.age-0-14",
-   "path": "../administrativearea/data/trend/population/<CODE>.age-0-14.json",
+   "path": "../administrativearea/data/trend/population-pack/<CODE>.json",
    "measure": "population-age-0-14",
    "th": "คนอายุ 0–14 ปี",
    "en": "People aged 0–14",
@@ -396,13 +405,17 @@
    "grain": "month",
    "stock": true,
    "areas": {
-    "th": "ไฟล์ละจังหวัด (77 ไฟล์): ประเทศ จังหวัด และอำเภอหรือเขตของจังหวัด (928 อำเภอ/เขต รวมทุกไฟล์) · TH.age-0-14.json มีประเทศอย่างเดียว",
-    "en": "one file per province (77 files): the country, the province and its districts (928 districts in all) · TH.age-0-14.json holds the country alone"
+    "th": "ไฟล์ละจังหวัด (77 ไฟล์) ไฟล์เดียวมีครบ 5 ชุดของคนในทะเบียน: ประเทศ จังหวัด และอำเภอหรือเขตของจังหวัด (928 อำเภอ/เขต รวมทุกไฟล์) · TH.json มีประเทศอย่างเดียว",
+    "en": "one file per province (77 files) holding all five registered-population series: the country, the province and its districts (928 districts across the files) · TH.json holds the country only"
+   },
+   "pack": {
+    "schema": "citymeter-trend-pack/1",
+    "read": "trendFromPack(pack, 'population-age-0-14')"
    }
   },
   {
    "id": "population.age-15-59",
-   "path": "../administrativearea/data/trend/population/<CODE>.age-15-59.json",
+   "path": "../administrativearea/data/trend/population-pack/<CODE>.json",
    "measure": "population-age-15-59",
    "th": "คนอายุ 15–59 ปี",
    "en": "People aged 15–59",
@@ -412,13 +425,17 @@
    "grain": "month",
    "stock": true,
    "areas": {
-    "th": "ไฟล์ละจังหวัด (77 ไฟล์): ประเทศ จังหวัด และอำเภอหรือเขตของจังหวัด (928 อำเภอ/เขต รวมทุกไฟล์) · TH.age-15-59.json มีประเทศอย่างเดียว",
-    "en": "one file per province (77 files): the country, the province and its districts (928 districts in all) · TH.age-15-59.json holds the country alone"
+    "th": "ไฟล์ละจังหวัด (77 ไฟล์) ไฟล์เดียวมีครบ 5 ชุดของคนในทะเบียน: ประเทศ จังหวัด และอำเภอหรือเขตของจังหวัด (928 อำเภอ/เขต รวมทุกไฟล์) · TH.json มีประเทศอย่างเดียว",
+    "en": "one file per province (77 files) holding all five registered-population series: the country, the province and its districts (928 districts across the files) · TH.json holds the country only"
+   },
+   "pack": {
+    "schema": "citymeter-trend-pack/1",
+    "read": "trendFromPack(pack, 'population-age-15-59')"
    }
   },
   {
    "id": "population.age-60-plus",
-   "path": "../administrativearea/data/trend/population/<CODE>.age-60-plus.json",
+   "path": "../administrativearea/data/trend/population-pack/<CODE>.json",
    "measure": "population-age-60-plus",
    "th": "คนอายุ 60 ปีขึ้นไป",
    "en": "People aged 60 and over",
@@ -428,13 +445,17 @@
    "grain": "month",
    "stock": true,
    "areas": {
-    "th": "ไฟล์ละจังหวัด (77 ไฟล์): ประเทศ จังหวัด และอำเภอหรือเขตของจังหวัด (928 อำเภอ/เขต รวมทุกไฟล์) · TH.age-60-plus.json มีประเทศอย่างเดียว",
-    "en": "one file per province (77 files): the country, the province and its districts (928 districts in all) · TH.age-60-plus.json holds the country alone"
+    "th": "ไฟล์ละจังหวัด (77 ไฟล์) ไฟล์เดียวมีครบ 5 ชุดของคนในทะเบียน: ประเทศ จังหวัด และอำเภอหรือเขตของจังหวัด (928 อำเภอ/เขต รวมทุกไฟล์) · TH.json มีประเทศอย่างเดียว",
+    "en": "one file per province (77 files) holding all five registered-population series: the country, the province and its districts (928 districts across the files) · TH.json holds the country only"
+   },
+   "pack": {
+    "schema": "citymeter-trend-pack/1",
+    "read": "trendFromPack(pack, 'population-age-60-plus')"
    }
   },
   {
    "id": "population.female-15-59",
-   "path": "../administrativearea/data/trend/population/<CODE>.female-15-59.json",
+   "path": "../administrativearea/data/trend/population-pack/<CODE>.json",
    "measure": "population-female-15-59",
    "th": "ผู้หญิงอายุ 15–59 ปี",
    "en": "Women aged 15–59",
@@ -444,8 +465,12 @@
    "grain": "month",
    "stock": true,
    "areas": {
-    "th": "ไฟล์ละจังหวัด (77 ไฟล์): ประเทศ จังหวัด และอำเภอหรือเขตของจังหวัด (928 อำเภอ/เขต รวมทุกไฟล์) · TH.female-15-59.json มีประเทศอย่างเดียว",
-    "en": "one file per province (77 files): the country, the province and its districts (928 districts in all) · TH.female-15-59.json holds the country alone"
+    "th": "ไฟล์ละจังหวัด (77 ไฟล์) ไฟล์เดียวมีครบ 5 ชุดของคนในทะเบียน: ประเทศ จังหวัด และอำเภอหรือเขตของจังหวัด (928 อำเภอ/เขต รวมทุกไฟล์) · TH.json มีประเทศอย่างเดียว",
+    "en": "one file per province (77 files) holding all five registered-population series: the country, the province and its districts (928 districts across the files) · TH.json holds the country only"
+   },
+   "pack": {
+    "schema": "citymeter-trend-pack/1",
+    "read": "trendFromPack(pack, 'population-female-15-59')"
    }
   },
   {
@@ -572,8 +597,154 @@
     "th": "77 จังหวัด (ไม่มีเส้นของประเทศ) · BKK อยู่นอกขอบเขตของแหล่ง (out_of_scope)",
     "en": "77 provinces (no line for the country) · BKK outside the source (out_of_scope)"
    }
+  },
+  {
+   "id": "births-deaths",
+   "path": "../administrativearea/data/trend/births-deaths.json",
+   "measure": "births-deaths",
+   "th": "คนเกิดและคนตาย",
+   "en": "Births and deaths",
+   "unit": "คน",
+   "unitEn": "people",
+   "kind": "S3",
+   "grain": "year",
+   "parts": [
+    "births",
+    "deaths"
+   ],
+   "areas": {
+    "th": "ประเทศและ 77 จังหวัด",
+    "en": "the country and 77 provinces"
+   }
+  },
+  {
+   "id": "moves",
+   "path": "../administrativearea/data/trend/moves.json",
+   "measure": "moves",
+   "th": "การย้ายเข้าและย้ายออกตามทะเบียนบ้าน",
+   "en": "Registered moves in and out",
+   "unit": "ครั้ง",
+   "unitEn": "moves",
+   "kind": "S3",
+   "grain": "year",
+   "parts": [
+    "in",
+    "out"
+   ],
+   "areas": {
+    "th": "77 จังหวัด (ไม่มีเส้นของประเทศ)",
+    "en": "77 provinces (no line for the country)"
+   },
+   "note": {
+    "th": "การแจ้งย้ายตามทะเบียนบ้าน ไม่ใช่จำนวนคนที่อยู่จริง",
+    "en": "moves notified to the house register, not the people who actually live there"
+   }
+  },
+  {
+   "id": "employment",
+   "path": "../administrativearea/data/trend/employment.json",
+   "measure": "employment",
+   "th": "ผู้มีงานทำ (เฉลี่ยทั้งปี)",
+   "en": "People employed (mean of the year)",
+   "unit": "พันคน",
+   "unitEn": "thousand people",
+   "kind": "S1",
+   "grain": "year",
+   "stock": true,
+   "areas": {
+    "th": "ประเทศและ 77 จังหวัด",
+    "en": "the country and 77 provinces"
+   },
+   "note": {
+    "th": "ค่าประมาณจากการสำรวจภาวะการทำงาน",
+    "en": "an estimate from the labour force survey"
+   }
+  },
+  {
+   "id": "electricity-residential",
+   "path": "../administrativearea/data/trend/electricity-residential.json",
+   "measure": "electricity-residential",
+   "th": "ไฟฟ้าที่บ้านอยู่อาศัยใช้",
+   "en": "Electricity used by homes",
+   "unit": "ล้านหน่วย",
+   "unitEn": "GWh",
+   "kind": "S1",
+   "grain": "year",
+   "areas": {
+    "th": "ประเทศและ 77 จังหวัด",
+    "en": "the country and 77 provinces"
+   }
+  },
+  {
+   "id": "electricity-business",
+   "path": "../administrativearea/data/trend/electricity-business.json",
+   "measure": "electricity-business",
+   "th": "ไฟฟ้าที่กิจการใช้",
+   "en": "Electricity used by businesses",
+   "unit": "ล้านหน่วย",
+   "unitEn": "GWh",
+   "kind": "S1",
+   "grain": "year",
+   "areas": {
+    "th": "ประเทศและ 77 จังหวัด",
+    "en": "the country and 77 provinces"
+   }
   }
  ],
+ "fileBudget": {
+  "task": "TS-39",
+  "perDemo": 250,
+  "portal": {
+   "limit": 20000,
+   "warnAt": 19500,
+   "files": 13838,
+   "countedAt": "2026-12-16T22:08+07:00",
+   "headroomToWarn": 5662,
+   "headroomToLimit": 6162
+  },
+  "newDemosWithin": {
+   "warn": 22,
+   "limit": 24
+  },
+  "existingDemos": {
+   "demos": 22,
+   "smallest": 105,
+   "median": 297,
+   "largest": 3708,
+   "withinBudget": 6
+  },
+  "count": {
+   "pageFiles": [
+    "index.html",
+    "site.webmanifest",
+    "DATA_METHOD.md",
+    "PRODUCT_STATEMENT.md",
+    "design-intent.json",
+    "llms.txt"
+   ],
+   "folders": [
+    "assets",
+    "data",
+    "js",
+    "vendor"
+   ],
+   "versioned": [
+    "assets",
+    "js",
+    "vendor"
+   ],
+   "shared": [
+    "js/shell",
+    "assets/lds"
+   ],
+   "th": "นับไฟล์หน้าใน pageFiles ไฟล์ .css ที่ราก และทุกไฟล์ใน folders · ไฟล์ใน versioned และ .css ที่รากนับสองครั้ง (สำเนาตามรุ่นให้เบราว์เซอร์เก็บ) · ไม่นับ shared ซึ่งพอร์ทัลเผยแพร่ครั้งเดียวใช้ร่วมทุกเดโม",
+   "en": "count the page files, the root .css files and every file in folders; the files in versioned and the root .css count twice (a versioned copy the browser keeps); shared folders are published once for every demo and do not count"
+  },
+  "rule": {
+   "th": "เดโมใหม่ใช้ไม่เกิน 250 ไฟล์บนพอร์ทัล · เกินงบต้องได้อนุมัติจากเจ้าของก่อนเผยแพร่ · ตัวเลขของพอร์ทัลปรับทุกครั้งที่ออก starter รุ่นใหม่",
+   "en": "a new demo takes at most 250 files on the portal; going over needs the owner's approval before publishing; the portal figures are refreshed with every starter release"
+  }
+ },
  "requiredFiles": [
   "AGENTS.md",
   "PRODUCT_STATEMENT.md",
@@ -635,6 +806,11 @@
    "id": "hygiene",
    "th": "ไม่มีไฟล์ตาราง (`.xlsx` `.xls` `.ods`) และไม่มีรหัสของชีต เอกสาร หรือไฟล์ Drive ทั้งในลิงก์และแบบเปล่า ในไฟล์ของเดโม",
    "en": "no spreadsheet file (.xlsx, .xls, .ods) and no id of a sheet, a document or a Drive file, in a link or bare, in the demo's files"
+  },
+  {
+   "id": "budget",
+   "th": "จำนวนไฟล์ที่พอร์ทัลจะเผยแพร่สำหรับเดโมนี้ไม่เกิน `fileBudget.perDemo` นับตาม `fileBudget.count` (ข้อ 11)",
+   "en": "the files the portal will publish for this demo stay within fileBudget.perDemo, counted as fileBudget.count says (section 11)"
   }
  ],
  "rules": [
@@ -677,6 +853,11 @@
    "id": "R8",
    "th": "ไฟล์สาธารณะ commit และ pull request ไม่ยกคำพูดของเจ้าของ (เขียนว่า “ตามที่เจ้าของขอ”) ไม่มีรหัสชีตหรือไฟล์ Drive ไม่มีข้อมูลบุคคลหรือ credential",
    "en": "public files, commits and pull requests never quote the owner (write “at the owner's request”), carry no sheet or Drive file id, no personal data and no credential"
+  },
+  {
+   "id": "R9",
+   "th": "เดโมใหม่ใช้ไม่เกิน 250 ไฟล์บนพอร์ทัล · เกินงบต้องได้อนุมัติจากเจ้าของก่อนเผยแพร่ · ตัวเลขของพอร์ทัลปรับทุกครั้งที่ออก starter รุ่นใหม่",
+   "en": "a new demo takes at most 250 files on the portal; going over needs the owner's approval before publishing; the portal figures are refreshed with every starter release"
   }
  ],
  "dont": [
@@ -731,6 +912,11 @@
    "id": "A5",
    "th": "`check-new-demo.mjs` ผ่านทุกข้อ",
    "en": "check-new-demo.mjs passes every check"
+  },
+  {
+   "id": "A6",
+   "th": "จำนวนไฟล์ไม่เกินงบในข้อ 11 หรือเจ้าของอนุมัติให้เกิน",
+   "en": "the file count is within the budget of section 11, or the owner approved going over"
   }
  ],
  "verify": [
