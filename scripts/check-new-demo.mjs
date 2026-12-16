@@ -10,11 +10,13 @@
  * English declared; one version across package.json, design-intent.json and handoff/product-brief.json and one cache
  * tag in index.html equal to releaseTag; a trend panel from day one (js/trend-view.js on ./shell/trend.js with a file
  * of its own in data/trend or a context set read by URL); every file in data/trend passes scripts/check-trend.mjs
- * (receipts aside); no exported sheet and no private sheet link in the demo's files. Exit code 0 when every check
- * passes, 1 when one fails, 2 on a usage error.
+ * (receipts aside); no exported sheet and no private sheet link in the demo's files; and (time-series plan TS-39) the
+ * files the portal will publish for the demo within the starter's fileBudget, counted the way the portal assembles a
+ * demo (portalFiles). Exit code 0 when every check passes, 1 when one fails, 2 on a usage error.
  */
-import {readFileSync, readdirSync, existsSync, statSync} from 'node:fs';
-import {join, dirname, relative} from 'node:path';
+import {readFileSync, readdirSync, existsSync, statSync, mkdtempSync, mkdirSync, writeFileSync, rmSync} from 'node:fs';
+import {join, dirname, relative, sep} from 'node:path';
+import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {checkTrend, loadAreas, isMain} from './check-trend.mjs';
@@ -36,6 +38,24 @@ function walk(dir, out = []) {
     if (statSync(p).isDirectory()) walk(p, out); else out.push(p);
   }
   return out;
+}
+
+/**
+ * (TS-39) The files the portal will publish for a demo directory: the page files and the root stylesheets, and every
+ * file in the published folders; the versioned folders and the root stylesheets count twice (the portal also publishes
+ * a versioned copy the browser keeps for a year); the shared folders (js/shell, assets/lds) are published once for every
+ * demo and do not count. The rule is the starter's fileBudget.count; on the 16 December 2026 assembly it gives each
+ * demo's own count exactly.
+ */
+export function portalFiles(dir, count = STARTER.fileBudget.count) {
+  let n = 0;
+  for (const f of walk(dir).map(p => relative(dir, p).split(sep).join('/'))) {
+    if (count.shared.some(s => f.startsWith(s + '/'))) continue;
+    const parts = f.split('/'), top = parts.length === 1, css = top && f.endsWith('.css');
+    if (top ? !(count.pageFiles.includes(f) || css) : !count.folders.includes(parts[0])) continue;
+    n += css || (!top && count.versioned.includes(parts[0])) ? 2 : 1;
+  }
+  return n;
 }
 
 /** The checks of one demo directory: [{id, ok, detail}]. `family` is another demo directory whose manifest is the family's. */
@@ -141,6 +161,9 @@ export function checkDemo(dir, {family = null} = {}) {
   const links = files.filter(f => /\.(md|json|js|mjs|html|css|txt|py|csv|webmanifest)$/.test(f) && statSync(f).size < 5e6)
     .filter(f => { const t = readFileSync(f, 'utf8'); return PRIVATE_LINK.test(t) || hasPrivateId(t); }).map(f => relative(dir, f));
   add('hygiene', !sheets.length && !links.length, sheets.length || links.length ? `spreadsheets: ${sheets.join(', ') || '—'} · a sheet, document or Drive file id: ${links.slice(0, 4).join(', ') || '—'}` : 'no spreadsheet, no private id');
+
+  const budget = STARTER.fileBudget, onPortal = portalFiles(dir);
+  add('budget', onPortal <= budget.perDemo, `${onPortal} files on the portal · budget ${budget.perDemo} · ${budget.count.versioned.join('/')}/ and root .css count twice`);
   return results;
 }
 
@@ -152,7 +175,24 @@ function selfTest() {
   if (STARTER.archetypes.length !== 5) fail('five archetypes');
   for (const a of STARTER.archetypes) if (!/^[0-9a-f]{40}$/.test(a.commit) || !/^montri-th\/[a-z]+$/.test(a.repo)) fail(`archetype ${a.id}: repo and full commit`);
   const ids = new Set(STARTER.checks.map(c => c.id));
-  for (const id of ['files', 'shell', 'discovery', 'languages', 'versions', 'identity', 'trend', 'trend-files', 'hygiene']) if (!ids.has(id)) fail(`check ${id} not named`);
+  for (const id of ['files', 'shell', 'discovery', 'languages', 'versions', 'identity', 'trend', 'trend-files', 'hygiene', 'budget']) if (!ids.has(id)) fail(`check ${id} not named`);
+  // the file budget (TS-39): its figures agree with each other, and the count rule gives a known tree its known count
+  const b = STARTER.fileBudget || {};
+  const p = b.portal || {};
+  if (!Number.isInteger(b.perDemo) || b.perDemo <= 0) fail('fileBudget.perDemo');
+  if (p.headroomToWarn !== p.warnAt - p.files || p.headroomToLimit !== p.limit - p.files || !(p.warnAt < p.limit)) fail('fileBudget.portal figures disagree');
+  if (b.newDemosWithin?.warn !== Math.floor(p.headroomToWarn / b.perDemo) || b.newDemosWithin?.limit !== Math.floor(p.headroomToLimit / b.perDemo)) fail('fileBudget.newDemosWithin');
+  if (!['pageFiles', 'folders', 'versioned', 'shared'].every(k => Array.isArray(b.count?.[k]) && b.count[k].length)) fail('fileBudget.count');
+  const tree = mkdtempSync(join(tmpdir(), 'new-demo-budget-'));
+  try {
+    for (const f of ['index.html', 'site.webmanifest', 'README.md', 'navigation.css', 'package.json', 'js/app.js', 'js/shell/trend.js', 'assets/icons/a.svg',
+      'assets/lds/x.woff2', 'data/places.json', 'data/trend/x.json', 'tests/app.test.js', 'scripts/build-data.py', 'handoff/product-brief.json']) {
+      mkdirSync(dirname(join(tree, f)), {recursive: true});
+      writeFileSync(join(tree, f), '');
+    }
+    // index.html, site.webmanifest 1 each · navigation.css 2 · js/app.js 2 · assets/icons/a.svg 2 · data 2 files 1 each = 10
+    if (portalFiles(tree) !== 10) fail(`portalFiles on the fixture: ${portalFiles(tree)}, expected 10`);
+  } finally { rmSync(tree, {recursive: true, force: true}); }
   for (const a of STARTER.archetypes) if (!/^citymeter-[a-z0-9-]+$/.test(a.productId || '')) fail(`archetype ${a.id}: productId`);
   const ctxIds = new Set(STARTER.contextSets.map(c => c.id));
   for (const c of STARTER.contextSets) {
@@ -169,10 +209,14 @@ function selfTest() {
   for (const c of STARTER.contextSets) if (!guide.includes(c.path)) fail(`STARTER.md lacks ${c.path}`);
   for (const c of STARTER.checks) if (!guide.includes('`' + c.id + '`')) fail(`STARTER.md lacks check ${c.id}`);
   if (!guide.includes(`| รุ่น | ${STARTER.version} ·`)) fail('STARTER.md version differs from starter.json');
+  if (!guide.includes(`citymeter-shell\` ${STARTER.shell.version} |`)) fail('STARTER.md shell version differs from starter.json');
+  const th = n => n.toLocaleString('en-US');
+  for (const n of [b.perDemo, th(p.files), th(p.headroomToWarn), th(p.headroomToLimit), th(p.warnAt), th(p.limit)]) if (!guide.includes(String(n))) fail(`STARTER.md lacks the budget figure ${n}`);
+  if (!guide.includes(`${b.newDemosWithin?.warn} เดโมก่อนถึงเส้นเตือน`) || !guide.includes(`${b.newDemosWithin?.limit} เดโมก่อนถึงเพดาน`)) fail('STARTER.md lacks the new-demo capacity');
   for (const [text, want] of [['https://docs.google.com/spreadsheets/d/' + 'x'.repeat(30) + '/edit', true], ['https://drive.google.com/file/d/private/view', false],
     ['https://drive.google.com/drive/folders/' + 'A1'.repeat(14), true], ['https://docs.google.com/document/d/private/edit', false]]) if (PRIVATE_LINK.test(text) !== want) fail(`private link pattern on ${text.slice(0, 40)}…`);
   for (const [text, want] of [[`ID = '1${'aB_'.repeat(14)}x'`, true], [`sha = '${'0f'.repeat(32)}'`, false], [`k = '1${'ab'.repeat(20)}'`, false]]) if (hasPrivateId(text) !== want) fail(`bare id pattern on ${text.slice(0, 24)}…`);
-  console.log(failures ? `${failures} self-test failure(s)` : `PASS new-demo starter ${STARTER.version}: ${STARTER.archetypes.length} archetypes · ${STARTER.steps.length} steps · ${STARTER.checks.length} checks · ${STARTER.contextSets.length} context sets`);
+  console.log(failures ? `${failures} self-test failure(s)` : `PASS new-demo starter ${STARTER.version}: ${STARTER.archetypes.length} archetypes · ${STARTER.steps.length} steps · ${STARTER.checks.length} checks · ${STARTER.contextSets.length} context sets · budget ${STARTER.fileBudget.perDemo} files`);
   return failures;
 }
 
