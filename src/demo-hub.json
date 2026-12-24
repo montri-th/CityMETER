@@ -4,10 +4,10 @@
   "origin": "https://montri-th.github.io",
   "shell": {
     "name": "citymeter-shell",
-    "version": "0.7.7",
+    "version": "0.7.8",
     "list": "js/shell/datasets.js",
-    "sha256": "de5fc2f80b29dce34690497afb20b77e3743ca54a96be27a15297eae671638e1",
-    "demos": 40
+    "sha256": "a17bbfa1c39d4bdf936dd75f389f51688fbe7e0cbeffde9387702a50da3417af",
+    "demos": 47
   },
   "registry": {
     "tab": "R01_DATASETS",
@@ -27,19 +27,19 @@
     "page": "https://landometer.com/v3/citymeter",
     "checkedAt": "2026-12-12",
     "checkedAtTh": "12 ธ.ค. 2569",
-    "method": "each demo code opened as https://landometer.com/v3/citymeter?d=<code>: HTTP 200 with that dataset's own page title means production carries it; 404 means it does not yet. industrialEstate, cameraShops, luxuryBrands, pharmacy and transit answered 404; Commercial District, Fitness, University and Administrative Area write no code, and commercialDistrict, fitness, university and administrativeArea answered 404 too. road answers 301 to ?d=roadDna since (on 2026-12-04 it answered 200 with the page title of Road DNA, “รูปแบบโครงข่ายถนน”, by its prefix): production has no road dataset of its own. opticalShops answered 404 (2026-12-09). tourism answered 200 with the page title of the tourism dataset (“ความต้องการท่องเที่ยว: จำนวนนักท่องเที่ยวและค่าใช้จ่าย”); every other code answered 200 with its own dataset's page title, as on 2026-11-25, 2026-11-27 and 2026-12-04. company answered 200 with the page title of its dataset (“บริษัทจดทะเบียน: สถานะและทุน”) on 2026-12-12; the other codes were not checked again that day. population answered 200 with its own page title, “ประชากรตามอายุและเพศ”, on 2026-12-18. landexpropriation answered 404 on 2026-12-23: production has no such dataset. The codes of the fifteen demos that joined on 2026-12-24 (apparel, bank, beautyClinic, beautyStores, carService, cinemaTheatre, furniture, goldShops, hobbyStores, massageSpa, nail, pet, playground, salonBarber, sportStores) answered 404 on 2026-12-24: production carries none of them yet."
+    "method": "each demo code opened as https://landometer.com/v3/citymeter?d=<code>: HTTP 200 with that dataset's own page title means production carries it; 404 means it does not yet. industrialEstate, cameraShops, luxuryBrands, pharmacy and transit answered 404; Commercial District, Fitness, University and Administrative Area write no code, and commercialDistrict, fitness, university and administrativeArea answered 404 too. road answers 301 to ?d=roadDna since (on 2026-12-04 it answered 200 with the page title of Road DNA, “รูปแบบโครงข่ายถนน”, by its prefix): production has no road dataset of its own. opticalShops answered 404 (2026-12-09). tourism answered 200 with the page title of the tourism dataset (“ความต้องการท่องเที่ยว: จำนวนนักท่องเที่ยวและค่าใช้จ่าย”); every other code answered 200 with its own dataset's page title, as on 2026-11-25, 2026-11-27 and 2026-12-04. company answered 200 with the page title of its dataset (“บริษัทจดทะเบียน: สถานะและทุน”) on 2026-12-12; the other codes were not checked again that day. population answered 200 with its own page title, “ประชากรตามอายุและเพศ”, on 2026-12-18. landexpropriation answered 404 on 2026-12-23: production has no such dataset. The codes of the fifteen demos that joined on 2026-12-24 (apparel, bank, beautyClinic, beautyStores, carService, cinemaTheatre, furniture, goldShops, hobbyStores, massageSpa, nail, pet, playground, salonBarber, sportStores) answered 404 on 2026-12-24: production carries none of them yet. Of the seven demos that joined on 2026-12-25, the codes shophouseRent, shophouseSale, marketFoodCourt, artsEdutainment, park answered 404 on 2026-12-25: production does not carry them yet; condo and placeOfWorship answered 200."
   },
   "sources": {
     "list": "citymeter-shell 0.7.0 js/shell/datasets.js, the dataset picker in every demo header: path, name and group; every demo on 0.7.0 since 2026-12-12 (0.7.0 adds time, `t` in the address and the trend panel js/shell/trend.js with trend.css, time-series plan TS-02, TS-03 and TS-05, and keeps 0.6.11's list; 0.6.11 added Company to 0.6.10's list; 0.6.10 renames Tourism Tourist Destination, path touristdestination, owner 2026-12-12; 0.6.9 added Optical Shops to 0.6.8's list; 0.6.8 added Road to 0.6.7's list; 0.6.7 added Administrative Area to 0.6.6's list; 0.6.6 added Tourism to 0.6.5's list; 0.6.5 changed only js/shell/header.js — the language link no longer writes its words again as it is pressed, so EN can be clicked in Safari — and kept 0.6.4's list, which marks Shopping Center as a demo with English on 0.6.3's list, which added Housing Estate)",
-    "groups": "dataset registry R01_DATASETS (dataset_group, demo_web_url), read 2026-11-18: the seventeen demos read the same groups as on 2026-11-16 (Hospital and School are Living since the owner's decision of 2026-11-12, registry change CHANGE-LIVING-HEALTH-EDUCATION-20261112-01; Location in the reading of 2026-11-08; University, research.TH.university, is Living and has a demo since 2026-11-12); Commercial District has its row since (research.TH.commercialdistrict, Location, as the owner asked on 2026-11-16); Housing Estate (research.TH.housing_estate) is Land and has a demo since 2026-11-18; read again 2026-11-25: all eighteen demos have the same groups; read again 2026-11-27: the eighteen demos have the same groups, and Tourism (research.TH.tourism_supply) is Location (group basis owner_confirmed_tourism_supply_location_2026-11-27) and has a demo since 2026-11-27; read again 2026-12-02: the nineteen demos have the same groups, and Administrative Area (research.TH.local-administrative-organizations, row 43) has no dataset_group yet: it is Location by the owner's answer of 2026-12-02 and has a demo since 2026-12-02; read again 2026-12-04: the twenty demos have the same groups (Administrative Area's row still has no dataset_group), and Road (research.TH.road, row 36) is Living with group review status proposed (group basis adapted_transport_infrastructure_grouping_research) and has a demo since 2026-12-04; the owner confirmed Living the same evening (VERBATIM: “ยืนยันเลย”) and the row now reads group review status reviewed (group basis owner_confirmed_road_living_2026-12-04) with demo_web_url https://montri-th.github.io/road/ (registry change CHANGE-ROAD-DEMO-LIVING-20261204-01, read back 2026-12-04); read again 2026-12-09: the twenty-one demos have the same groups (Administrative Area's row still has no dataset_group), and Optical Shops (research.TH.optical, row 9) is Location (group review status classified, group basis known_exact_industry_alias) and has a demo since 2026-12-09; Land Expropriation (research.TH.land_expropriation) is Land (group review status reviewed, read 2026-12-23) and has a demo since that day; read again 2026-12-24 for the fifteen demos that joined that day, each in the group of its registry row (Apparel, Bank, Beauty Clinic, Beauty Stores, Car Service, Cinema and Theatre, Furniture and DIY, Gold Shops, Hobby Stores, Massage and Spa, Nail Salon, Pet, Playground, Salon and Barber, Sport Stores)",
-    "codes": "each demo's address code d, the production ?d= code (owner 2026-11-08); a demo whose dataset production does not carry yet writes its own code (Industrial Estate, Camera Shops, Luxury Brands, Pharmacy, Transit) or none (Commercial District, Fitness, University); `production` holds the code only where production carries it, checked 2026-11-25 (`production` above); Housing Estate writes estate, the production estate layer; Tourism writes tourism, the production tourism layer (product_dataset_id is still empty in the registry read 2026-11-27); Administrative Area writes none (the registry row has no product_dataset_id, read 2026-12-02); Road writes road, its own code: production has no road dataset (checked 2026-12-04, `production` above: ?d=road opens production's Road DNA by its prefix), although the registry row's product_dataset_id reads road (read 2026-12-04); the owner keeps road as that code (2026-12-04, VERBATIM: “ใช้ =road เลยครับ”); Optical Shops writes opticalShops, its own code: production has no optical dataset (checked 2026-12-09, `production` above: ?d=opticalShops answered 404) and the registry row has no product_dataset_id (read 2026-12-09); Land Expropriation writes landexpropriation, its own code: production has no such dataset (checked 2026-12-23) and the registry row's product_dataset_id is empty (read 2026-12-23); the fifteen demos of 2026-12-24 write their own codes, none of them in production yet (checked 2026-12-24)",
-    "questions": "each demo page's meta description, quoted, read 2026-11-09; questionDraft.en is an unreviewed draft; University's read 2026-11-12; Commercial District's read 2026-11-16; Housing Estate's read 2026-11-18; Tourism's read 2026-11-27; Administrative Area's read 2026-12-02; Road's read 2026-12-04; Optical Shops' read 2026-12-09; Land Expropriation's read 2026-12-23; the fifteen demos of 2026-12-24 read 2026-12-24 from their pages as built for release 0.1.0",
+    "groups": "dataset registry R01_DATASETS (dataset_group, demo_web_url), read 2026-11-18: the seventeen demos read the same groups as on 2026-11-16 (Hospital and School are Living since the owner's decision of 2026-11-12, registry change CHANGE-LIVING-HEALTH-EDUCATION-20261112-01; Location in the reading of 2026-11-08; University, research.TH.university, is Living and has a demo since 2026-11-12); Commercial District has its row since (research.TH.commercialdistrict, Location, as the owner asked on 2026-11-16); Housing Estate (research.TH.housing_estate) is Land and has a demo since 2026-11-18; read again 2026-11-25: all eighteen demos have the same groups; read again 2026-11-27: the eighteen demos have the same groups, and Tourism (research.TH.tourism_supply) is Location (group basis owner_confirmed_tourism_supply_location_2026-11-27) and has a demo since 2026-11-27; read again 2026-12-02: the nineteen demos have the same groups, and Administrative Area (research.TH.local-administrative-organizations, row 43) has no dataset_group yet: it is Location by the owner's answer of 2026-12-02 and has a demo since 2026-12-02; read again 2026-12-04: the twenty demos have the same groups (Administrative Area's row still has no dataset_group), and Road (research.TH.road, row 36) is Living with group review status proposed (group basis adapted_transport_infrastructure_grouping_research) and has a demo since 2026-12-04; the owner confirmed Living the same evening (VERBATIM: “ยืนยันเลย”) and the row now reads group review status reviewed (group basis owner_confirmed_road_living_2026-12-04) with demo_web_url https://montri-th.github.io/road/ (registry change CHANGE-ROAD-DEMO-LIVING-20261204-01, read back 2026-12-04); read again 2026-12-09: the twenty-one demos have the same groups (Administrative Area's row still has no dataset_group), and Optical Shops (research.TH.optical, row 9) is Location (group review status classified, group basis known_exact_industry_alias) and has a demo since 2026-12-09; Land Expropriation (research.TH.land_expropriation) is Land (group review status reviewed, read 2026-12-23) and has a demo since that day; read again 2026-12-24 for the fifteen demos that joined that day, each in the group of its registry row (Apparel, Bank, Beauty Clinic, Beauty Stores, Car Service, Cinema and Theatre, Furniture and DIY, Gold Shops, Hobby Stores, Massage and Spa, Nail Salon, Pet, Playground, Salon and Barber, Sport Stores); read again 2026-12-24 for the seven demos that joined that day, each in the group of its registry row (Condominium, Shophouse for Rent, Shophouse for Sale, Market and Food Court, Arts and Edutainment, Park, Temple)",
+    "codes": "each demo's address code d, the production ?d= code (owner 2026-11-08); a demo whose dataset production does not carry yet writes its own code (Industrial Estate, Camera Shops, Luxury Brands, Pharmacy, Transit) or none (Commercial District, Fitness, University); `production` holds the code only where production carries it, checked 2026-11-25 (`production` above); Housing Estate writes estate, the production estate layer; Tourism writes tourism, the production tourism layer (product_dataset_id is still empty in the registry read 2026-11-27); Administrative Area writes none (the registry row has no product_dataset_id, read 2026-12-02); Road writes road, its own code: production has no road dataset (checked 2026-12-04, `production` above: ?d=road opens production's Road DNA by its prefix), although the registry row's product_dataset_id reads road (read 2026-12-04); the owner keeps road as that code (2026-12-04, VERBATIM: “ใช้ =road เลยครับ”); Optical Shops writes opticalShops, its own code: production has no optical dataset (checked 2026-12-09, `production` above: ?d=opticalShops answered 404) and the registry row has no product_dataset_id (read 2026-12-09); Land Expropriation writes landexpropriation, its own code: production has no such dataset (checked 2026-12-23) and the registry row's product_dataset_id is empty (read 2026-12-23); the fifteen demos of 2026-12-24 write their own codes, none of them in production yet (checked 2026-12-24); the seven demos of 2026-12-25 write their own codes, two of them in production too (checked 2026-12-25)",
+    "questions": "each demo page's meta description, quoted, read 2026-11-09; questionDraft.en is an unreviewed draft; University's read 2026-11-12; Commercial District's read 2026-11-16; Housing Estate's read 2026-11-18; Tourism's read 2026-11-27; Administrative Area's read 2026-12-02; Road's read 2026-12-04; Optical Shops' read 2026-12-09; Land Expropriation's read 2026-12-23; the fifteen demos of 2026-12-24 read 2026-12-24 from their pages as built for release 0.1.0; the seven demos of 2026-12-25 read 2026-12-25 from their pages as built for release 0.1.0",
     "areas": "area names as the demos show them in their breadcrumb for these codes, checked 2026-11-09",
-    "languages": "a demo declares English with <meta name=\"citymeter:languages\" content=\"th en\"> (citymeter-shell 0.5.0): Office since its release 0.4.0; Hotel since 0.6.0 and Hospital since 0.4.0 (citymeter-shell 0.5.1); School since 0.5.0, Government Office since 0.7.0 and Factory since 0.5.0 (citymeter-shell 0.5.2); Pharmacy since 0.3.0 and Restaurants since 0.11.0 (citymeter-shell 0.5.3); Industrial Estate since its release 1.0.0 (citymeter-shell 0.5.4); University since its release 0.1.0 (citymeter-shell 0.6.1); Commercial District since its release 0.1.0 (citymeter-shell 0.6.2); Housing Estate since its release 0.1.0 (citymeter-shell 0.6.3); Shopping Center since its release 0.7.0 (citymeter-shell 0.6.4); Tourism since its release 0.1.0 (citymeter-shell 0.6.6); Administrative Area since its release 0.1.0 (citymeter-shell 0.6.7); Road since its release 0.1.0 (citymeter-shell 0.6.8); Optical Shops since its release 0.1.0 (citymeter-shell 0.6.9); Land Expropriation since its release 0.1.0 (citymeter-shell 0.7.5; in the dataset picker since 0.7.6); the fifteen demos of 2026-12-24 declare English from their first release (citymeter-shell 0.7.7)",
+    "languages": "a demo declares English with <meta name=\"citymeter:languages\" content=\"th en\"> (citymeter-shell 0.5.0): Office since its release 0.4.0; Hotel since 0.6.0 and Hospital since 0.4.0 (citymeter-shell 0.5.1); School since 0.5.0, Government Office since 0.7.0 and Factory since 0.5.0 (citymeter-shell 0.5.2); Pharmacy since 0.3.0 and Restaurants since 0.11.0 (citymeter-shell 0.5.3); Industrial Estate since its release 1.0.0 (citymeter-shell 0.5.4); University since its release 0.1.0 (citymeter-shell 0.6.1); Commercial District since its release 0.1.0 (citymeter-shell 0.6.2); Housing Estate since its release 0.1.0 (citymeter-shell 0.6.3); Shopping Center since its release 0.7.0 (citymeter-shell 0.6.4); Tourism since its release 0.1.0 (citymeter-shell 0.6.6); Administrative Area since its release 0.1.0 (citymeter-shell 0.6.7); Road since its release 0.1.0 (citymeter-shell 0.6.8); Optical Shops since its release 0.1.0 (citymeter-shell 0.6.9); Land Expropriation since its release 0.1.0 (citymeter-shell 0.7.5; in the dataset picker since 0.7.6); the fifteen demos of 2026-12-24 declare English from their first release (citymeter-shell 0.7.7); the seven demos of 2026-12-25 declare English from their first release (citymeter-shell 0.7.8)",
     "pages": "a demo kept inside another demo's repository has its own path on GitHub Pages (`pages`): Industrial Estate lives in the factory repository at factory/industrialestate/ (citymeter-shell 0.5.4)",
     "groupsEstate": "Industrial Estate: registry research.TH.industrial_estates, group Land, read 2026-11-10, 2026-11-12 and 2026-11-16",
-    "registryIds": "registryId is registry_dataset_id in R01_DATASETS, read 2026-11-25 for all eighteen demos (until 2026-11-25 the cards showed only the address code and said “ยังไม่มีในทะเบียน” for the three demos without one, although all three have a registry row); read again 2026-11-27 for all nineteen demos (Tourism: research.TH.tourism_supply); read again 2026-12-02 for all twenty demos (Administrative Area: research.TH.local-administrative-organizations); read again 2026-12-04 for all twenty-one demos (Road: research.TH.road); read again 2026-12-09 for all twenty-two demos (Optical Shops: research.TH.optical); read 2026-12-23 for Land Expropriation (research.TH.land_expropriation); read again 2026-12-24 for the fifteen demos that joined that day",
-    "summaries": "each card's summary is the demo page's meta description after its question; Commercial District's (release 0.4.0, 395 neighbourhoods) and Industrial Estate's re-read 2026-11-25 from the live pages, where they had changed since the hub quoted them; Tourism's read 2026-11-27; Administrative Area's read 2026-12-02; Road's read 2026-12-04; Optical Shops' read 2026-12-09; Land Expropriation's read 2026-12-23; the fifteen demos of 2026-12-24 read 2026-12-24"
+    "registryIds": "registryId is registry_dataset_id in R01_DATASETS, read 2026-11-25 for all eighteen demos (until 2026-11-25 the cards showed only the address code and said “ยังไม่มีในทะเบียน” for the three demos without one, although all three have a registry row); read again 2026-11-27 for all nineteen demos (Tourism: research.TH.tourism_supply); read again 2026-12-02 for all twenty demos (Administrative Area: research.TH.local-administrative-organizations); read again 2026-12-04 for all twenty-one demos (Road: research.TH.road); read again 2026-12-09 for all twenty-two demos (Optical Shops: research.TH.optical); read 2026-12-23 for Land Expropriation (research.TH.land_expropriation); read again 2026-12-24 for the fifteen demos that joined that day; read again 2026-12-24 for the seven demos that joined that day",
+    "summaries": "each card's summary is the demo page's meta description after its question; Commercial District's (release 0.4.0, 395 neighbourhoods) and Industrial Estate's re-read 2026-11-25 from the live pages, where they had changed since the hub quoted them; Tourism's read 2026-11-27; Administrative Area's read 2026-12-02; Road's read 2026-12-04; Optical Shops' read 2026-12-09; Land Expropriation's read 2026-12-23; the fifteen demos of 2026-12-24 read 2026-12-24; the seven demos of 2026-12-25 read 2026-12-25"
   },
   "areas": [
     {
@@ -64,6 +64,28 @@
     }
   ],
   "demos": [
+    {
+      "path": "condominium",
+      "name": "Condominium",
+      "group": "Land",
+      "registryId": "research.TH.condominium",
+      "code": "condo",
+      "production": "condo",
+      "languages": [
+        "th",
+        "en"
+      ],
+      "question": {
+        "th": "รายการอาคารชุดในบัญชีราคาประเมินอยู่ที่ไหน และผ่านเกณฑ์นับของทะเบียนวิจัยกี่รายการ"
+      },
+      "questionDraft": {
+        "en": "Where are the condominium records of the appraisal list, and how many pass the research register’s count rule?"
+      },
+      "summary": {
+        "th": "แผนที่ 3 มิติของรายการในบัญชีราคาประเมินห้องชุด รายจังหวัด เขตหรืออำเภอ และแขวงหรือตำบล พร้อมสถานะของทุกรายการ ราคาประเมินตามวันประกาศ และจุดอ้างอิงที่ยังไม่ยืนยันตำแหน่ง"
+      },
+      "catalog": null
+    },
     {
       "path": "hotel",
       "name": "Hotel",
@@ -174,6 +196,50 @@
         "th": "แผนที่ 3 มิติของสำนักงานทั่วประเทศ รายเขต/อำเภอ องค์กร และค่าเช่ารอบ 1 กม."
       },
       "catalog": "office"
+    },
+    {
+      "path": "shophouserent",
+      "name": "Shophouse for Rent",
+      "group": "Land",
+      "registryId": "research.TH.shophouse_for_rent",
+      "code": "shophouseRent",
+      "production": null,
+      "languages": [
+        "th",
+        "en"
+      ],
+      "question": {
+        "th": "อาคารพาณิชย์ให้เช่าที่ทีมวิจัยพบ อยู่อำเภอไหน และขอค่าเช่าเท่าไร"
+      },
+      "questionDraft": {
+        "en": "Where are the shophouses advertised for rent that the research team found, and what rent do they ask?"
+      },
+      "summary": {
+        "th": "แผนที่ 3 มิติรายเขต/อำเภอ แต่ละรายการบอกสถานะตามชีต (ผ่านเกณฑ์นับ หรือรอตรวจ) วันที่ตรวจ และลิงก์ต้นทาง · ไม่ใช่จำนวนอาคารพาณิชย์ในตลาด"
+      },
+      "catalog": null
+    },
+    {
+      "path": "shophousesale",
+      "name": "Shophouse for Sale",
+      "group": "Land",
+      "registryId": "research.TH.shophouse_for_sale",
+      "code": "shophouseSale",
+      "production": null,
+      "languages": [
+        "th",
+        "en"
+      ],
+      "question": {
+        "th": "อาคารพาณิชย์ประกาศขายที่ทีมวิจัยพบ อยู่อำเภอไหน และขอราคาเท่าไร"
+      },
+      "questionDraft": {
+        "en": "Where are the shophouses advertised for sale that the research team found, and what price do they ask?"
+      },
+      "summary": {
+        "th": "แผนที่ 3 มิติรายเขต/อำเภอ แต่ละรายการบอกสถานะตามชีต (ผ่านเกณฑ์นับ หรือรอตรวจ) วันที่ตรวจ และลิงก์ต้นทาง · ไม่ใช่จำนวนอาคารพาณิชย์ในตลาด"
+      },
+      "catalog": null
     },
     {
       "path": "shoppingcenter",
@@ -556,6 +622,28 @@
       "catalog": null
     },
     {
+      "path": "marketfoodcourt",
+      "name": "Market and Food Court",
+      "group": "Location",
+      "registryId": "research.TH.market_food_court",
+      "code": "marketFoodCourt",
+      "production": null,
+      "languages": [
+        "th",
+        "en"
+      ],
+      "question": {
+        "th": "รายการตลาดและศูนย์อาหารในทะเบียนวิจัย เทียบกับจำนวนคนในพื้นที่"
+      },
+      "questionDraft": {
+        "en": "Market and food court listings in the research register, against the people of each area"
+      },
+      "summary": {
+        "th": "ตลาดสด ตลาดนัด ตลาดกลางสินค้าเกษตร และศูนย์อาหาร ทุกรายการพร้อมสถานะในทะเบียน เทียบกับจำนวนคน ตั้งแต่ระดับประเทศถึงอำเภอ · รายการคือข้อมูลจากแหล่งที่ทะเบียนเก็บไว้ ไม่ใช่การสำรวจตลาดครบทุกแห่ง"
+      },
+      "catalog": null
+    },
+    {
       "path": "massagespa",
       "name": "Massage and Spa",
       "group": "Location",
@@ -776,6 +864,28 @@
       "catalog": "tourism"
     },
     {
+      "path": "artsedutainment",
+      "name": "Arts and Edutainment",
+      "group": "Living",
+      "registryId": "research.TH.arts_edutainment",
+      "code": "artsEdutainment",
+      "production": null,
+      "languages": [
+        "th",
+        "en"
+      ],
+      "question": {
+        "th": "รายการพิพิธภัณฑ์ หอศิลป์ และแหล่งเรียนรู้ตามที่แหล่งข้อมูลระบุ"
+      },
+      "questionDraft": {
+        "en": "Listings of museums, galleries and learning places as their sources name them"
+      },
+      "summary": {
+        "th": "ทุกรายการพร้อมสถานะว่าผ่านกติกานับของทะเบียนหรือยังรอตรวจ บนแผนที่ 3 มิติรายจังหวัดและเขต/อำเภอ"
+      },
+      "catalog": null
+    },
+    {
       "path": "governmentoffice",
       "name": "Government Office",
       "group": "Living",
@@ -816,6 +926,28 @@
       },
       "summary": {
         "th": "แผนที่ 3 มิติของสถานพยาบาลทั่วประเทศ รายเขต/อำเภอ สังกัด มาตรฐาน ราคาแล็บ และคู่เทียบ"
+      },
+      "catalog": null
+    },
+    {
+      "path": "park",
+      "name": "Park",
+      "group": "Living",
+      "registryId": "research.TH.park",
+      "code": "park",
+      "production": null,
+      "languages": [
+        "th",
+        "en"
+      ],
+      "question": {
+        "th": "รายการสวนในทะเบียนวิจัยอยู่จังหวัดไหน รายการใดผ่านเกณฑ์นับ และรายการใดรอตรวจ"
+      },
+      "questionDraft": {
+        "en": "Where are the park listings of the research register, which ones pass its count rule, and which wait for a check?"
+      },
+      "summary": {
+        "th": "แผนที่ 3 มิติรายจังหวัด ประเภทสวน การเข้าใช้ จุดอ้างอิง และตำแหน่งที่ยังไม่ยืนยัน"
       },
       "catalog": null
     },
@@ -884,6 +1016,28 @@
         "th": "แผนที่ 3 มิติของสถานศึกษาทั่วประเทศ รายเขต/อำเภอ สังกัด ค่าเรียน และคู่เทียบรอบ 2 กม."
       },
       "catalog": "school"
+    },
+    {
+      "path": "temple",
+      "name": "Temple",
+      "group": "Living",
+      "registryId": "research.TH.temple",
+      "code": "placeOfWorship",
+      "production": "placeOfWorship",
+      "languages": [
+        "th",
+        "en"
+      ],
+      "question": {
+        "th": "ศาสนสถานในทะเบียนและทำเนียบ อยู่ที่ไหนบ้าง"
+      },
+      "questionDraft": {
+        "en": "Where the registers and directories list places of worship"
+      },
+      "summary": {
+        "th": "วัด มัสยิด โบสถ์ และศาสนสถานอื่นตามทะเบียนและทำเนียบของแต่ละแหล่ง ตั้งแต่ระดับประเทศถึงอำเภอ ทุกรายการบอกสถานะว่าผ่านเกณฑ์นับหรือรอตรวจ"
+      },
+      "catalog": null
     },
     {
       "path": "transit",

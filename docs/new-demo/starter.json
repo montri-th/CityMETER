@@ -1,7 +1,7 @@
 {
  "schema": "citymeter-new-demo-starter/1",
- "version": "1.1.2",
- "updated": "2026-12-24",
+ "version": "1.2.0",
+ "updated": "2026-12-25",
  "task": "TS-71 · TS-39 (docs/time-series/plan.json, template NEW-DEMO)",
  "purpose": {
   "th": "สูตรเริ่มเดโมใหม่ของครอบครัว CityMETER ที่มีแผงแนวโน้มตั้งแต่วันแรก: เลือกเดโมต้นแบบ คัดไฟล์ที่ commit ที่ปัก แทนตัวตนและข้อมูลทีละขั้น แล้วตรวจด้วย scripts/check-new-demo.mjs",
@@ -15,7 +15,7 @@
  ],
  "shell": {
   "name": "citymeter-shell",
-  "version": "0.7.7",
+  "version": "0.7.8",
   "manifest": "js/shell/manifest.json",
   "rule": {
    "th": "ไฟล์ใน js/shell/ และไฟล์ใน shared ของ manifest เป็นไบต์เดียวกันทุกเดโม ห้ามแก้ใน repo เดียว ใช้ชุดกลางรุ่นล่าสุดของครอบครัว",
@@ -808,6 +808,11 @@
    "en": "no spreadsheet file (.xlsx, .xls, .ods) and no id of a sheet, a document or a Drive file, in a link or bare, in the demo's files"
   },
   {
+   "id": "campus",
+   "th": "ถ้าไฟล์ใน `data/` อ้างรหัสสถานที่ของ CityMETER · Shopping Center (`SC-…`) หน้าต้องใช้ `./shell/venue-campus.js` วาดอาคารทั้งไซต์ของศูนย์",
+   "en": "when a file in data/ names a venue of CityMETER · Shopping Center (SC-…), the page uses ./shell/venue-campus.js to draw the mall's whole campus"
+  },
+  {
    "id": "budget",
    "th": "จำนวนไฟล์ที่พอร์ทัลจะเผยแพร่สำหรับเดโมนี้ไม่เกิน `fileBudget.perDemo` นับตาม `fileBudget.count` (ข้อ 11)",
    "en": "the files the portal will publish for this demo stay within fileBudget.perDemo, counted as fileBudget.count says (section 11)"
@@ -858,6 +863,21 @@
    "id": "R9",
    "th": "เดโมใหม่ใช้ไม่เกิน 250 ไฟล์บนพอร์ทัล · เกินงบต้องได้อนุมัติจากเจ้าของก่อนเผยแพร่ · ตัวเลขของพอร์ทัลปรับทุกครั้งที่ออก starter รุ่นใหม่",
    "en": "a new demo takes at most 250 files on the portal; going over needs the owner's approval before publishing; the portal figures are refreshed with every starter release"
+  },
+  {
+   "id": "R10",
+   "th": "สถานที่ที่อยู่ในศูนย์ซึ่งมีไซต์ตรวจแล้ว แสดงอาคารทุกหลังของไซต์เป็น 3 มิติ ด้วย `js/shell/venue-campus.js` (ข้อ 5) · ศูนย์ที่ยังไม่มีไซต์ตรวจแล้วแสดงเฉพาะอาคารที่จุดตั้งอยู่",
+   "en": "a place in a mall with a checked site shows every building of that site in 3D, with js/shell/venue-campus.js (section 5); a mall without one shows only the building the point stands in"
+  },
+  {
+   "id": "R11",
+   "th": "พื้นที่ที่ตัวกรองให้ค่า 0 ไม่มีป้ายบนแผนที่ แต่ยังมีสีของค่า 0 และแถวในตาราง · พื้นที่ที่เลือกอยู่มีป้ายเสมอ",
+   "en": "an area at zero under the current filters has no map label; it keeps the colour of zero and its table row; the selected area always keeps its label"
+  },
+  {
+   "id": "R12",
+   "th": "แสดงทุกระเบียนของชีตวิจัยพร้อมสถานะ แยกยอดที่ผ่านกติกานับออกจากยอดที่รอตรวจ · จุดที่ยังไม่ยืนยันมีเครื่องหมายบอก · ไม่เผยแพร่เบอร์โทร อีเมล บัญชี LINE ที่อยู่ และชื่อบุคคล รวมที่อยู่ในลิงก์",
+   "en": "every record of the research sheet is shown with its status, the count that passes the rule apart from the records waiting for review; a point not yet verified is marked; no telephone number, e-mail, LINE account, street address or personal name is published, links included"
   }
  ],
  "dont": [

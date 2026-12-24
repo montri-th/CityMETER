@@ -162,6 +162,11 @@ export function checkDemo(dir, {family = null} = {}) {
     .filter(f => { const t = readFileSync(f, 'utf8'); return PRIVATE_LINK.test(t) || hasPrivateId(t); }).map(f => relative(dir, f));
   add('hygiene', !sheets.length && !links.length, sheets.length || links.length ? `spreadsheets: ${sheets.join(', ') || '—'} · a sheet, document or Drive file id: ${links.slice(0, 4).join(', ') || '—'}` : 'no spreadsheet, no private id');
 
+  // Places that name a venue of CityMETER · Shopping Center (ids SC-…): the page draws the mall's whole campus with the shell's module.
+  const venueIds = new Set(files.filter(f => /^data[\\/]/.test(relative(dir, f)) && /\.(json|geojson)$/.test(f)).flatMap(f => readFileSync(f, 'utf8').match(/"SC-[A-Za-z0-9]{4,}"/g) || []));
+  const usesCampus = files.some(f => /^js[\\/][^\\/]+\.js$/.test(relative(dir, f)) && /from\s+['"]\.\/shell\/venue-campus\.js['"]/.test(readFileSync(f, 'utf8')));
+  add('campus', !venueIds.size || usesCampus, venueIds.size ? `${venueIds.size} venue ids of Shopping Center in data/ · ${usesCampus ? 'uses' : 'does not import'} ./shell/venue-campus.js` : 'no venue id of Shopping Center in data/');
+
   const budget = STARTER.fileBudget, onPortal = portalFiles(dir);
   add('budget', onPortal <= budget.perDemo, `${onPortal} files on the portal · budget ${budget.perDemo} · ${budget.count.versioned.join('/')}/ and root .css count twice`);
   return results;
@@ -175,7 +180,7 @@ function selfTest() {
   if (STARTER.archetypes.length !== 5) fail('five archetypes');
   for (const a of STARTER.archetypes) if (!/^[0-9a-f]{40}$/.test(a.commit) || !/^montri-th\/[a-z]+$/.test(a.repo)) fail(`archetype ${a.id}: repo and full commit`);
   const ids = new Set(STARTER.checks.map(c => c.id));
-  for (const id of ['files', 'shell', 'discovery', 'languages', 'versions', 'identity', 'trend', 'trend-files', 'hygiene', 'budget']) if (!ids.has(id)) fail(`check ${id} not named`);
+  for (const id of ['files', 'shell', 'discovery', 'languages', 'versions', 'identity', 'trend', 'trend-files', 'hygiene', 'campus', 'budget']) if (!ids.has(id)) fail(`check ${id} not named`);
   // the file budget (TS-39): its figures agree with each other, and the count rule gives a known tree its known count
   const b = STARTER.fileBudget || {};
   const p = b.portal || {};
