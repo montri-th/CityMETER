@@ -1,0 +1,8 @@
+{
+ "$expect": "shops.cycle: must be one of daily monthly",
+ "$change": {
+  "shops": {
+   "cycle": "weekly"
+  }
+ }
+}

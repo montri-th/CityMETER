@@ -1,0 +1,13 @@
+{
+ "$expect": "shops.newest: is the day a file was made",
+ "$change": {
+  "shops": {
+   "newest": "2026-12-25",
+   "from": {
+    "newest": "data/shops.json#meta.builtOn",
+    "readOn": "data/shops.json#meta.readOn",
+    "cycle": "DATA_METHOD.md: “ทะเบียนวิจัยของทีม อ่านเป็นรอบ”"
+   }
+  }
+ }
+}

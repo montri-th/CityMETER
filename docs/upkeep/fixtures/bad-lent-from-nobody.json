@@ -1,0 +1,11 @@
+{
+ "$expect": "people.of: lender names no source land-register",
+ "$change": {
+  "people": {
+   "of": {
+    "demo": "lender",
+    "source": "land-register"
+   }
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "$expect": "licences.newest: names no place",
+ "$change": {
+  "licences": {
+   "from": "$delete"
+  }
+ }
+}

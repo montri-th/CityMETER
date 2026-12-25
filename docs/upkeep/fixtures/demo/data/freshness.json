@@ -1,0 +1,102 @@
+{
+ "schema": "citymeter-freshness/1",
+ "demo": "demo",
+ "builtOn": "2026-12-25",
+ "sources": [
+  {
+   "id": "shops",
+   "th": "ร้านในทะเบียนวิจัย",
+   "en": "Shops of the research register",
+   "cycle": "round",
+   "newest": "2026-11-07",
+   "readOn": "2026-11-10",
+   "lateAfterDays": 365,
+   "lane": "B",
+   "uses": [
+    "count",
+    "map",
+    "answer"
+   ],
+   "from": {
+    "newest": "data/shops.json#meta.checked[*]|max",
+    "readOn": "data/shops.json#meta.readOn",
+    "cycle": "DATA_METHOD.md: “ทะเบียนวิจัยของทีม อ่านเป็นรอบ”"
+   },
+   "files": [
+    "data/areas/*"
+   ]
+  },
+  {
+   "id": "licences",
+   "th": "ใบอนุญาตของหน่วยงาน",
+   "en": "Licences of the agency",
+   "cycle": "unknown",
+   "newest": "2026-05-28",
+   "readOn": null,
+   "lateAfterDays": null,
+   "lane": "C",
+   "uses": [
+    "count"
+   ],
+   "from": {
+    "newest": "data/shops.json#sources[id=LICENCE].asOf|date"
+   }
+  },
+  {
+   "id": "schools",
+   "th": "โรงเรียนรายปีการศึกษา",
+   "en": "Schools by academic year",
+   "cycle": "yearly",
+   "newest": "2025",
+   "readOn": null,
+   "lateAfterDays": 550,
+   "lane": "A",
+   "uses": [
+    "history-list"
+   ],
+   "url": "https://example.go.th/open-data",
+   "from": {
+    "newest": "data/shops.json#meta.school|/(25\\d\\d)/|be",
+    "cycle": "DATA_METHOD.md: “ปีการศึกษา 2568”"
+   }
+  },
+  {
+   "id": "visitors",
+   "th": "ผู้เยี่ยมเยือนรายเดือน",
+   "en": "Visitors by month",
+   "cycle": "monthly",
+   "newest": "2026-10",
+   "readOn": "2026-12-12",
+   "lateAfterDays": 75,
+   "lane": "B",
+   "uses": [
+    "visitors"
+   ],
+   "from": {
+    "newest": "data/trend/visitors.json#areas.TH|measured",
+    "readOn": "data/trend/visitors.json#source.retrievedAt",
+    "cycle": "DATA_METHOD.md: “publishes a table every month”"
+   }
+  },
+  {
+   "id": "people",
+   "th": "คนในทะเบียนราษฎร",
+   "en": "Registered population",
+   "cycle": "monthly",
+   "newest": null,
+   "readOn": null,
+   "lateAfterDays": 75,
+   "lane": "A",
+   "uses": [
+    "population"
+   ],
+   "of": {
+    "demo": "lender",
+    "source": "civil-register"
+   }
+  }
+ ],
+ "noFigures": {
+  "data/brand-logos.json": "logos"
+ }
+}

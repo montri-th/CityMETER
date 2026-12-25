@@ -1,0 +1,8 @@
+{
+ "$expect": "people: is read from another demo",
+ "$change": {
+  "people": {
+   "newest": "2026-11"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "$expect": "no element with id=LICENSE",
+ "$change": {
+  "licences": {
+   "from": {
+    "newest": "data/shops.json#sources[id=LICENSE].asOf|date"
+   }
+  }
+ }
+}

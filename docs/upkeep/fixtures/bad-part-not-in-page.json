@@ -1,0 +1,10 @@
+{
+ "$expect": "schools.uses: the page has no part “teacher-list”",
+ "$change": {
+  "schools": {
+   "uses": [
+    "teacher-list"
+   ]
+  }
+ }
+}

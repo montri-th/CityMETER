@@ -1,0 +1,8 @@
+{
+ "$expect": "the page reads data/areas/*.json, and no source speaks for it",
+ "$change": {
+  "shops": {
+   "files": "$delete"
+  }
+ }
+}

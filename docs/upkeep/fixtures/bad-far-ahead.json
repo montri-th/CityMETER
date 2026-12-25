@@ -1,0 +1,8 @@
+{
+ "$expect": "schools.newest: 2031 is more than a year ahead",
+ "$change": {
+  "schools": {
+   "newest": "2031"
+  }
+ }
+}

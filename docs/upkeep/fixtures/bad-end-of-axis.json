@@ -1,0 +1,13 @@
+{
+ "$expect": "visitors.newest: is the end of the axis",
+ "$change": {
+  "visitors": {
+   "newest": "2026-12",
+   "from": {
+    "newest": "data/trend/visitors.json#time.end",
+    "readOn": "data/trend/visitors.json#source.retrievedAt",
+    "cycle": "DATA_METHOD.md: “publishes a table every month”"
+   }
+  }
+ }
+}

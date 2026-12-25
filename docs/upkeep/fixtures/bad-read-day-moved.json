@@ -1,0 +1,8 @@
+{
+ "$expect": "shops.readOn: says 2026-12-01",
+ "$change": {
+  "shops": {
+   "readOn": "2026-12-01"
+  }
+ }
+}
