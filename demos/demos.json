@@ -8,10 +8,10 @@
   },
   "shell": {
     "name": "citymeter-shell",
-    "version": "0.7.8",
+    "version": "0.8.1",
     "list": "js/shell/datasets.js",
-    "sha256": "a17bbfa1c39d4bdf936dd75f389f51688fbe7e0cbeffde9387702a50da3417af",
-    "demos": 47
+    "sha256": "d39fe3a13b3a371ae494e828ddc773bbd562047bb0b5ce0ca4deac54c859df33",
+    "demos": 48
   },
   "registry": {
     "tab": "R01_DATASETS",
@@ -23,15 +23,15 @@
     "readAt": "2026-12-24",
     "readAtTh": "24 ธ.ค. 2569",
     "except": {
-      "th": "Administrative Area อยู่กลุ่ม Location ตามคำตอบของเจ้าของ 2 ธ.ค. 2569 เพราะแถวทะเบียน research.TH.local-administrative-organizations ยังไม่มี dataset_group · Population อยู่กลุ่ม Living ตามแผนชุดเวลา TS-72 และการอนุมัติรุ่นของเจ้าของ เพราะแถวทะเบียน research.TH.population-registry-office ยังไม่มี dataset_group",
-      "en": "Administrative Area is in Location by the owner’s answer of 2026-12-02: its registry row, research.TH.local-administrative-organizations, has no dataset_group yet. Population is in Living per the time-series plan TS-72 and the owner’s approval of the release: its registry row, research.TH.population-registry-office, has no dataset_group yet."
+      "th": "Administrative Area อยู่กลุ่ม Location ตามคำตอบของเจ้าของ 2 ธ.ค. 2569 เพราะแถวทะเบียน research.TH.local-administrative-organizations ยังไม่มี dataset_group · Population อยู่กลุ่ม Living ตามแผนชุดเวลา TS-72 และการอนุมัติรุ่นของเจ้าของ เพราะแถวทะเบียน research.TH.population-registry-office ยังไม่มี dataset_group · Resident อยู่กลุ่ม Living คู่กับ Population ตามที่เจ้าของขอเดโมนี้ เพราะยังไม่มีแถวในทะเบียน",
+      "en": "Administrative Area is in Location by the owner’s answer of 2026-12-02: its registry row, research.TH.local-administrative-organizations, has no dataset_group yet. Population is in Living per the time-series plan TS-72 and the owner’s approval of the release: its registry row, research.TH.population-registry-office, has no dataset_group yet. Resident is in Living beside Population, at the owner’s request for the demo: it has no registry row yet."
     }
   },
   "production": {
     "page": "https://landometer.com/v3/citymeter",
     "checkedAt": "2026-12-12",
     "checkedAtTh": "12 ธ.ค. 2569",
-    "method": "each demo code opened as https://landometer.com/v3/citymeter?d=<code>: HTTP 200 with that dataset's own page title means production carries it; 404 means it does not yet. industrialEstate, cameraShops, luxuryBrands, pharmacy and transit answered 404; Commercial District, Fitness, University and Administrative Area write no code, and commercialDistrict, fitness, university and administrativeArea answered 404 too. road answers 301 to ?d=roadDna since (on 2026-12-04 it answered 200 with the page title of Road DNA, “รูปแบบโครงข่ายถนน”, by its prefix): production has no road dataset of its own. opticalShops answered 404 (2026-12-09). tourism answered 200 with the page title of the tourism dataset (“ความต้องการท่องเที่ยว: จำนวนนักท่องเที่ยวและค่าใช้จ่าย”); every other code answered 200 with its own dataset's page title, as on 2026-11-25, 2026-11-27 and 2026-12-04. company answered 200 with the page title of its dataset (“บริษัทจดทะเบียน: สถานะและทุน”) on 2026-12-12; the other codes were not checked again that day. population answered 200 with its own page title, “ประชากรตามอายุและเพศ”, on 2026-12-18. landexpropriation answered 404 on 2026-12-23: production has no such dataset. The codes of the fifteen demos that joined on 2026-12-24 (apparel, bank, beautyClinic, beautyStores, carService, cinemaTheatre, furniture, goldShops, hobbyStores, massageSpa, nail, pet, playground, salonBarber, sportStores) answered 404 on 2026-12-24: production carries none of them yet. Of the seven demos that joined on 2026-12-25, the codes shophouseRent, shophouseSale, marketFoodCourt, artsEdutainment, park answered 404 on 2026-12-25: production does not carry them yet; condo and placeOfWorship answered 200."
+    "method": "each demo code opened as https://landometer.com/v3/citymeter?d=<code>: HTTP 200 with that dataset's own page title means production carries it; 404 means it does not yet. industrialEstate, cameraShops, luxuryBrands, pharmacy and transit answered 404; Commercial District, Fitness, University and Administrative Area write no code, and commercialDistrict, fitness, university and administrativeArea answered 404 too. road answers 301 to ?d=roadDna since (on 2026-12-04 it answered 200 with the page title of Road DNA, “รูปแบบโครงข่ายถนน”, by its prefix): production has no road dataset of its own. opticalShops answered 404 (2026-12-09). tourism answered 200 with the page title of the tourism dataset (“ความต้องการท่องเที่ยว: จำนวนนักท่องเที่ยวและค่าใช้จ่าย”); every other code answered 200 with its own dataset's page title, as on 2026-11-25, 2026-11-27 and 2026-12-04. company answered 200 with the page title of its dataset (“บริษัทจดทะเบียน: สถานะและทุน”) on 2026-12-12; the other codes were not checked again that day. population answered 200 with its own page title, “ประชากรตามอายุและเพศ”, on 2026-12-18. landexpropriation answered 404 on 2026-12-23: production has no such dataset. The codes of the fifteen demos that joined on 2026-12-24 (apparel, bank, beautyClinic, beautyStores, carService, cinemaTheatre, furniture, goldShops, hobbyStores, massageSpa, nail, pet, playground, salonBarber, sportStores) answered 404 on 2026-12-24: production carries none of them yet. Of the seven demos that joined on 2026-12-25, the codes shophouseRent, shophouseSale, marketFoodCourt, artsEdutainment, park answered 404 on 2026-12-25: production does not carry them yet; condo and placeOfWorship answered 200. Resident writes no code; resident answered 404 on 2026-12-25: production has no such dataset."
   },
   "sources": {
     "list": "citymeter-shell 0.7.0 js/shell/datasets.js, the dataset picker in every demo header: path, name and group; every demo on 0.7.0 since 2026-12-12 (0.7.0 adds time, `t` in the address and the trend panel js/shell/trend.js with trend.css, time-series plan TS-02, TS-03 and TS-05, and keeps 0.6.11's list; 0.6.11 added Company to 0.6.10's list; 0.6.10 renames Tourism Tourist Destination, path touristdestination, owner 2026-12-12; 0.6.9 added Optical Shops to 0.6.8's list; 0.6.8 added Road to 0.6.7's list; 0.6.7 added Administrative Area to 0.6.6's list; 0.6.6 added Tourism to 0.6.5's list; 0.6.5 changed only js/shell/header.js — the language link no longer writes its words again as it is pressed, so EN can be clicked in Safari — and kept 0.6.4's list, which marks Shopping Center as a demo with English on 0.6.3's list, which added Housing Estate)",
@@ -1108,6 +1108,30 @@
       },
       "summary": {
         "th": "คนในทะเบียน ธ.ค. 2556–2568 และประมาณการถึง ธ.ค. 2573 ของประเทศ จังหวัด อำเภอ และตำบล แยกช่วงอายุและรายรุ่น พร้อมวิธีคาดการณ์ทีละขั้น"
+      },
+      "catalog": null
+    },
+    {
+      "path": "resident",
+      "name": "Resident",
+      "group": "Living",
+      "registryId": null,
+      "code": null,
+      "production": null,
+      "url": "https://montri-th.github.io/resident/",
+      "languages": [
+        "th",
+        "en"
+      ],
+      "urlEn": "https://montri-th.github.io/resident/?lang=en",
+      "question": {
+        "th": "คนในทะเบียนบ้านอยู่ตรงไหนของพื้นที่ ลงถึงอาคารทีละหลัง และรอบจุดหนึ่งมีกี่คน"
+      },
+      "questionDraft": {
+        "en": "Where in an area do its registered people live, down to each building, and how many are round a point?"
+      },
+      "summary": {
+        "th": "คนในทะเบียน พ.ย. 2569 ของทุกตำบล วางลงเฉพาะอาคารที่น่าจะเป็นบ้านทั่วประเทศ นับคนและช่วงอายุในรัศมีได้ พร้อมเหตุผลของทุกอาคารและผลทดสอบกับทะเบียน"
       },
       "catalog": null
     },
