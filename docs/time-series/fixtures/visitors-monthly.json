@@ -12,6 +12,7 @@
  },
  "source": {
   "name": "กระทรวงการท่องเที่ยวและกีฬา · ผู้เยี่ยมเยือนและการพักแรม (ผ่าน CityMETER · Administrative Area)",
+  "nameEn": "Ministry of Tourism and Sports · visitors and overnight stays (through CityMETER · Administrative Area)",
   "file": "montri-th/administrativearea@a666ffb:data/provinces-data.json",
   "retrievedAt": "2026-12-12T11:52+07:00",
   "sha256": "36f52a96186b8524ab7d2c9a3aed12ef09b36531fe5353ba323ea2beda2b306d",

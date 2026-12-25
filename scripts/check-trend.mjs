@@ -11,6 +11,7 @@
  * period (and part); not_yet only after the last measured point; segments of one definition never overlap and every
  * point falls in one; parents are areas of the same file; and, with --areas, every area is in the demo's area index.
  * A stock (`measure.stock`, citymeter-shell 0.7.2) is read by its 12-month averages; an S3 measure is never a stock.
+ * A source may carry its English name (`source.nameEn`, optional): a non-empty string when given.
  * --self-test runs the fixtures: the good ones must pass, each bad one must fail with the message it names in `$expect`.
  */
 import {readFileSync, readdirSync, realpathSync} from 'node:fs';
@@ -60,6 +61,7 @@ export function checkTrend(doc, {areas = null} = {}) {
   if (!isObj(s)) err('source', 'missing');
   else {
     if (typeof s.name !== 'string' || !s.name) err('source.name', 'missing');
+    if (s.nameEn !== undefined && (typeof s.nameEn !== 'string' || !s.nameEn)) err('source.nameEn', 'must be a non-empty string when given');
     if (!/^[0-9a-f]{64}$/.test(s.sha256 || '')) err('source.sha256', 'must be the 64-hex SHA-256 of the raw response or file read');
     if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?[+-]\d{2}:\d{2}$/.test(s.retrievedAt || '')) err('source.retrievedAt', 'must be an ISO time with its offset');
     if (s.url !== undefined && !/^https:\/\//.test(s.url)) err('source.url', 'must be https');

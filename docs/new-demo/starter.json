@@ -15,7 +15,7 @@
  ],
  "shell": {
   "name": "citymeter-shell",
-  "version": "0.7.8",
+  "version": "0.8.0",
   "manifest": "js/shell/manifest.json",
   "rule": {
    "th": "ไฟล์ใน js/shell/ และไฟล์ใน shared ของ manifest เป็นไบต์เดียวกันทุกเดโม ห้ามแก้ใน repo เดียว ใช้ชุดกลางรุ่นล่าสุดของครอบครัว",
@@ -758,6 +758,7 @@
   "js/trend-view.js",
   "trend.css",
   "navigation.css",
+  "subareas.css",
   "tests/shell.test.js",
   "tests/trend-view.test.js"
  ],
