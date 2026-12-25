@@ -1,0 +1,8 @@
+{
+ "$expect": "holds a telephone number",
+ "$change": {
+  "licences": {
+   "why": "โทร 02-000-0000"
+  }
+ }
+}

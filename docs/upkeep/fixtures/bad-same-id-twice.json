@@ -1,0 +1,8 @@
+{
+ "$expect": "shops: needs an id of its own",
+ "$change": {
+  "licences": {
+   "id": "shops"
+  }
+ }
+}

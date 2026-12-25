@@ -1,0 +1,8 @@
+{
+ "$expect": "holds a private or production address",
+ "$change": {
+  "schools": {
+   "url": "https://example.go.th/api/v1"
+  }
+ }
+}

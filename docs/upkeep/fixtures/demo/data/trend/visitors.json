@@ -1,0 +1,42 @@
+{
+ "schema": "citymeter-trend/1",
+ "measure": {
+  "id": "visitors"
+ },
+ "source": {
+  "retrievedAt": "2026-12-12T08:00+07:00"
+ },
+ "time": {
+  "start": "2026-08",
+  "end": "2026-12"
+ },
+ "areas": {
+  "TH": [
+   [
+    "2026-08",
+    5,
+    "measured"
+   ],
+   [
+    "2026-09",
+    0,
+    "measured_zero"
+   ],
+   [
+    "2026-10",
+    7,
+    "measured"
+   ],
+   [
+    "2026-11",
+    null,
+    "not_yet"
+   ],
+   [
+    "2026-12",
+    null,
+    "not_yet"
+   ]
+  ]
+ }
+}

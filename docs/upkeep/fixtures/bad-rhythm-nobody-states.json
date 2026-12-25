@@ -1,0 +1,12 @@
+{
+ "$expect": "visitors.cycle: DATA_METHOD.md does not say",
+ "$change": {
+  "visitors": {
+   "from": {
+    "newest": "data/trend/visitors.json#areas.TH|measured",
+    "readOn": "data/trend/visitors.json#source.retrievedAt",
+    "cycle": "DATA_METHOD.md: “published every week”"
+   }
+  }
+ }
+}

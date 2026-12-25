@@ -1,0 +1,8 @@
+{
+ "$expect": "licences.lane: must be A",
+ "$change": {
+  "licences": {
+   "lane": "D"
+  }
+ }
+}

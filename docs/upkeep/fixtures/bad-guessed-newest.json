@@ -1,0 +1,8 @@
+{
+ "$expect": "visitors.newest: says 2026-12, the demo’s data says 2026-10",
+ "$change": {
+  "visitors": {
+   "newest": "2026-12"
+  }
+ }
+}

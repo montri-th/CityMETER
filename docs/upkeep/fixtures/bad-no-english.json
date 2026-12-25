@@ -1,0 +1,8 @@
+{
+ "$expect": "licences: needs its name in Thai and in English",
+ "$change": {
+  "licences": {
+   "en": "ใบอนุญาต"
+  }
+ }
+}

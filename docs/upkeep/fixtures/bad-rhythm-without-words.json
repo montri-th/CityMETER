@@ -1,0 +1,11 @@
+{
+ "$expect": "shops.cycle: says “round” and quotes no document",
+ "$change": {
+  "shops": {
+   "from": {
+    "newest": "data/shops.json#meta.checked[*]|max",
+    "readOn": "data/shops.json#meta.readOn"
+   }
+  }
+ }
+}

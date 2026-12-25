@@ -1,0 +1,8 @@
+{
+ "$expect": "schools.lateAfterDays: is not the 550 days",
+ "$change": {
+  "schools": {
+   "lateAfterDays": 900
+  }
+ }
+}

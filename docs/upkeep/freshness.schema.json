@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://montri-th.github.io/CityMETER/docs/upkeep/freshness.schema.json",
+  "title": "citymeter-freshness/1",
+  "description": "How fresh every source of one CityMETER demo is: data/freshness.json. Structure only: scripts/check-freshness.mjs also reads every date again from the demo's own data and holds the rules a schema cannot. Whether a source is late is worked out by the page from today's date (js/shell/freshness.js) and never stored.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "demo",
+    "builtOn",
+    "sources"
+  ],
+  "properties": {
+    "schema": {
+      "const": "citymeter-freshness/1"
+    },
+    "demo": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The demo's folder name."
+    },
+    "builtOn": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "The day this file was made. No date of a source, and it stays when nothing in the sources moved."
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "noFigures": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Data files the page reads that hold no figure of a source of their own (outlines, names, logos), each with the reason."
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "th",
+        "en",
+        "cycle",
+        "newest",
+        "readOn",
+        "lateAfterDays",
+        "lane",
+        "uses"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "th": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The source and its agency as the reader sees it, in Thai."
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The same in English."
+        },
+        "cycle": {
+          "enum": [
+            "daily",
+            "monthly",
+            "quarterly",
+            "yearly",
+            "round",
+            "event",
+            "unknown"
+          ],
+          "description": "How often it is published. round: the team's own survey round · event: when something is announced · unknown: neither the demo's method nor the ledger says."
+        },
+        "newest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01]))?)?$",
+          "description": "The newest period the demo's data holds, in the source's own grain. null: the data does not say. Never guessed, never the day a file was made, never the end of an axis."
+        },
+        "readOn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01]))?)?$",
+          "description": "The day the source was read, from the receipt or the data file's own meta; null when neither says."
+        },
+        "lateAfterDays": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "Days after the newest period before the source counts as late: 3 daily, 75 monthly, 200 quarterly, 550 yearly, 365 round, null event and unknown. Another number needs `why`."
+        },
+        "why": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lane": {
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ],
+          "description": "Who can bring the next round: A a script reads the source itself · B it lives in the research sheet and its writer brings it · C it needs a person or a permission."
+        },
+        "uses": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^((rule|pressed|pf|hs):|[a-z-]+=)?[A-Za-z][A-Za-z0-9_-]*\\*?$"
+          },
+          "description": "The parts of the page that show the source: count, map, answer, ranking (every view) · place (the view of one place) · an id, a class or a trend measure · rule:x an evidence card · hs:x the series such a card names · pf:x a figure of the province block · pressed:x a choice that is on · name=x the attribute data-name (x* begins with x). Empty: published for another demo only."
+        },
+        "concludes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^((rule|pressed|pf|hs):|[a-z-]+=)?[A-Za-z][A-Za-z0-9_-]*\\*?$"
+          },
+          "description": "Parts beyond answer and ranking that state a conclusion from the source: they give way once it is two rounds late."
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://",
+          "description": "The source's public page. Never a private file."
+        },
+        "from": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Where the dates and the rhythm were read.",
+          "properties": {
+            "newest": {
+              "type": "string",
+              "pattern": "^data/[^#]+#.+$"
+            },
+            "readOn": {
+              "type": "string",
+              "pattern": "^data/[^#]+#.+$"
+            },
+            "cycle": {
+              "type": "string",
+              "pattern": "(^[^“#]+: “.+”$)|(^[^#]+#\\S+ = \\S+$)",
+              "description": "document: “words that state the rhythm”, or document#path = value"
+            }
+          }
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^data/"
+          },
+          "description": "Further data files that hold figures of this source (* for a part the page fills in)."
+        },
+        "of": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "demo",
+            "source"
+          ],
+          "properties": {
+            "demo": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          },
+          "description": "The series is read from another demo's published files: that demo's file holds its dates, and the page takes them from there."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "of"
+            ]
+          },
+          "then": {
+            "properties": {
+              "newest": {
+                "const": null
+              },
+              "readOn": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "from"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+ "schema": "citymeter-freshness/1",
+ "demo": "lender",
+ "builtOn": "2026-12-25",
+ "sources": [
+  {
+   "id": "civil-register",
+   "th": "คนในทะเบียนราษฎร",
+   "en": "Registered population",
+   "cycle": "monthly",
+   "newest": "2026-11",
+   "readOn": null,
+   "lateAfterDays": 75,
+   "lane": "A",
+   "uses": [
+    "population"
+   ],
+   "from": {}
+  }
+ ]
+}
