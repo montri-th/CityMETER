@@ -126,6 +126,11 @@
      "type": "string",
      "minLength": 1
     },
+    "nameEn": {
+     "type": "string",
+     "minLength": 1,
+     "description": "The English name of the source."
+    },
     "url": {
      "type": "string",
      "pattern": "^https://"

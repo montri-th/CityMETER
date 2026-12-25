@@ -1,0 +1,95 @@
+{
+ "$expect": "source.nameEn: must be a non-empty string when given",
+ "schema": "citymeter-trend/1",
+ "measure": {
+  "id": "visitors",
+  "th": "ผู้เยี่ยมเยือน",
+  "en": "Visitors",
+  "unit": "คน-ครั้ง",
+  "unitEn": "visits",
+  "denominator": null,
+  "kind": "S1",
+  "additive": true
+ },
+ "source": {
+  "name": "กระทรวงการท่องเที่ยวและกีฬา · ผู้เยี่ยมเยือนและการพักแรม (ผ่าน CityMETER · Administrative Area)",
+  "nameEn": "",
+  "retrievedAt": "2026-12-12T11:52+07:00",
+  "sha256": "36f52a96186b8524ab7d2c9a3aed12ef09b36531fe5353ba323ea2beda2b306d",
+  "rights": "CC Attribution ตามแค็ตตาล็อกของกระทรวงการท่องเที่ยวและกีฬา",
+  "file": "montri-th/administrativearea@a666ffb:data/provinces-data.json"
+ },
+ "time": {
+  "mode": "MONTH",
+  "grain": "month",
+  "start": "2024-11",
+  "end": "2025-04",
+  "preliminaryFrom": null,
+  "calendar": "gregorian"
+ },
+ "boundary": {
+  "level": "province",
+  "version": "CityMETER production base · 77 จังหวัด"
+ },
+ "segments": [
+  {
+   "id": "mots-month",
+   "from": "2024-11",
+   "to": "2025-04",
+   "definition": "ผู้เยี่ยมเยือนรายเดือนตามนิยามของกระทรวงการท่องเที่ยวและกีฬา คนไทยและต่างชาติรวมกัน"
+  }
+ ],
+ "areas": {
+  "BKK": [
+   [
+    "2024-11",
+    4990842,
+    "measured"
+   ],
+   [
+    "2024-12",
+    5705200,
+    "measured"
+   ],
+   [
+    "2025-01",
+    4788549,
+    "measured"
+   ],
+   [
+    "2025-02",
+    4660225,
+    "measured"
+   ],
+   [
+    "2025-03",
+    4645416,
+    "measured"
+   ],
+   [
+    "2025-04",
+    4300436,
+    "measured"
+   ]
+  ]
+ },
+ "parents": {},
+ "display": {
+  "chart": "line",
+  "transform": "none",
+  "scale": "landometer-series-10-v8",
+  "question": "ผู้เยี่ยมเยือนกรุงเทพฯ ใน 12 เดือนล่าสุดเพิ่มหรือลดจาก 12 เดือนก่อนหน้า",
+  "questionEn": "Did visits to Bangkok in the latest 12 months rise or fall against the 12 before",
+  "table": true
+ },
+ "direction": {
+  "rule": "monthly-12v12",
+  "flatPct": 2,
+  "minMeasured": 22,
+  "consistency": [
+   80,
+   60
+  ]
+ },
+ "notes": []
+}
