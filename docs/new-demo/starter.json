@@ -1,6 +1,6 @@
 {
  "schema": "citymeter-new-demo-starter/1",
- "version": "1.3.0",
+ "version": "1.4.0",
  "updated": "2026-12-25",
  "task": "TS-71 · TS-39 (docs/time-series/plan.json, template NEW-DEMO)",
  "purpose": {
@@ -809,6 +809,11 @@
    "en": "no spreadsheet file (.xlsx, .xls, .ods) and no id of a sheet, a document or a Drive file, in a link or bare, in the demo's files"
   },
   {
+   "id": "no-github",
+   "th": "หน้า (`index.html` และ `js/*.js`) และเอกสารที่หน้าเปิดไม่มีลิงก์ไป GitHub (`repository` ของ `js/dataset.js` ใช้ได้ เพราะไม่ได้วาดเป็นลิงก์)",
+   "en": "the page (index.html and js/*.js) and the documents it opens have no link to GitHub (the repository line of js/dataset.js is fine: it is not drawn as a link)"
+  },
+  {
    "id": "campus",
    "th": "ถ้าไฟล์ใน `data/` อ้างรหัสสถานที่ของ CityMETER · Shopping Center (`SC-…`) หน้าต้องใช้ `./shell/venue-campus.js` วาดอาคารทั้งไซต์ของศูนย์",
    "en": "when a file in data/ names a venue of CityMETER · Shopping Center (SC-…), the page uses ./shell/venue-campus.js to draw the mall's whole campus"
@@ -884,6 +889,11 @@
    "id": "R12",
    "th": "แสดงทุกระเบียนของชีตวิจัยพร้อมสถานะ แยกยอดที่ผ่านกติกานับออกจากยอดที่รอตรวจ · จุดที่ยังไม่ยืนยันมีเครื่องหมายบอก · ไม่เผยแพร่เบอร์โทร อีเมล บัญชี LINE ที่อยู่ และชื่อบุคคล รวมที่อยู่ในลิงก์",
    "en": "every record of the research sheet is shown with its status, the count that passes the rule apart from the records waiting for review; a point not yet verified is marked; no telephone number, e-mail, LINE account, street address or personal name is published, links included"
+  },
+  {
+   "id": "R13",
+   "th": "หน้าและเอกสารที่หน้าเปิดไม่มีลิงก์ไป GitHub · แหล่งที่อยู่บน GitHub บอกด้วยชื่อ ตามที่เจ้าของขอเมื่อ 25 ธ.ค. 2569 (`tests/no-github-link.test.js` ไบต์เดียวกันทุกเดโม)",
+   "en": "the page and the documents it opens have no link to GitHub, at the owner's request of 25 December 2026; a source kept there is named in words (`tests/no-github-link.test.js`, the same bytes in every demo)"
   }
  ],
  "dont": [
