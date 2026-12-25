@@ -303,6 +303,7 @@ DEMOS = {
     ],
     'grocery': [
         S('store-register', 'สาขาร้านค้าปลีกอาหาร 17 เชน · ทะเบียนวิจัย CityMETER', 'Branches of 17 grocery chains · CityMETER research register', 'round', 'data/grocery.json#meta.asOf', 'data/build-receipt.json#asOf', 'B', 'count map answer ranking', (DM, 'ชีตวิจัย'), files=['data/retail-refresh.json', 'data/detail/*', 'data/spatial/*']),
+        S('register-additions', 'สาขาและแบรนด์ที่ทะเบียนวิจัย CityMETER เพิ่มหลังรอบแรก', 'Branches and brands the CityMETER research register added after the first round', 'round', 'data/register-refresh.json#sources[*][1]|max', 'data/register-refresh.json#readOn', 'B', 'count map answer ranking', (DM, 'ชีตวิจัย')),
         S('legacy-points', 'สาขาที่ยังใช้ข้อมูลเดิมของ CityMETER ส่วนใหญ่เป็น Lotus’s', 'Branches still taken from CityMETER’s older file, mostly Lotus’s', 'round', 'data/grocery.json#sources[key=lotuss_legacy_checked].date|date', "data/grocery.json#sources[key=lotuss_legacy_checked].date|/Lotus's (.*?) \\(/|date", 'C', 'count map', (DM, 'ชีตวิจัย')),
         S('area-people', 'คนในทะเบียนราษฎรที่ใช้คิดสาขาต่อคน · กรมการปกครอง', 'Registered population behind stores per person · Department of Provincial Administration', 'monthly', 'data/grocery.json#meta.population.source|date', 'data/build-receipt.json#peopleRefresh.readOn', 'A', 'metric-population metric-capita', (DM, 'คนในทะเบียนราษฎรรายเดือน'), files=['data/areas.json'], concludes='aha-compare aha-bars unit-compare people pressed:capita'),
         *AREA,
@@ -328,6 +329,7 @@ DEMOS = {
     ],
     'hotel': [
         S('stay-register', 'ที่พักและห้องพัก · ทะเบียนวิจัย CityMETER', 'Places to stay and their rooms · CityMETER research register', 'round', 'data/hotels.json#meta.checkedDates[-1]', 'data/hotels.json#meta.checkedOn', 'B', 'count map answer ranking', SHEET_ROUND),
+        S('map-points', 'พิกัดของที่พักที่ทะเบียนไม่มีจุด · OpenStreetMap และหน้าของที่พัก', 'Points of the stays the register has none for · OpenStreetMap and the stays’ own pages', 'round', 'data/hotels.json#meta.pointReview.map.asOf', 'data/hotels.json#meta.pointReview.readOn', 'B', 'map', (DM, 'the next round reads the map file again')),
         S('recorded-prices', 'ราคาที่พักที่ CityMETER Hotel บันทึก แหล่งไม่ระบุช่วงเวลา', 'Prices CityMETER Hotel recorded; the source states no period', 'unknown', None, None, 'A', 'place'),
         RAIL('data/hotels.json'),
         S('retail-venues', 'ศูนย์การค้าใกล้ที่พัก · CityMETER Shopping Center', 'Shopping centres near a stay · CityMETER Shopping Center', 'round', 'data/hotels.json#meta.context.retail.asOf', None, 'B', 'place', (DM, 'CityMETER Shopping centers')),

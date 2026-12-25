@@ -7,6 +7,7 @@
 | `fixtures/` | ตัวอย่างสมมติสำหรับทดสอบตัวตรวจ ไฟล์ถูก 1 ชุด ไฟล์ผิด 20 แบบ |
 | `../../scripts/upkeep/make_freshness.py` | เขียน `data/freshness.json` ของทุกเดโมจากข้อมูลของเดโมเอง |
 | `../../scripts/check-freshness.mjs` | อ่านวันที่ทุกตัวซ้ำจากข้อมูลของเดโม ไม่ตรงถือว่าไม่ผ่าน |
+| `../../demos/freshness/` | กระดานสถานะ เปิดที่ [montri-th.github.io/CityMETER/demos/freshness/](https://montri-th.github.io/CityMETER/demos/freshness/) อ่านไฟล์รอบข้อมูลของทุกเดโมเมื่อเปิดหน้า บอกว่าแหล่งใดอยู่ในรอบ ใกล้ครบรอบ หรือเลยรอบแล้ว ไม่เก็บผลไว้ จึงไม่ต้องแก้เมื่อเดโมออกรุ่นใหม่ |
 | `../../scripts/check-unlock-rules.mjs` | ตรวจเกณฑ์ 11 ข้อ และเป็นต้นแบบวิธีคิด `open` `have` `all` `need` ของตัวสร้างข้อมูล |
 
 ## เมื่อข้อมูลของเดโมใดขยับ
