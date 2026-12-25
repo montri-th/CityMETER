@@ -167,6 +167,15 @@ export function checkDemo(dir, {family = null} = {}) {
   const usesCampus = files.some(f => /^js[\\/][^\\/]+\.js$/.test(relative(dir, f)) && /from\s+['"]\.\/shell\/venue-campus\.js['"]/.test(readFileSync(f, 'utf8')));
   add('campus', !venueIds.size || usesCampus, venueIds.size ? `${venueIds.size} venue ids of Shopping Center in data/ · ${usesCampus ? 'uses' : 'does not import'} ./shell/venue-campus.js` : 'no venue id of Shopping Center in data/');
 
+  // The look of the family: a page with a 3D scene names its family once and keeps no scene number of its own (the shared test
+  // tests/shell.test.js reads the page's files line by line; here only that the page has joined).
+  if (has('js/massing.js')) {
+    const look = has('js/look.js') ? (readFileSync(join(dir, 'js/look.js'), 'utf8').match(/sceneFor\(['"]([a-z]+)['"]\)/) || [])[1] : null;
+    const known = has('js/shell/scene.js') ? [...(readFileSync(join(dir, 'js/shell/scene.js'), 'utf8').match(/export const FAMILIES = Object\.freeze\(\{([\s\S]*?)\n\}\);/)?.[1] || '').matchAll(/^  ([a-z]+): \{/gm)].map(x => x[1]) : [];
+    const reads = has('js/massing.js') && /from\s+['"]\.\/look\.js['"]/.test(readFileSync(join(dir, 'js/massing.js'), 'utf8'));
+    add('look', known.includes(look) && reads, look ? `family ${look} of ${known.join(' · ') || 'no preset'} · js/massing.js ${reads ? 'reads' : 'does not read'} js/look.js` : 'a 3D scene without js/look.js');
+  } else add('look', true, 'no 3D scene');
+
   const budget = STARTER.fileBudget, onPortal = portalFiles(dir);
   add('budget', onPortal <= budget.perDemo, `${onPortal} files on the portal · budget ${budget.perDemo} · ${budget.count.versioned.join('/')}/ and root .css count twice`);
   return results;
@@ -180,7 +189,7 @@ function selfTest() {
   if (STARTER.archetypes.length !== 5) fail('five archetypes');
   for (const a of STARTER.archetypes) if (!/^[0-9a-f]{40}$/.test(a.commit) || !/^montri-th\/[a-z]+$/.test(a.repo)) fail(`archetype ${a.id}: repo and full commit`);
   const ids = new Set(STARTER.checks.map(c => c.id));
-  for (const id of ['files', 'shell', 'discovery', 'languages', 'versions', 'identity', 'trend', 'trend-files', 'hygiene', 'campus', 'budget']) if (!ids.has(id)) fail(`check ${id} not named`);
+  for (const id of ['files', 'shell', 'discovery', 'languages', 'versions', 'identity', 'trend', 'trend-files', 'hygiene', 'campus', 'look', 'budget']) if (!ids.has(id)) fail(`check ${id} not named`);
   // the file budget (TS-39): its figures agree with each other, and the count rule gives a known tree its known count
   const b = STARTER.fileBudget || {};
   const p = b.portal || {};
