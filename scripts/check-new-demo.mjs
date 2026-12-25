@@ -28,6 +28,8 @@ const readJSON = path => JSON.parse(readFileSync(path, 'utf8'));
 const SKIP_DIRS = new Set(['.git', 'node_modules', '.cache', 'evidence', '.handoff-stage', 'dist']);
 /** A link that carries the id of a Google sheet, document, deck or Drive file (placeholders such as `d/private` do not match). */
 export const PRIVATE_LINK = /(?:docs\.google\.com\/(?:spreadsheets|document|presentation)\/d\/|drive\.google\.com\/(?:file\/d\/|drive\/folders\/|open\?id=))[A-Za-z0-9_-]{20,}/;
+/** An address on GitHub, as a page would link it. */
+export const GITHUB_LINK = /\/\/(?:[\w-]+\.)*github(?:usercontent)?\.com/i;
 /** A quoted bare id of a Google file (`'1Abc…'`, 33–44 characters with upper and lower case): an id without its link. */
 export const hasPrivateId = text => [...text.matchAll(/['"`](1[A-Za-z0-9_-]{32,43})['"`]/g)].some(m => /[A-Z]/.test(m[1]) && /[a-z]/.test(m[1]));
 
@@ -162,6 +164,12 @@ export function checkDemo(dir, {family = null} = {}) {
     .filter(f => { const t = readFileSync(f, 'utf8'); return PRIVATE_LINK.test(t) || hasPrivateId(t); }).map(f => relative(dir, f));
   add('hygiene', !sheets.length && !links.length, sheets.length || links.length ? `spreadsheets: ${sheets.join(', ') || '—'} · a sheet, document or Drive file id: ${links.slice(0, 4).join(', ') || '—'}` : 'no spreadsheet, no private id');
 
+  // No link to GitHub on the page or in the documents it opens (owner, 25 December 2026): a source kept there is named in words.
+  const drawn = f => readFileSync(join(dir, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/^\s*repository: ['"][^'"]*['"],?$/gm, '');
+  const onGitHub = [...files.map(f => relative(dir, f)).filter(f => (f === 'index.html' || /^js[\\/][^\\/]+\.js$/.test(f)) && GITHUB_LINK.test(drawn(f))),
+    ...['PRODUCT_STATEMENT.md', 'DATA_METHOD.md', 'llms.txt'].filter(f => has(f) && /github\.com\/montri-th/i.test(readFileSync(join(dir, f), 'utf8')))];
+  add('no-github', !onGitHub.length, onGitHub.length ? `a link to GitHub in ${onGitHub.join(', ')}` : 'no link to GitHub on the page or in the documents it opens');
+
   // Places that name a venue of CityMETER · Shopping Center (ids SC-…): the page draws the mall's whole campus with the shell's module.
   const venueIds = new Set(files.filter(f => /^data[\\/]/.test(relative(dir, f)) && /\.(json|geojson)$/.test(f)).flatMap(f => readFileSync(f, 'utf8').match(/"SC-[A-Za-z0-9]{4,}"/g) || []));
   const usesCampus = files.some(f => /^js[\\/][^\\/]+\.js$/.test(relative(dir, f)) && /from\s+['"]\.\/shell\/venue-campus\.js['"]/.test(readFileSync(f, 'utf8')));
@@ -189,7 +197,7 @@ function selfTest() {
   if (STARTER.archetypes.length !== 5) fail('five archetypes');
   for (const a of STARTER.archetypes) if (!/^[0-9a-f]{40}$/.test(a.commit) || !/^montri-th\/[a-z]+$/.test(a.repo)) fail(`archetype ${a.id}: repo and full commit`);
   const ids = new Set(STARTER.checks.map(c => c.id));
-  for (const id of ['files', 'shell', 'discovery', 'languages', 'versions', 'identity', 'trend', 'trend-files', 'hygiene', 'campus', 'look', 'budget']) if (!ids.has(id)) fail(`check ${id} not named`);
+  for (const id of ['files', 'shell', 'discovery', 'languages', 'versions', 'identity', 'trend', 'trend-files', 'hygiene', 'no-github', 'campus', 'look', 'budget']) if (!ids.has(id)) fail(`check ${id} not named`);
   // the file budget (TS-39): its figures agree with each other, and the count rule gives a known tree its known count
   const b = STARTER.fileBudget || {};
   const p = b.portal || {};
@@ -229,6 +237,7 @@ function selfTest() {
   if (!guide.includes(`${b.newDemosWithin?.warn} เดโมก่อนถึงเส้นเตือน`) || !guide.includes(`${b.newDemosWithin?.limit} เดโมก่อนถึงเพดาน`)) fail('STARTER.md lacks the new-demo capacity');
   for (const [text, want] of [['https://docs.google.com/spreadsheets/d/' + 'x'.repeat(30) + '/edit', true], ['https://drive.google.com/file/d/private/view', false],
     ['https://drive.google.com/drive/folders/' + 'A1'.repeat(14), true], ['https://docs.google.com/document/d/private/edit', false]]) if (PRIVATE_LINK.test(text) !== want) fail(`private link pattern on ${text.slice(0, 40)}…`);
+  for (const [text, want] of [['<a href="https://github.com/montri-th/hotel">', true], ['https://raw.githubusercontent.com/a/b', true], ['https://montri-th.github.io/hotel/', false]]) if (GITHUB_LINK.test(text) !== want) fail(`GitHub link pattern on ${text}`);
   for (const [text, want] of [[`ID = '1${'aB_'.repeat(14)}x'`, true], [`sha = '${'0f'.repeat(32)}'`, false], [`k = '1${'ab'.repeat(20)}'`, false]]) if (hasPrivateId(text) !== want) fail(`bare id pattern on ${text.slice(0, 24)}…`);
   console.log(failures ? `${failures} self-test failure(s)` : `PASS new-demo starter ${STARTER.version}: ${STARTER.archetypes.length} archetypes · ${STARTER.steps.length} steps · ${STARTER.checks.length} checks · ${STARTER.contextSets.length} context sets · budget ${STARTER.fileBudget.perDemo} files`);
   return failures;
