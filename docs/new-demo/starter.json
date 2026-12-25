@@ -15,7 +15,7 @@
  ],
  "shell": {
   "name": "citymeter-shell",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "manifest": "js/shell/manifest.json",
   "rule": {
    "th": "ไฟล์ใน js/shell/ และไฟล์ใน shared ของ manifest เป็นไบต์เดียวกันทุกเดโม ห้ามแก้ใน repo เดียว ใช้ชุดกลางรุ่นล่าสุดของครอบครัว",
