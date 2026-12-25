@@ -963,13 +963,13 @@
         "en"
       ],
       "question": {
-        "th": "คนในทะเบียนของพื้นที่นี้เพิ่มหรือลด และโครงสร้างอายุเปลี่ยนไปอย่างไร ถึงระดับตำบล"
+        "th": "คนในทะเบียนบ้านเพิ่มหรือลดที่ไหน วัยไหน ตั้งแต่ปี 2556 และน่าจะเป็นเท่าไรภายใน ธ.ค. 2573"
       },
       "questionDraft": {
-        "en": "Is the registered population here growing or shrinking, and how is its age structure shifting, down to subdistricts?"
+        "en": "Where are registered people increasing or decreasing, at which ages, since 2013, and what are the figures likely to be by December 2030?"
       },
       "summary": {
-        "th": "คนในทะเบียนรายเดือน ม.ค. 2556–พ.ย. 2569 ของประเทศ จังหวัด อำเภอ และตำบล พร้อมพีระมิดอายุ-เพศ 14 รอบ"
+        "th": "คนในทะเบียน ธ.ค. 2556–2568 และประมาณการถึง ธ.ค. 2573 ของประเทศ จังหวัด อำเภอ และตำบล แยกช่วงอายุและรายรุ่น พร้อมวิธีคาดการณ์ทีละขั้น"
       },
       "catalog": null
     },
