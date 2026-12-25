@@ -1,6 +1,6 @@
 {
  "schema": "citymeter-new-demo-starter/1",
- "version": "1.4.0",
+ "version": "1.5.0",
  "updated": "2026-12-25",
  "task": "TS-71 · TS-39 (docs/time-series/plan.json, template NEW-DEMO)",
  "purpose": {
@@ -15,7 +15,7 @@
  ],
  "shell": {
   "name": "citymeter-shell",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "manifest": "js/shell/manifest.json",
   "rule": {
    "th": "ไฟล์ใน js/shell/ และไฟล์ใน shared ของ manifest เป็นไบต์เดียวกันทุกเดโม ห้ามแก้ใน repo เดียว ใช้ชุดกลางรุ่นล่าสุดของครอบครัว",
@@ -214,8 +214,8 @@
   },
   {
    "id": "S7",
-   "th": "แผงแนวโน้มวันแรก: ชุดของตัวเองเมื่อระเบียนมีวันที่จริง และชุดบริบทที่อ่านผ่าน URL สัมพัทธ์ (`contextSets`)",
-   "en": "Trend panel from day one: a series of its own when the records carry real dates, and context sets read by a relative URL (`contextSets`)"
+   "th": "แผงแนวโน้มวันแรก: ชุดของตัวเองเมื่อระเบียนมีวันที่จริง และชุดบริบทที่อ่านผ่าน URL สัมพัทธ์ (`contextSets`) · ส่วนอ่านตลาดและความสดใหม่ของแหล่งตามข้อ 7.1",
+   "en": "Trend panel from day one: a series of its own when the records carry real dates, and context sets read by a relative URL (`contextSets`); the market section and the freshness of the sources (section 7.1)"
   },
   {
    "id": "S8",
@@ -817,6 +817,16 @@
    "id": "campus",
    "th": "ถ้าไฟล์ใน `data/` อ้างรหัสสถานที่ของ CityMETER · Shopping Center (`SC-…`) หน้าต้องใช้ `./shell/venue-campus.js` วาดอาคารทั้งไซต์ของศูนย์",
    "en": "when a file in data/ names a venue of CityMETER · Shopping Center (SC-…), the page uses ./shell/venue-campus.js to draw the mall's whole campus"
+  },
+  {
+   "id": "market",
+   "th": "หน้าที่เปิดพื้นที่หรือสถานที่ได้มีส่วน “อ่านตลาด” ของ `js/shell/market.js` เรียก `mount` ท้ายการวาดแผงทุกครั้ง และโหลด `market.css`",
+   "en": "a page that opens an area or a place has the section “read the market” of js/shell/market.js: `mount` at the end of every render of the panel, with market.css"
+  },
+  {
+   "id": "freshness",
+   "th": "`data/freshness.json` บอกแหล่งทุกแหล่งของหน้า ข้อมูลล่าสุดถึงเมื่อไร และออกถี่แค่ไหน · หน้าเรียก `pageFreshness()` ของ `js/shell/fresh-line.js`",
+   "en": "`data/freshness.json` names every source of the page, its newest period and its rhythm; the page calls `pageFreshness()` of js/shell/fresh-line.js"
   },
   {
    "id": "look",

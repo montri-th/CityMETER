@@ -304,7 +304,7 @@ DEMOS = {
     'grocery': [
         S('store-register', 'สาขาร้านค้าปลีกอาหาร 17 เชน · ทะเบียนวิจัย CityMETER', 'Branches of 17 grocery chains · CityMETER research register', 'round', 'data/grocery.json#meta.asOf', 'data/build-receipt.json#asOf', 'B', 'count map answer ranking', (DM, 'ชีตวิจัย'), files=['data/retail-refresh.json', 'data/detail/*', 'data/spatial/*']),
         S('legacy-points', 'สาขาที่ยังใช้ข้อมูลเดิมของ CityMETER ส่วนใหญ่เป็น Lotus’s', 'Branches still taken from CityMETER’s older file, mostly Lotus’s', 'round', 'data/grocery.json#sources[key=lotuss_legacy_checked].date|date', "data/grocery.json#sources[key=lotuss_legacy_checked].date|/Lotus's (.*?) \\(/|date", 'C', 'count map', (DM, 'ชีตวิจัย')),
-        S('area-people', 'คนในทะเบียนราษฎรที่ใช้คิดสาขาต่อคน · กรมการปกครอง', 'Registered population behind stores per person · Department of Provincial Administration', 'monthly', 'data/grocery.json#meta.population.source|date', 'data/build-receipt.json#asOf', 'A', 'metric-population metric-capita', (DM, 'คนในทะเบียนราษฎรรายเดือน'), files=['data/areas.json'], concludes='aha-compare aha-bars unit-compare people pressed:capita'),
+        S('area-people', 'คนในทะเบียนราษฎรที่ใช้คิดสาขาต่อคน · กรมการปกครอง', 'Registered population behind stores per person · Department of Provincial Administration', 'monthly', 'data/grocery.json#meta.population.source|date', 'data/build-receipt.json#peopleRefresh.readOn', 'A', 'metric-population metric-capita', (DM, 'คนในทะเบียนราษฎรรายเดือน'), files=['data/areas.json'], concludes='aha-compare aha-bars unit-compare people pressed:capita'),
         *AREA,
     ],
     'restaurant': [

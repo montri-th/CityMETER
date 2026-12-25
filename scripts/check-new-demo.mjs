@@ -184,6 +184,12 @@ export function checkDemo(dir, {family = null} = {}) {
     add('look', known.includes(look) && reads, look ? `family ${look} of ${known.join(' · ') || 'no preset'} · js/massing.js ${reads ? 'reads' : 'does not read'} js/look.js` : 'a 3D scene without js/look.js');
   } else add('look', true, 'no 3D scene');
 
+  // The market section and the freshness of the sources (shell 0.10.0): the page uses the shell's modules; what they say is tested in the demo.
+  const app = ['js/app.js', 'js/panel.js'].filter(has).map(f => readFileSync(join(dir, f), 'utf8')).join('\n'), page = has('index.html') ? readFileSync(join(dir, 'index.html'), 'utf8') : '';
+  const uses = module => new RegExp(`from\\s+['"]\\./shell/${module}\\.js['"]`).test(app);
+  add('market', uses('market') && /\.mount\(/.test(app) && page.includes('market.css'), uses('market') ? 'uses ./shell/market.js' : 'does not import ./shell/market.js');
+  add('freshness', has('data/freshness.json') && uses('fresh-line'), `data/freshness.json ${has('data/freshness.json') ? 'is there' : 'is missing'} · ${uses('fresh-line') ? 'uses' : 'does not import'} ./shell/fresh-line.js`);
+
   const budget = STARTER.fileBudget, onPortal = portalFiles(dir);
   add('budget', onPortal <= budget.perDemo, `${onPortal} files on the portal · budget ${budget.perDemo} · ${budget.count.versioned.join('/')}/ and root .css count twice`);
   return results;
@@ -197,7 +203,7 @@ function selfTest() {
   if (STARTER.archetypes.length !== 5) fail('five archetypes');
   for (const a of STARTER.archetypes) if (!/^[0-9a-f]{40}$/.test(a.commit) || !/^montri-th\/[a-z]+$/.test(a.repo)) fail(`archetype ${a.id}: repo and full commit`);
   const ids = new Set(STARTER.checks.map(c => c.id));
-  for (const id of ['files', 'shell', 'discovery', 'languages', 'versions', 'identity', 'trend', 'trend-files', 'hygiene', 'no-github', 'campus', 'look', 'budget']) if (!ids.has(id)) fail(`check ${id} not named`);
+  for (const id of ['files', 'shell', 'discovery', 'languages', 'versions', 'identity', 'trend', 'trend-files', 'hygiene', 'no-github', 'campus', 'look', 'market', 'freshness', 'budget']) if (!ids.has(id)) fail(`check ${id} not named`);
   // the file budget (TS-39): its figures agree with each other, and the count rule gives a known tree its known count
   const b = STARTER.fileBudget || {};
   const p = b.portal || {};
