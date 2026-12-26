@@ -1,7 +1,7 @@
 {
  "schema": "citymeter-new-demo-starter/1",
- "version": "1.5.0",
- "updated": "2026-12-25",
+ "version": "1.5.1",
+ "updated": "2026-12-26",
  "task": "TS-71 · TS-39 (docs/time-series/plan.json, template NEW-DEMO)",
  "purpose": {
   "th": "สูตรเริ่มเดโมใหม่ของครอบครัว CityMETER ที่มีแผงแนวโน้มตั้งแต่วันแรก: เลือกเดโมต้นแบบ คัดไฟล์ที่ commit ที่ปัก แทนตัวตนและข้อมูลทีละขั้น แล้วตรวจด้วย scripts/check-new-demo.mjs",
@@ -15,7 +15,7 @@
  ],
  "shell": {
   "name": "citymeter-shell",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "manifest": "js/shell/manifest.json",
   "rule": {
    "th": "ไฟล์ใน js/shell/ และไฟล์ใน shared ของ manifest เป็นไบต์เดียวกันทุกเดโม ห้ามแก้ใน repo เดียว ใช้ชุดกลางรุ่นล่าสุดของครอบครัว",
