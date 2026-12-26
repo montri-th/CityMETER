@@ -1,0 +1,58 @@
+<!doctype html><html lang="th" data-ds="landometer" data-ds-version="0.9.7" data-theme="light"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><script>(()=>{let stored="system";try{stored=localStorage.getItem("lds-theme")||localStorage.getItem("citymeter-theme")||"system";}catch(_){}const valid=["light","dark","system"];const query=new URLSearchParams(location.search).get("theme");const setting=valid.includes(query)?query:(valid.includes(stored)?stored:"system");let dark=false;try{dark=typeof matchMedia==="function"&&matchMedia("(prefers-color-scheme: dark)").matches;}catch(_){}const choice=setting==="system"?(dark?"dark":"light"):setting;document.documentElement.dataset.themePreference=setting;document.documentElement.dataset.theme=choice;document.documentElement.style.colorScheme=choice;})();</script><title>ข้อมูลของเดโมถึงช่วงไหนแล้ว · CityMETER</title><meta name="description" content="ทุกแหล่งข้อมูลของเดโม CityMETER ในหน้าเดียว: ข้อมูลล่าสุดถึงช่วงไหน อ่านเมื่อไร และแหล่งใดถึงรอบต้องอ่านใหม่"/><meta name="robots" content="noindex, nofollow"/>
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/brand/icons/icon-portfolio-16-c100627d5e8f.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/brand/icons/icon-portfolio-32-5cd19dee724f.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../../assets/brand/icons/icon-portfolio-48-443857069292.png">
+<link rel="apple-touch-icon" type="image/png" sizes="180x180" href="../../assets/brand/icons/icon-portfolio-180-41ac1e302345.png">
+<link rel="stylesheet" href="../../assets/index-cqxdfePB.css?v=2"/>
+<link rel="stylesheet" href="../../assets/citymeter-fonts.css?v=1"/>
+<link rel="stylesheet" href="../../assets/landometer-ds/v0.9.7/color-srgb-10.production.css"/>
+<link rel="stylesheet" href="../../assets/catalog-shell-current-r1.css?v=2026-10-11-claude-handoff-r1-1f348262a254"/>
+<link rel="stylesheet" href="../../assets/dataset-summary-public-r1.css?v=2026-10-11-claude-handoff-r1-cc712d8373b6"/>
+<link rel="stylesheet" href="../../assets/public-footer-r1.css?v=2026-10-11-claude-handoff-r1-7545f4872775"/>
+<link rel="stylesheet" href="../../assets/demo-hub-public-r1.css?v=2026-10-11-claude-handoff-r1-3396e9fadae3"/>
+<link rel="stylesheet" href="../../assets/ui-icons-current-r1.css?v=2026-10-11-claude-handoff-r1-10476da11edc"/>
+<style>
+/* The board of sources. LDS 0.9.7 roles through the catalog's theme variables; a state is a word and a sign, never colour alone. */
+.fb-count { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 8px; padding: 0; list-style: none; }
+.fb-count button { display: inline-flex; align-items: baseline; gap: 8px; min-height: 48px; padding: 8px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--raised); color: var(--text); font: inherit; cursor: pointer; }
+.fb-count button b { font-family: var(--summary-tech); font-size: 20px; }
+.fb-count button[aria-pressed="true"] { border: 2px solid var(--text); padding: 7px 15px; font-weight: 700; }
+.fb-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0 20px; }
+.fb-tools input { box-sizing: border-box; width: min(100%, 360px); min-height: 44px; padding: 0 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--raised); color: var(--text); font: inherit; }
+.fb-tools p { margin: 0; color: var(--text-secondary); font-size: 14px; }
+.fb-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.6; }
+.fb-table th { padding: 10px 12px 10px 0; text-align: left; font-size: 13px; color: var(--text-meta); border-bottom: 1px solid var(--border); vertical-align: bottom; }
+.fb-table td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+.fb-table .num { font-family: var(--summary-tech); white-space: nowrap; }
+.fb-src { font-weight: 600; }
+.fb-more { display: block; margin-top: 2px; font-size: 13px; color: var(--text-secondary); }
+.fb-state { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.fb-state i { display: inline-block; width: 10px; height: 10px; border: 2px solid var(--text); border-radius: 50%; }
+.fb-state[data-state="fresh"] i { background: var(--text); }
+.fb-state[data-state="soon"] i { background: linear-gradient(90deg, var(--text) 50%, transparent 50%); }
+.fb-state[data-state="late"] i { border-radius: 0; }
+.fb-state[data-state="late2"] i { border-radius: 0; background: var(--text); }
+.fb-state[data-state="unknown"] i { border-style: dotted; }
+.fb-table a { color: var(--text); text-underline-offset: 3px; }
+.fb-note { margin-top: 28px; color: var(--text-secondary); font-size: 14px; line-height: 1.8; }
+@media (max-width: 760px) {
+  .fb-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .fb-table, .fb-table tbody, .fb-table tr, .fb-table td { display: block; }
+  .fb-table tr { padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .fb-table td { display: grid; grid-template-columns: 112px 1fr; gap: 8px; padding: 3px 0; border: 0; }
+  .fb-table td::before { content: attr(data-label); font-size: 13px; color: var(--text-meta); }
+  .fb-table td:first-child { display: block; padding-bottom: 6px; }
+  .fb-table td:first-child::before { content: none; }
+}
+</style></head>
+<body class="catalog-detail-page demo-hub-page" id="top"><a class="hub-skip" href="#main-content" data-th="ข้ามไปเนื้อหา" data-en="Skip to the content">ข้ามไปเนื้อหา</a>
+<header class="hub-header"><a class="hub-logo" href="../../"><img src="../../media/landometer-logo-horizontal.png" width="172" height="47" alt="Landometer"/></a><nav aria-label="เมนู"><a href="../" data-th="เดโมทั้งหมด" data-en="All demos">เดโมทั้งหมด</a><a href="?lang=en" id="fb-lang" lang="en">English</a></nav></header>
+<main id="main-content" class="hub-main">
+<section class="hub-hero"><p class="eyebrow">CityMETER · <span data-th="การดูแลข้อมูล" data-en="Looking after the data">การดูแลข้อมูล</span></p><h1 data-th="ข้อมูลของเดโมถึงช่วงไหนแล้ว" data-en="How far the data of each demo reaches">ข้อมูลของเดโมถึงช่วงไหนแล้ว</h1><p class="hub-lead" id="fb-lead" role="status" data-th="กำลังอ่านไฟล์รอบข้อมูลของทุกเดโม" data-en="Reading the round of every source">กำลังอ่านไฟล์รอบข้อมูลของทุกเดโม</p></section>
+<ul class="fb-count" id="fb-count" aria-label="เลือกดูตามสถานะ"></ul>
+<div class="fb-tools"><input id="fb-find" type="search" aria-label="ค้นหาแหล่งหรือเดโม" placeholder="ค้นหาแหล่งหรือเดโม"/><p id="fb-shown"></p></div>
+<table class="fb-table"><thead><tr><th scope="col" data-th="แหล่งข้อมูล" data-en="Source">แหล่งข้อมูล</th><th scope="col" data-th="สถานะ" data-en="State">สถานะ</th><th scope="col" data-th="ข้อมูลถึง" data-en="Data up to">ข้อมูลถึง</th><th scope="col" data-th="อ่านเมื่อ" data-en="Read on">อ่านเมื่อ</th><th scope="col" data-th="ถึงรอบอ่านใหม่" data-en="Next round due">ถึงรอบอ่านใหม่</th><th scope="col" data-th="รอบใหม่มาทางไหน" data-en="How the next round comes">รอบใหม่มาทางไหน</th></tr></thead><tbody id="fb-rows"></tbody></table>
+<p class="fb-note" data-th="สถานะคิดจากวันที่เปิดหน้านี้ ด้วยกติกาเดียวกับที่ทุกเดโมใช้: ชุดรายเดือนครบรอบเมื่อเกิน 75 วัน รายไตรมาส 200 วัน รายปี 550 วัน และรอบสำรวจของทีมวิจัย 365 วัน นับจากช่วงล่าสุดของข้อมูล เลยสองรอบแล้วเดโมยังแสดงค่าเดิมพร้อมวันที่ แต่ไม่นำไปสรุปหรือจัดอันดับ แหล่งที่หลายเดโมใช้ร่วมกันนับครั้งเดียว" data-en="The state is worked out on the day this page is opened, by the rule every demo uses: a monthly source is due after 75 days, a quarterly one after 200, a yearly one after 550 and a survey round of the research team after 365, counted from the newest period in the data. Two rounds late, a demo still shows the value with its date but no longer concludes or ranks by it. A source several demos share counts once.">สถานะคิดจากวันที่เปิดหน้านี้ ด้วยกติกาเดียวกับที่ทุกเดโมใช้: ชุดรายเดือนครบรอบเมื่อเกิน 75 วัน รายไตรมาส 200 วัน รายปี 550 วัน และรอบสำรวจของทีมวิจัย 365 วัน นับจากช่วงล่าสุดของข้อมูล เลยสองรอบแล้วเดโมยังแสดงค่าเดิมพร้อมวันที่ แต่ไม่นำไปสรุปหรือจัดอันดับ แหล่งที่หลายเดโมใช้ร่วมกันนับครั้งเดียว</p>
+</main>
+<script type="module" src="board.js?v=1"></script>
+</body></html>
