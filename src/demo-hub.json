@@ -4,10 +4,10 @@
   "origin": "https://montri-th.github.io",
   "shell": {
     "name": "citymeter-shell",
-    "version": "0.10.0",
+    "version": "0.10.1",
     "list": "js/shell/datasets.js",
-    "sha256": "056bc2446be04c96229df75603693a03f0aedcc540742d3710015605dc30ea2b",
-    "demos": 49
+    "sha256": "9d8307cf3c7dfb9672de30fd6852240486c47a6ce838aed356180a225c96ee94",
+    "demos": 50
   },
   "registry": {
     "tab": "R01_DATASETS",
@@ -27,7 +27,7 @@
     "page": "https://landometer.com/v3/citymeter",
     "checkedAt": "2026-12-12",
     "checkedAtTh": "12 ธ.ค. 2569",
-    "method": "each demo code opened as https://landometer.com/v3/citymeter?d=<code>: HTTP 200 with that dataset's own page title means production carries it; 404 means it does not yet. industrialEstate, cameraShops, luxuryBrands, pharmacy and transit answered 404; Commercial District, Fitness, University and Administrative Area write no code, and commercialDistrict, fitness, university and administrativeArea answered 404 too. road answers 301 to ?d=roadDna since (on 2026-12-04 it answered 200 with the page title of Road DNA, “รูปแบบโครงข่ายถนน”, by its prefix): production has no road dataset of its own. opticalShops answered 404 (2026-12-09). tourism answered 200 with the page title of the tourism dataset (“ความต้องการท่องเที่ยว: จำนวนนักท่องเที่ยวและค่าใช้จ่าย”); every other code answered 200 with its own dataset's page title, as on 2026-11-25, 2026-11-27 and 2026-12-04. company answered 200 with the page title of its dataset (“บริษัทจดทะเบียน: สถานะและทุน”) on 2026-12-12; the other codes were not checked again that day. population answered 200 with its own page title, “ประชากรตามอายุและเพศ”, on 2026-12-18. landexpropriation answered 404 on 2026-12-23: production has no such dataset. The codes of the fifteen demos that joined on 2026-12-24 (apparel, bank, beautyClinic, beautyStores, carService, cinemaTheatre, furniture, goldShops, hobbyStores, massageSpa, nail, pet, playground, salonBarber, sportStores) answered 404 on 2026-12-24: production carries none of them yet. Of the seven demos that joined on 2026-12-25, the codes shophouseRent, shophouseSale, marketFoodCourt, artsEdutainment, park answered 404 on 2026-12-25: production does not carry them yet; condo and placeOfWorship answered 200. Resident writes no code; resident answered 404 on 2026-12-25: production has no such dataset. Road Accessibility writes no code (?d=road stays with production's own entry), and roadAccessibility answered 404 on 2026-12-25: production has no such dataset."
+    "method": "each demo code opened as https://landometer.com/v3/citymeter?d=<code>: HTTP 200 with that dataset's own page title means production carries it; 404 means it does not yet. industrialEstate, cameraShops, luxuryBrands, pharmacy and transit answered 404; Commercial District, Fitness, University and Administrative Area write no code, and commercialDistrict, fitness, university and administrativeArea answered 404 too. road answers 301 to ?d=roadDna since (on 2026-12-04 it answered 200 with the page title of Road DNA, “รูปแบบโครงข่ายถนน”, by its prefix): production has no road dataset of its own. opticalShops answered 404 (2026-12-09). tourism answered 200 with the page title of the tourism dataset (“ความต้องการท่องเที่ยว: จำนวนนักท่องเที่ยวและค่าใช้จ่าย”); every other code answered 200 with its own dataset's page title, as on 2026-11-25, 2026-11-27 and 2026-12-04. company answered 200 with the page title of its dataset (“บริษัทจดทะเบียน: สถานะและทุน”) on 2026-12-12; the other codes were not checked again that day. population answered 200 with its own page title, “ประชากรตามอายุและเพศ”, on 2026-12-18. landexpropriation answered 404 on 2026-12-23: production has no such dataset. The codes of the fifteen demos that joined on 2026-12-24 (apparel, bank, beautyClinic, beautyStores, carService, cinemaTheatre, furniture, goldShops, hobbyStores, massageSpa, nail, pet, playground, salonBarber, sportStores) answered 404 on 2026-12-24: production carries none of them yet. Of the seven demos that joined on 2026-12-25, the codes shophouseRent, shophouseSale, marketFoodCourt, artsEdutainment, park answered 404 on 2026-12-25: production does not carry them yet; condo and placeOfWorship answered 200. Resident writes no code; resident answered 404 on 2026-12-25: production has no such dataset. Road Accessibility writes no code (?d=road stays with production's own entry), and roadAccessibility answered 404 on 2026-12-25: production has no such dataset. nonBank answered with its own page title (“เครือข่ายสาขาและสำนักงาน Non-bank”) on 2026-12-26."
   },
   "sources": {
     "list": "citymeter-shell 0.7.0 js/shell/datasets.js, the dataset picker in every demo header: path, name and group; every demo on 0.7.0 since 2026-12-12 (0.7.0 adds time, `t` in the address and the trend panel js/shell/trend.js with trend.css, time-series plan TS-02, TS-03 and TS-05, and keeps 0.6.11's list; 0.6.11 added Company to 0.6.10's list; 0.6.10 renames Tourism Tourist Destination, path touristdestination, owner 2026-12-12; 0.6.9 added Optical Shops to 0.6.8's list; 0.6.8 added Road to 0.6.7's list; 0.6.7 added Administrative Area to 0.6.6's list; 0.6.6 added Tourism to 0.6.5's list; 0.6.5 changed only js/shell/header.js — the language link no longer writes its words again as it is pressed, so EN can be clicked in Safari — and kept 0.6.4's list, which marks Shopping Center as a demo with English on 0.6.3's list, which added Housing Estate)",
@@ -684,6 +684,28 @@
       },
       "summary": {
         "th": "แผนที่ 3 มิติของร้านทำเล็บทั่วไทย: ย่าน ศูนย์การค้า และสาขา พร้อมหลักฐานทุกรายการ"
+      },
+      "catalog": null
+    },
+    {
+      "path": "nonbank",
+      "name": "Non-bank",
+      "group": "Location",
+      "registryId": "research.TH.non-bank",
+      "code": "nonBank",
+      "production": "nonBank",
+      "languages": [
+        "th",
+        "en"
+      ],
+      "question": {
+        "th": "ถ้าจะเปิดสาขาสินเชื่อที่นี่ จะอยู่ข้างใคร"
+      },
+      "questionDraft": {
+        "en": "If you open a loan branch here, who will be next to you?"
+      },
+      "summary": {
+        "th": "แผนที่ 3 มิติของสาขานอนแบงก์ทั่วไทย: สินเชื่อทะเบียนรถ พิโกไฟแนนซ์ เช่าซื้อ บัตรและสินเชื่อบุคคล ถึงระดับตำบล พร้อมที่มาทุกสาขา"
       },
       "catalog": null
     },
