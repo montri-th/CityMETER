@@ -1,7 +1,7 @@
 {
  "schema": "citymeter-new-demo-starter/1",
- "version": "1.6.2",
- "updated": "2026-12-31",
+ "version": "1.7.0",
+ "updated": "2027-01-01",
  "task": "TS-71 · TS-39 (docs/time-series/plan.json, template NEW-DEMO)",
  "purpose": {
   "th": "สูตรเริ่มเดโมใหม่ของครอบครัว CityMETER ที่มีแผงแนวโน้มตั้งแต่วันแรก: เลือกเดโมต้นแบบ คัดไฟล์ที่ commit ที่ปัก แทนตัวตนและข้อมูลทีละขั้น แล้วตรวจด้วย scripts/check-new-demo.mjs",
@@ -15,7 +15,7 @@
  ],
  "shell": {
   "name": "citymeter-shell",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "manifest": "js/shell/manifest.json",
   "rule": {
    "th": "ไฟล์ใน js/shell/ และไฟล์ใน shared ของ manifest เป็นไบต์เดียวกันทุกเดโม ห้ามแก้ใน repo เดียว ใช้ชุดกลางรุ่นล่าสุดของครอบครัว",
@@ -697,21 +697,21 @@
   "portal": {
    "limit": 20000,
    "warnAt": 19500,
-   "files": 17371,
-   "countedAt": "2026-12-31T09:11+07:00",
-   "headroomToWarn": 2129,
-   "headroomToLimit": 2629
+   "files": 18298,
+   "countedAt": "2027-01-01T02:13:00+07:00",
+   "headroomToWarn": 1202,
+   "headroomToLimit": 1702
   },
   "newDemosWithin": {
-   "warn": 8,
-   "limit": 10
+   "warn": 4,
+   "limit": 6
   },
   "existingDemos": {
-   "demos": 49,
+   "demos": 50,
    "smallest": 120,
    "median": 189,
    "largest": 4021,
-   "withinBudget": 29
+   "withinBudget": 30
   },
   "count": {
    "pageFiles": [
@@ -847,6 +847,11 @@
    "id": "look",
    "th": "หน้าที่มีฉาก 3 มิติบอกตระกูลหน้าตาของตัวเองใน `js/look.js` (`sceneFor` ของ `js/shell/scene.js`) และ `js/massing.js` อ่านเลขทุกตัวจากที่นั่น",
    "en": "a page with a 3D scene names its look family in js/look.js (`sceneFor` of js/shell/scene.js) and js/massing.js reads every number from there"
+  },
+  {
+   "id": "parts",
+   "th": "ชุดที่มีชื่อสถานที่กับพิกัดในไฟล์เดียวขนาด 300 KB ขึ้นไป หน้าต้องอ่านเป็นส่วนด้วย `js/shell/parts.js` (`openParts`) เพื่อให้เว็บส่งทั้งประเทศแบบหยาบก่อน แล้วส่งพิกัดละเอียดเมื่อเปิดจังหวัดนั้น",
+   "en": "a register that holds the names and points of places in one file of 300 KB or more is read in parts with js/shell/parts.js (`openParts`), so that the site sends the country coarse first and the exact points when a province is opened"
   },
   {
    "id": "budget",

@@ -199,6 +199,10 @@ export function checkDemo(dir, {family = null} = {}) {
     add('buildings', !asks || (inTime && ties), asks ? `js/massing.js ${inTime ? 'uses inTime' : 'waits for every building tile'} · a place is ${ties ? '' : 'not '}tied to a building with the shell` : 'the scene asks for no building tile of its own');
   } else add('buildings', true, 'no 3D scene');
 
+  // A register that arrives in parts (shell 0.14.0): a file of named places with their points is read with parts.js, so the site can send the country coarse and the rest by province.
+  const registers = files.filter(f => /^data[\\/][^\\/]+\.json$/.test(relative(dir, f)) && statSync(f).size >= 300e3).filter(f => { const t = readFileSync(f, 'utf8'); return /"(?:lat|latitude)"/.test(t) && /"(?:lon|lng|longitude)"/.test(t) && /"(?:name|nameTh|name_th|names|brand|title)"/.test(t); }).map(f => relative(dir, f));
+  add('parts', !registers.length || uses('parts'), registers.length ? `${registers.join(' · ')} · the page ${uses('parts') ? 'reads' : 'does not read'} a register in parts (./shell/parts.js)` : 'no register of named places of 300 KB or more');
+
   const budget = STARTER.fileBudget, onPortal = portalFiles(dir);
   add('budget', onPortal <= budget.perDemo, `${onPortal} files on the portal · budget ${budget.perDemo} · ${budget.count.versioned.join('/')}/ and root .css count twice`);
   return results;
