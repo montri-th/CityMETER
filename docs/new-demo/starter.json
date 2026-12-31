@@ -1,7 +1,7 @@
 {
  "schema": "citymeter-new-demo-starter/1",
- "version": "1.5.1",
- "updated": "2026-12-26",
+ "version": "1.6.0",
+ "updated": "2026-12-31",
  "task": "TS-71 · TS-39 (docs/time-series/plan.json, template NEW-DEMO)",
  "purpose": {
   "th": "สูตรเริ่มเดโมใหม่ของครอบครัว CityMETER ที่มีแผงแนวโน้มตั้งแต่วันแรก: เลือกเดโมต้นแบบ คัดไฟล์ที่ commit ที่ปัก แทนตัวตนและข้อมูลทีละขั้น แล้วตรวจด้วย scripts/check-new-demo.mjs",
@@ -15,7 +15,7 @@
  ],
  "shell": {
   "name": "citymeter-shell",
-  "version": "0.10.1",
+  "version": "0.11.0",
   "manifest": "js/shell/manifest.json",
   "rule": {
    "th": "ไฟล์ใน js/shell/ และไฟล์ใน shared ของ manifest เป็นไบต์เดียวกันทุกเดโม ห้ามแก้ใน repo เดียว ใช้ชุดกลางรุ่นล่าสุดของครอบครัว",
@@ -214,8 +214,8 @@
   },
   {
    "id": "S7",
-   "th": "แผงแนวโน้มวันแรก: ชุดของตัวเองเมื่อระเบียนมีวันที่จริง และชุดบริบทที่อ่านผ่าน URL สัมพัทธ์ (`contextSets`) · ส่วนอ่านตลาดและความสดใหม่ของแหล่งตามข้อ 7.1",
-   "en": "Trend panel from day one: a series of its own when the records carry real dates, and context sets read by a relative URL (`contextSets`); the market section and the freshness of the sources (section 7.1)"
+   "th": "แผงแนวโน้มวันแรก: ชุดของตัวเองเมื่อระเบียนมีวันที่จริง และชุดบริบทที่อ่านผ่าน URL สัมพัทธ์ (`contextSets`) · ส่วนอ่านตลาดและความสดใหม่ของแหล่งตามข้อ 7.1 · ค้นหา ลิงก์ อาคารของหมุด และย่านของธุรกิจตามข้อ 7.2",
+   "en": "Trend panel from day one: a series of its own when the records carry real dates, and context sets read by a relative URL (`contextSets`); the market section and the freshness of the sources (section 7.1); search, links, the building of a point and the neighbourhoods of a business (section 7.2)"
   },
   {
    "id": "S8",
@@ -697,21 +697,21 @@
   "portal": {
    "limit": 20000,
    "warnAt": 19500,
-   "files": 13838,
-   "countedAt": "2026-12-16T22:08+07:00",
-   "headroomToWarn": 5662,
-   "headroomToLimit": 6162
+   "files": 17371,
+   "countedAt": "2026-12-31T09:11+07:00",
+   "headroomToWarn": 2129,
+   "headroomToLimit": 2629
   },
   "newDemosWithin": {
-   "warn": 22,
-   "limit": 24
+   "warn": 8,
+   "limit": 10
   },
   "existingDemos": {
-   "demos": 22,
-   "smallest": 105,
-   "median": 297,
-   "largest": 3708,
-   "withinBudget": 6
+   "demos": 49,
+   "smallest": 120,
+   "median": 189,
+   "largest": 4021,
+   "withinBudget": 29
   },
   "count": {
    "pageFiles": [
@@ -827,6 +827,21 @@
    "id": "freshness",
    "th": "`data/freshness.json` บอกแหล่งทุกแหล่งของหน้า ข้อมูลล่าสุดถึงเมื่อไร และออกถี่แค่ไหน · หน้าเรียก `pageFreshness()` ของ `js/shell/fresh-line.js`",
    "en": "`data/freshness.json` names every source of the page, its newest period and its rhythm; the page calls `pageFreshness()` of js/shell/fresh-line.js"
+  },
+  {
+   "id": "search",
+   "th": "`js/find.js` เป็นทะเบียนของชื่อที่ผู้อ่านอาจพิมพ์ และหน้าเปิดช่องค้นหาด้วย `js/shell/finder.js`",
+   "en": "`js/find.js` is the register of the names a reader may type, and the page opens its search box with js/shell/finder.js"
+  },
+  {
+   "id": "share",
+   "th": "หน้าใช้หัวเว็บของชุดกลาง (`js/shell/header.js`) ซึ่งพาปุ่มแชร์ ลิงก์สั้น ที่ที่เก็บไว้ และก้าวถัดไปมาด้วย และชนิดของสถานที่ในหน้านี้มีชื่อใน `MAIN_ITEM` ของ `js/shell/links.js`",
+   "en": "the page uses the shell's header (js/shell/header.js), which brings the share button, short links, kept places and the next step, and `MAIN_ITEM` of js/shell/links.js names what a place is on this page"
+  },
+  {
+   "id": "buildings",
+   "th": "ฉาก 3 มิติไม่รอบริการอาคารของ CityMETER: `js/massing.js` ใช้ `inTime` ของ `js/shell/building-units.js` และสถานที่ที่เปิดผูกกับอาคารด้วยชุดกลาง (`venue-campus.js` หรือ `building-join.js`)",
+   "en": "a 3D scene never waits for CityMETER's building service: js/massing.js uses `inTime` of js/shell/building-units.js, and an open place is tied to a building with the shell (venue-campus.js or building-join.js)"
   },
   {
    "id": "look",

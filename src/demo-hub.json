@@ -4,9 +4,9 @@
   "origin": "https://montri-th.github.io",
   "shell": {
     "name": "citymeter-shell",
-    "version": "0.10.1",
+    "version": "0.11.0",
     "list": "js/shell/datasets.js",
-    "sha256": "9d8307cf3c7dfb9672de30fd6852240486c47a6ce838aed356180a225c96ee94",
+    "sha256": "d9ce1ff65183c6c6111fa7e57d25cd85da2ab4793fe7590c8c82f406ac13feaa",
     "demos": 50
   },
   "registry": {
