@@ -190,6 +190,15 @@ export function checkDemo(dir, {family = null} = {}) {
   add('market', uses('market') && /\.mount\(/.test(app) && page.includes('market.css'), uses('market') ? 'uses ./shell/market.js' : 'does not import ./shell/market.js');
   add('freshness', has('data/freshness.json') && uses('fresh-line'), `data/freshness.json ${has('data/freshness.json') ? 'is there' : 'is missing'} · ${uses('fresh-line') ? 'uses' : 'does not import'} ./shell/fresh-line.js`);
 
+  // Search, links and buildings (shell 0.11.0): the page has its register of names, the shell's header and, with a 3D scene, buildings that come in time.
+  add('search', has('js/find.js') && uses('finder'), `js/find.js ${has('js/find.js') ? 'is there' : 'is missing'} · ${uses('finder') ? 'uses' : 'does not import'} ./shell/finder.js`);
+  const scripts = files.filter(f => /^js[\\/][^\\/]+\.js$/.test(relative(dir, f))).map(f => readFileSync(f, 'utf8')).join('\n'), header = /from\s+['"]\.\/shell\/header\.js['"]/.test(scripts);
+  add('share', header && has('js/shell/links.js') && has('js/shell/share.js') && has('js/shell/keep.js'), header ? "the shell's header, with links.js, share.js and keep.js" : 'does not import ./shell/header.js');
+  if (has('js/massing.js')) {
+    const inTime = /\binTime\(/.test(readFileSync(join(dir, 'js/massing.js'), 'utf8')), ties = /from\s+['"]\.\/shell\/(venue-campus|building-join|building-units)\.js['"]/.test(scripts), asks = /cmTileUrl/.test(readFileSync(join(dir, 'js/massing.js'), 'utf8'));
+    add('buildings', !asks || (inTime && ties), asks ? `js/massing.js ${inTime ? 'uses inTime' : 'waits for every building tile'} · a place is ${ties ? '' : 'not '}tied to a building with the shell` : 'the scene asks for no building tile of its own');
+  } else add('buildings', true, 'no 3D scene');
+
   const budget = STARTER.fileBudget, onPortal = portalFiles(dir);
   add('budget', onPortal <= budget.perDemo, `${onPortal} files on the portal · budget ${budget.perDemo} · ${budget.count.versioned.join('/')}/ and root .css count twice`);
   return results;
@@ -203,7 +212,7 @@ function selfTest() {
   if (STARTER.archetypes.length !== 5) fail('five archetypes');
   for (const a of STARTER.archetypes) if (!/^[0-9a-f]{40}$/.test(a.commit) || !/^montri-th\/[a-z]+$/.test(a.repo)) fail(`archetype ${a.id}: repo and full commit`);
   const ids = new Set(STARTER.checks.map(c => c.id));
-  for (const id of ['files', 'shell', 'discovery', 'languages', 'versions', 'identity', 'trend', 'trend-files', 'hygiene', 'no-github', 'campus', 'look', 'market', 'freshness', 'budget']) if (!ids.has(id)) fail(`check ${id} not named`);
+  for (const id of ['files', 'shell', 'discovery', 'languages', 'versions', 'identity', 'trend', 'trend-files', 'hygiene', 'no-github', 'campus', 'look', 'market', 'freshness', 'search', 'share', 'buildings', 'budget']) if (!ids.has(id)) fail(`check ${id} not named`);
   // the file budget (TS-39): its figures agree with each other, and the count rule gives a known tree its known count
   const b = STARTER.fileBudget || {};
   const p = b.portal || {};
