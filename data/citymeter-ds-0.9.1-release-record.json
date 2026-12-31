@@ -122,7 +122,7 @@
     }
   },
   "deliveryDecision": {
-    "ownerRequestedAction": "Make the restored reveal clearly perceivable, restore the missing Thai/English and theme choices, keep the motif removed, retain rounded snapshot-hover clipping, and publish to the existing GitHub Pages URL.",
+    "ownerRequestedAction": "make the reveal clearer, restore Thai/English and theme controls, keep the motif off and rounded hover clipping intact, then republish to existing GitHub Pages",
     "deliveryState": "ready_for_publication",
     "governedConformanceLevel": "not_claimed",
     "packageValidated": true,

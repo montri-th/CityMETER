@@ -26,7 +26,7 @@ Thai/English routing, System/Light/Dark persistence and synchronization, the own
 | `assets/catalog-enhancements-ds-0.9.1-v26.js` | `f38e255ed8f921ea7beda520fe9d6eff9da0078ef69f892747b8585fad2807d5` | 61,551 |
 | `assets/citymeter-ds-0.9.1-approach-reveal-v1.js` | `378c8797958cae7b39311125abe6d759eee6b9056b23c5d59243fb0786d88100` | 10,311 |
 | `assets/index-qbT50gkr-v18.js` | `808fa6d1805b61181c8675885e68d3be664dcc50d277df3a3af21d0d85c3bed0` | 531,713 |
-| `data/citymeter-ds-0.9.1-release-record.json` | `e1a690a2dbc80371b861b0e99b8514919f10f1eae8f0d2f3770f89d2d2b9aedc` | 10,265 |
+| `data/citymeter-ds-0.9.1-release-record.json` | `1e5104ac971ddeb85b97b47c68ba5368c1e2df9c58393114bc99a3466e5e1dbb` | 10,265 |
 | `scripts/apply-citymeter-ds-0.9.1-motif-release.mjs` | `1dc7e73e81c1ed1cb6400af37f6b5665448a0e60c7dc50bbafa46382a7a27180` | 81,289 |
 | `index.html` | `94f25b588471f807fdac9af47fd2b165838c3ccbc069bd254ef2db2001ecfb00` | 551,242 |
 | `en/index.html` | `d05945044bdcc33c53e2105eb2a51352488fe07e417edd812e38f560bf02301e` | 474,246 |

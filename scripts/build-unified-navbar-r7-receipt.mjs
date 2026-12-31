@@ -71,7 +71,7 @@ const receipt = {
     approvalRef: "owner-citymeter-navbar-r7-20260830",
     evidence: {
       type: "owner_instruction_in_conversation",
-      verbatim: "ผมจะให้พี่ไปเปลี่ยน navbar + motion ในนี้ https://montri-th.github.io/CityMETER/ เลยน่ะ",
+      request: "update navigation and motion on the existing CityMETER site",
       interpretation: "Approve and publish the attached navbar and motion treatment directly on the existing CityMETER production URL",
       acceptedContrastRisk: "2.01:1 full-colour symbol contrast on navbar_dark_#11191D"
     }
