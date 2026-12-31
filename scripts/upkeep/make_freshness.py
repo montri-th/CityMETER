@@ -293,9 +293,8 @@ DEMOS = {
         S('points-of-sale', 'จุดขายแบรนด์หรู · ทะเบียนวิจัย CityMETER', 'Luxury points of sale · CityMETER research register', 'round', 'data/luxury.json#meta.asOf', 'data/luxury.json#meta.readOn', 'B', 'count map answer ranking', (DM, 'Rounds read:')),
     ],
     'opticalshops': [
-        S('listings', 'สาขาร้านแว่น · ทะเบียนวิจัย CityMETER', 'Optical shops · CityMETER research register', 'round', 'data/optical.json#meta.asOf', 'data/optical.json#meta.readOn', 'B', 'count map answer ranking', SHEET_ROUND, files=['data/groups.geojson']),
+        S('listings', 'สาขาร้านแว่น · ทะเบียนวิจัย CityMETER', 'Optical shops · CityMETER research register', 'round', 'data/optical.json#meta.asOf', 'data/optical.json#meta.readOn', 'B', 'count map answer ranking', SHEET_ROUND),
         S('neighbourhoods', 'ขอบเขตย่าน · ทะเบียนย่านกลาง CityMETER', 'Neighbourhood outlines · CityMETER central neighbourhood registry', 'round', None, 'data/neighborhoods.geojson#metadata.checkedOn', 'B', 'rank-title', (DM, 'ทะเบียนย่านกลาง')),
-        S('market-anchors', 'ร้านสะดวกซื้อ ร้านยา โรงพยาบาล สถานี และศูนย์การค้า ที่ใช้หาตลาดซึ่งยังไม่มีร้านแว่น · เดโม CityMETER', 'Grocery stores, pharmacies, hospitals, stations and centres behind “markets without an optical shop” · CityMETER demos', 'unknown', None, None, 'B', 'gap-list', files=['data/market-gaps.json']),
     ],
     'fitness': [
         S('branches', 'สาขาฟิตเนสและสตูดิโอ · ทะเบียนวิจัย CityMETER', 'Fitness branches and studios · CityMETER research register', 'round', 'data/fitness.json#meta.asOf', 'data/fitness.json#meta.latestBranchCheck', 'B', 'count map answer ranking', (DM, 'Fitness Thailand — Research Master')),
@@ -504,7 +503,7 @@ for _name, _offer in (('shophouserent', ('อาคารพาณิชย์�
 BLENDED = set('hist-up hist-down lead-people lead-power lead-size low-power low-size dense-retail prov-lead prov-up prov-down price-high price-low peers-few peers-many p-few p-many com-high work-high work-low vis-high set-high '.split())
 
 #: Data files a page reads that hold no figure of a source of their own.
-NO_FIGURES = [(r'logo', 'logos'), (r'data/lens-cards\.json$', 'evidence cards worked out from the sources above; each card states its own source and date'), (r'provinces\.(geo)?json|districts\.geojson|boundaries\.geojson|areas\.geojson|area-index|/geo/|/frames/|hood-districts|lines-|rail-lines|neighborhoods\.geojson', 'outlines and names of areas and lines'),
+NO_FIGURES = [(r'logo', 'logos'), (r'data/brand-groups\.json$', 'which brands stand under one parent company'), (r'data/old-groups\.json$', 'where the groups of an earlier release stood, for their old addresses'), (r'data/gatherings\.json$', 'counted from the neighbourhoods of each kind of business in Administrative Area, whose own sources speak for them'), (r'data/neighbourhood-names-en\.json$', 'English names of neighbourhoods'), (r'data/lens-cards\.json$', 'evidence cards worked out from the sources above; each card states its own source and date'), (r'provinces\.(geo)?json|districts\.geojson|boundaries\.geojson|areas\.geojson|area-index|/geo/|/frames/|hood-districts|lines-|rail-lines|neighborhoods\.geojson', 'outlines and names of areas and lines'),
               (r'building|extents|sites|models|record-extents|grounds', 'shapes of buildings and grounds'), (r'-map/|/crossing/|residents-map', 'a picture of figures named elsewhere')]
 
 

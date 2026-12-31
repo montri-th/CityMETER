@@ -8,7 +8,7 @@
   },
   "shell": {
     "name": "citymeter-shell",
-    "version": "0.12.0",
+    "version": "0.13.0",
     "list": "js/shell/datasets.js",
     "sha256": "d9ce1ff65183c6c6111fa7e57d25cd85da2ab4793fe7590c8c82f406ac13feaa",
     "demos": 50
