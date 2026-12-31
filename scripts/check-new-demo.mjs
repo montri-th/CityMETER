@@ -190,7 +190,7 @@ export function checkDemo(dir, {family = null} = {}) {
   add('market', uses('market') && /\.mount\(/.test(app) && page.includes('market.css'), uses('market') ? 'uses ./shell/market.js' : 'does not import ./shell/market.js');
   add('freshness', has('data/freshness.json') && uses('fresh-line'), `data/freshness.json ${has('data/freshness.json') ? 'is there' : 'is missing'} · ${uses('fresh-line') ? 'uses' : 'does not import'} ./shell/fresh-line.js`);
 
-  // Search, links, counting and buildings (shell 0.12.0): the page has its register of names, the shell's header and, with a 3D scene, buildings that come in time.
+  // Search, links, counting and buildings (shell 0.13.0): the page has its register of names, the shell's header and, with a 3D scene, buildings that come in time.
   add('search', has('js/find.js') && uses('finder'), `js/find.js ${has('js/find.js') ? 'is there' : 'is missing'} · ${uses('finder') ? 'uses' : 'does not import'} ./shell/finder.js`);
   const scripts = files.filter(f => /^js[\\/][^\\/]+\.js$/.test(relative(dir, f))).map(f => readFileSync(f, 'utf8')).join('\n'), header = /from\s+['"]\.\/shell\/header\.js['"]/.test(scripts);
   add('share', header && ['links', 'share', 'keep', 'count', 'tally'].every(m => has(`js/shell/${m}.js`)), header ? "the shell's header, with links.js, share.js, keep.js and count.js" : 'does not import ./shell/header.js');
