@@ -386,7 +386,7 @@ assert(receipt.identityApproval?.assetSha256 === "b818eeb6a6f4abeb7a8fac2b858de0
 assert(receipt.identityApproval?.assembledVariant === "full_colour_symbol_plus_typed_Arvo_700_wordmark_#757575" && receipt.identityApproval?.placement === "direct_surface", "Approved assembled lockup or placement drifted");
 assert(JSON.stringify(receipt.identityApproval?.surfaces) === JSON.stringify(["navbar_light_#F6F7F3", "navbar_dark_#11191D"]), "Approved identity surfaces drifted");
 assert(receipt.identityApproval?.context === "CityMETER production navbar only" && receipt.identityApproval?.validFrom === "2026-08-30" && receipt.identityApproval?.expiresAt === null, "Identity approval scope or validity drifted");
-assert(receipt.identityApproval?.evidence?.verbatim === "ผมจะให้พี่ไปเปลี่ยน navbar + motion ในนี้ https://montri-th.github.io/CityMETER/ เลยน่ะ", "Owner decision evidence drifted");
+assert(receipt.identityApproval?.evidence?.request === "update navigation and motion on the existing CityMETER site", "Owner decision evidence drifted");
 assert(receipt.ownerDirectedExceptions.some((item) => item.id === "NAV-UTILITY-01"), "Theme/locale discoverability exception must be recorded");
 for (const id of ["NAV-IDENTITY-01", "NAV-WORDMARK-01", "NAV-CALM-01", "MOTION-01", "FIT-01", "FLOW-04", "NAV-RAIL-01", "NAV-ZINDEX-01"]) {
   assert(receipt.ownerDirectedExceptions.some((item) => item.id === id), `Owner-directed exception is missing: ${id}`);

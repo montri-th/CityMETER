@@ -3474,6 +3474,6 @@
   },
   "taxonomyRevision": {
     "date": "2026-11-12",
-    "note": "Hotel, Office and Shopping Centres moved to Land (subgroup Commercial property, which moved with them) and School to Location (subgroup Education), as the dataset registry R01_DATASETS groups them (owner: “ใช้ตามทะเบียนทั้งหมด”); counts 16/14/13. On 2026-11-12 School (subgroup Education) moved from Location to Living, as the registry groups it since the owner's change of that day (CHANGE-LIVING-HEALTH-EDUCATION-20261112-01); counts 16/13/14."
+    "note": "Hotel, Office and Shopping Centres moved to Land (subgroup Commercial property, which moved with them) and School to Location (subgroup Education), as the dataset registry R01_DATASETS groups them (owner: follow the registry for every dataset); counts 16/14/13. On 2026-11-12 School (subgroup Education) moved from Location to Living, as the registry groups it since the owner's change of that day (CHANGE-LIVING-HEALTH-EDUCATION-20261112-01); counts 16/13/14."
   }
 }

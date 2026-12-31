@@ -190,10 +190,10 @@ export function checkDemo(dir, {family = null} = {}) {
   add('market', uses('market') && /\.mount\(/.test(app) && page.includes('market.css'), uses('market') ? 'uses ./shell/market.js' : 'does not import ./shell/market.js');
   add('freshness', has('data/freshness.json') && uses('fresh-line'), `data/freshness.json ${has('data/freshness.json') ? 'is there' : 'is missing'} · ${uses('fresh-line') ? 'uses' : 'does not import'} ./shell/fresh-line.js`);
 
-  // Search, links and buildings (shell 0.11.0): the page has its register of names, the shell's header and, with a 3D scene, buildings that come in time.
+  // Search, links, counting and buildings (shell 0.12.0): the page has its register of names, the shell's header and, with a 3D scene, buildings that come in time.
   add('search', has('js/find.js') && uses('finder'), `js/find.js ${has('js/find.js') ? 'is there' : 'is missing'} · ${uses('finder') ? 'uses' : 'does not import'} ./shell/finder.js`);
   const scripts = files.filter(f => /^js[\\/][^\\/]+\.js$/.test(relative(dir, f))).map(f => readFileSync(f, 'utf8')).join('\n'), header = /from\s+['"]\.\/shell\/header\.js['"]/.test(scripts);
-  add('share', header && has('js/shell/links.js') && has('js/shell/share.js') && has('js/shell/keep.js'), header ? "the shell's header, with links.js, share.js and keep.js" : 'does not import ./shell/header.js');
+  add('share', header && ['links', 'share', 'keep', 'count', 'tally'].every(m => has(`js/shell/${m}.js`)), header ? "the shell's header, with links.js, share.js, keep.js and count.js" : 'does not import ./shell/header.js');
   if (has('js/massing.js')) {
     const inTime = /\binTime\(/.test(readFileSync(join(dir, 'js/massing.js'), 'utf8')), ties = /from\s+['"]\.\/shell\/(venue-campus|building-join|building-units)\.js['"]/.test(scripts), asks = /cmTileUrl/.test(readFileSync(join(dir, 'js/massing.js'), 'utf8'));
     add('buildings', !asks || (inTime && ties), asks ? `js/massing.js ${inTime ? 'uses inTime' : 'waits for every building tile'} · a place is ${ties ? '' : 'not '}tied to a building with the shell` : 'the scene asks for no building tile of its own');
