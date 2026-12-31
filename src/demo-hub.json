@@ -4,10 +4,10 @@
   "origin": "https://montri-th.github.io",
   "shell": {
     "name": "citymeter-shell",
-    "version": "0.13.0",
+    "version": "0.14.0",
     "list": "js/shell/datasets.js",
-    "sha256": "d9ce1ff65183c6c6111fa7e57d25cd85da2ab4793fe7590c8c82f406ac13feaa",
-    "demos": 50
+    "sha256": "d61a0f1f97eec1daca35da66fb13f1a63eab5be9baf59f2873d5ef87effdd72e",
+    "demos": 51
   },
   "registry": {
     "tab": "R01_DATASETS",
@@ -172,6 +172,28 @@
       },
       "summary": {
         "th": "แผนที่ 3 มิติของเขตสำรวจเวนคืนในไทย: พ.ร.ฎ. 1,817 ฉบับ พร้อมเส้นร่าง แผนที่ต้นฉบับ และถนนปัจจุบันไว้ตรวจเทียบกัน"
+      },
+      "catalog": null
+    },
+    {
+      "path": "landsale",
+      "name": "Land for Sale",
+      "group": "Land",
+      "registryId": "research.TH.land_for_sale",
+      "code": "landSale",
+      "production": null,
+      "languages": [
+        "th",
+        "en"
+      ],
+      "question": {
+        "th": "ที่ดินประกาศขายแต่ละอำเภอ ขอราคาเท่าไรต่อตารางวา"
+      },
+      "questionDraft": {
+        "en": "What do land listings ask per square wah, district by district?"
+      },
+      "summary": {
+        "th": "แผนที่ 3 มิติรายเขต/อำเภอ เทียบเฉพาะแปลงขนาดใกล้กัน แต่ละแปลงบอกวันที่ลงประกาศ ขนาดบนพื้นจริง และทางไปหน้าประกาศต้นทาง · เป็นราคาที่ขอ ไม่ใช่ราคาซื้อขาย"
       },
       "catalog": null
     },
