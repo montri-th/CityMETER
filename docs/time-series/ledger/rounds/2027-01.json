@@ -1,0 +1,2980 @@
+{
+ "schema": "citymeter-ledger-round/1",
+ "round": "2027-01",
+ "takenAt": "2027-01-01T18:04+07:00",
+ "about": "สมุดรอบข้อมูลของครอบครัวเดโม CityMETER (แผนชุดเวลา TS-30 · ชุด S7): จำนวนระเบียนรายจังหวัดของข้อมูลทุกเดโม อ่านจาก repository ของเดโมที่ commit ที่ระบุ · การเปลี่ยนแยกสองชนิด: coverage คือระเบียนที่เข้าหรือออกจากข้อมูล (ไม่ใช่การเปิดหรือปิด) · evidenced คือระเบียนเดิมที่สถานะในแหล่งเปลี่ยนเป็นเปิดหรือปิด · ยังไม่แสดงบนหน้าเว็บจนครบ 3 รอบ",
+ "areaIndex": {
+  "repository": "montri-th/school",
+  "commit": "2a47c8ae5856b56c49ea4e8d8bf6bc8aacd82cbf",
+  "reads": [
+   {
+    "path": "data/area-index.json",
+    "bytes": 137032,
+    "sha256": "a2232a51daf9fe35f04cd4146c3b428198875ff5d88a402b59a8b974f636b8be"
+   }
+  ]
+ },
+ "datasets": [
+  {
+   "id": "administrativearea",
+   "name": "Administrative Area",
+   "definition": "v1",
+   "repository": "montri-th/administrativearea",
+   "commit": "300cff208770b71cb828e2399fb96e6faaa0229f",
+   "version": "0.19.0",
+   "dataDates": {
+    "builtOn": "2026-12-02",
+    "sheetReadOn": "2026-12-02"
+   },
+   "reads": [
+    {
+     "path": "data/index.json",
+     "bytes": 1822260,
+     "sha256": "7a40ac35a22b93bf9aede4ba37c6164d78774f295623edbb8cf43319eaa7c92e"
+    }
+   ],
+   "total": 7954,
+   "byArea": {
+    "ACR": 63,
+    "ATG": 64,
+    "AYA": 157,
+    "BKK": 180,
+    "BKN": 57,
+    "BRM": 208,
+    "CBI": 98,
+    "CCO": 108,
+    "CMI": 210,
+    "CNT": 59,
+    "CPM": 142,
+    "CPN": 78,
+    "CRI": 143,
+    "CTI": 81,
+    "KBI": 61,
+    "KKN": 224,
+    "KPT": 89,
+    "KRI": 121,
+    "KSN": 150,
+    "LEI": 100,
+    "LPG": 103,
+    "LPN": 57,
+    "LRI": 125,
+    "MDH": 54,
+    "MKM": 142,
+    "MSN": 49,
+    "NAN": 99,
+    "NBI": 45,
+    "NBP": 67,
+    "NKI": 67,
+    "NMA": 333,
+    "NPM": 103,
+    "NPT": 116,
+    "NSN": 142,
+    "NST": 184,
+    "NWT": 88,
+    "NYK": 45,
+    "PBI": 84,
+    "PCT": 101,
+    "PKN": 60,
+    "PKT": 18,
+    "PLG": 73,
+    "PLK": 102,
+    "PNA": 51,
+    "PNB": 127,
+    "PRE": 83,
+    "PRI": 69,
+    "PTE": 64,
+    "PTN": 113,
+    "PYO": 71,
+    "RBR": 111,
+    "RET": 202,
+    "RNG": 30,
+    "RYG": 67,
+    "SBR": 41,
+    "SKA": 140,
+    "SKM": 35,
+    "SKN": 37,
+    "SKW": 65,
+    "SNI": 137,
+    "SNK": 140,
+    "SPB": 126,
+    "SPK": 48,
+    "SRI": 108,
+    "SRN": 172,
+    "SSK": 216,
+    "STI": 90,
+    "STN": 41,
+    "TAK": 68,
+    "TRG": 99,
+    "TRT": 43,
+    "UBN": 238,
+    "UDN": 180,
+    "UTI": 63,
+    "UTT": 79,
+    "YLA": 63,
+    "YST": 87
+   },
+   "unplaced": 0,
+   "byName": 0,
+   "keys": {
+    "count": 7954,
+    "unique": true,
+    "sha256": "6d19cb36b465d99afad4dea6ff7e50971637c8e820071ab59cc49bc622ce946a"
+   },
+   "statusRule": null,
+   "changes": {
+    "coverage": {
+     "added": {
+      "TH": 0
+     },
+     "removed": {
+      "TH": 0
+     },
+     "moved": {
+      "TH": 0
+     }
+    },
+    "evidenced": null,
+    "basis": "เทียบรหัสรายการกับรอบ 2026-12 (montri-th/administrativearea@2de21e0) · ข้อมูลไม่มีช่องสถานะที่บอกเปิดหรือปิด จึงไม่นับชนิดที่มีหลักฐาน"
+   }
+  },
+  {
+   "id": "camera",
+   "name": "Camera Shops",
+   "definition": "v1",
+   "repository": "montri-th/camera",
+   "commit": "09ec6d08d27f896345ace1177e88bbce662fe1c5",
+   "version": "0.7.37",
+   "dataDates": {
+    "asOf": "2026-10-23",
+    "checkedOn": "2026-10-23"
+   },
+   "reads": [
+    {
+     "path": "data/camera.json",
+     "bytes": 543156,
+     "sha256": "bc182247acebd81c4446a05ca683c203a765bb05fba4f21387aa3b74845de8ca"
+    }
+   ],
+   "total": 253,
+   "byArea": {
+    "ACR": 1,
+    "ATG": 1,
+    "AYA": 2,
+    "BKK": 110,
+    "BRM": 1,
+    "CBI": 12,
+    "CCO": 1,
+    "CMI": 7,
+    "CPM": 1,
+    "CPN": 1,
+    "CRI": 2,
+    "CTI": 2,
+    "KBI": 2,
+    "KKN": 5,
+    "KPT": 1,
+    "KRI": 1,
+    "KSN": 1,
+    "LEI": 1,
+    "LPG": 1,
+    "LPN": 1,
+    "LRI": 2,
+    "MDH": 1,
+    "MKM": 1,
+    "NBI": 16,
+    "NBP": 1,
+    "NKI": 1,
+    "NMA": 4,
+    "NPM": 1,
+    "NPT": 2,
+    "NSN": 2,
+    "NST": 1,
+    "NYK": 1,
+    "PBI": 1,
+    "PCT": 1,
+    "PKN": 2,
+    "PKT": 5,
+    "PLK": 1,
+    "PNB": 1,
+    "PRE": 1,
+    "PRI": 2,
+    "PTE": 9,
+    "PYO": 1,
+    "RBR": 2,
+    "RET": 1,
+    "RYG": 3,
+    "SBR": 1,
+    "SKA": 6,
+    "SKM": 1,
+    "SKN": 1,
+    "SKW": 1,
+    "SNI": 3,
+    "SNK": 1,
+    "SPB": 1,
+    "SPK": 9,
+    "SRI": 1,
+    "SRN": 1,
+    "SSK": 1,
+    "STI": 1,
+    "STN": 1,
+    "TAK": 2,
+    "TRG": 1,
+    "UBN": 1,
+    "UDN": 2,
+    "UTT": 1
+   },
+   "unplaced": 0,
+   "byName": 253,
+   "keys": {
+    "count": 253,
+    "unique": true,
+    "sha256": "d6b5ab5abc071ef751e05eeddc8db0ff973eacf910df4907b703845b3cd4087f"
+   },
+   "statusCounts": {
+    "source_listed_not_field_verified": 253
+   },
+   "statusRule": null,
+   "changes": {
+    "coverage": {
+     "added": {
+      "TH": 0
+     },
+     "removed": {
+      "TH": 0
+     },
+     "moved": {
+      "TH": 0
+     }
+    },
+    "evidenced": null,
+    "basis": "เทียบรหัสรายการกับรอบ 2026-12 (montri-th/camera@51517ec) · ข้อมูลไม่มีช่องสถานะที่บอกเปิดหรือปิด จึงไม่นับชนิดที่มีหลักฐาน"
+   }
+  },
+  {
+   "id": "commercialdistrict",
+   "name": "Commercial District",
+   "definition": "v1",
+   "repository": "montri-th/commercialdistrict",
+   "commit": "419ffa5879a63257aad25aeaeb83af6abd6d1541",
+   "version": "0.25.0",
+   "dataDates": {
+    "builtOn": "2027-01-01"
+   },
+   "reads": [
+    {
+     "path": "data/neighborhoods.json",
+     "bytes": 2091089,
+     "sha256": "783bf87f1ab08581246c5681207de8dca68bf880912c21f4772da84072c9f492"
+    }
+   ],
+   "total": 1022,
+   "byArea": {
+    "ACR": 2,
+    "ATG": 2,
+    "AYA": 10,
+    "BKK": 243,
+    "BKN": 3,
+    "BRM": 10,
+    "CBI": 65,
+    "CCO": 6,
+    "CMI": 52,
+    "CNT": 3,
+    "CPM": 3,
+    "CPN": 8,
+    "CRI": 20,
+    "CTI": 12,
+    "KBI": 21,
+    "KKN": 16,
+    "KPT": 5,
+    "KRI": 10,
+    "KSN": 6,
+    "LEI": 5,
+    "LPG": 7,
+    "LPN": 3,
+    "LRI": 5,
+    "MDH": 4,
+    "MKM": 7,
+    "MSN": 6,
+    "NAN": 7,
+    "NBI": 25,
+    "NBP": 3,
+    "NKI": 4,
+    "NMA": 20,
+    "NPM": 5,
+    "NPT": 7,
+    "NSN": 10,
+    "NST": 11,
+    "NWT": 6,
+    "NYK": 4,
+    "PBI": 8,
+    "PCT": 5,
+    "PKN": 16,
+    "PKT": 33,
+    "PLG": 7,
+    "PLK": 6,
+    "PNA": 12,
+    "PNB": 6,
+    "PRE": 3,
+    "PRI": 5,
+    "PTE": 26,
+    "PTN": 1,
+    "PYO": 5,
+    "RBR": 10,
+    "RET": 7,
+    "RNG": 6,
+    "RYG": 23,
+    "SBR": 3,
+    "SKA": 16,
+    "SKM": 3,
+    "SKN": 9,
+    "SKW": 4,
+    "SNI": 28,
+    "SNK": 6,
+    "SPB": 5,
+    "SPK": 29,
+    "SRI": 7,
+    "SRN": 2,
+    "SSK": 8,
+    "STI": 5,
+    "STN": 7,
+    "TAK": 9,
+    "TRG": 7,
+    "TRT": 15,
+    "UBN": 16,
+    "UDN": 14,
+    "UTI": 2,
+    "UTT": 6,
+    "YLA": 4,
+    "YST": 2
+   },
+   "unplaced": 0,
+   "byName": 0,
+   "keys": {
+    "count": 1022,
+    "unique": true,
+    "sha256": "c408ce687d71e4111c0b4d4c75d73a8b6f43de6e0b4531b26393b4cd901414b6"
+   },
+   "statusRule": null,
+   "changes": {
+    "coverage": {
+     "added": {
+      "TH": 115,
+      "BKK": 56,
+      "BRM": 2,
+      "CBI": 7,
+      "CMI": 1,
+      "CRI": 1,
+      "KBI": 1,
+      "KKN": 1,
+      "KSN": 1,
+      "LRI": 1,
+      "NBI": 6,
+      "NPT": 1,
+      "NST": 1,
+      "PBI": 2,
+      "PKN": 1,
+      "PKT": 1,
+      "PRI": 1,
+      "PTE": 10,
+      "RET": 1,
+      "RYG": 2,
+      "SKA": 2,
+      "SKN": 1,
+      "SKW": 1,
+      "SNI": 1,
+      "SNK": 1,
+      "SPB": 1,
+      "SPK": 8,
+      "UBN": 1,
+      "UDN": 1,
+      "YLA": 1
+     },
+     "removed": {
+      "TH": 0
+     },
+     "moved": {
+      "TH": 0
+     }
+    },
+    "evidenced": null,
+    "basis": "เทียบรหัสรายการกับรอบ 2026-12 (montri-th/commercialdistrict@3d45f04) · ข้อมูลไม่มีช่องสถานะที่บอกเปิดหรือปิด จึงไม่นับชนิดที่มีหลักฐาน"
+   }
+  },
+  {
+   "id": "company",
+   "name": "Company",
+   "definition": "v1",
+   "repository": "montri-th/company",
+   "commit": "0cf3c58ec64bcfe591ff655c5e98543852cc13af",
+   "version": "0.6.14",
+   "dataDates": {
+    "builtOn": "2026-12-14",
+    "snapshot": "2026-11-13"
+   },
+   "reads": [
+    {
+     "path": "data/index.json",
+     "bytes": 1359552,
+     "sha256": "bc26f95b5568467631188045e98f821096b7712932dc00ebf637e6922d2cf632"
+    }
+   ],
+   "total": 1047140,
+   "byArea": {
+    "ACR": 1242,
+    "ATG": 1789,
+    "AYA": 14467,
+    "BKK": 360830,
+    "BKN": 1692,
+    "BRM": 5889,
+    "CBI": 58510,
+    "CCO": 9723,
+    "CMI": 29482,
+    "CNT": 1846,
+    "CPM": 4051,
+    "CPN": 3667,
+    "CRI": 10869,
+    "CTI": 4549,
+    "KBI": 4824,
+    "KKN": 15299,
+    "KPT": 3779,
+    "KRI": 6432,
+    "KSN": 3624,
+    "LEI": 2735,
+    "LPG": 5568,
+    "LPN": 4450,
+    "LRI": 5028,
+    "MDH": 2228,
+    "MKM": 4292,
+    "MSN": 901,
+    "NAN": 2453,
+    "NBI": 60023,
+    "NBP": 1841,
+    "NKI": 3271,
+    "NMA": 19663,
+    "NPM": 2999,
+    "NPT": 19336,
+    "NSN": 6579,
+    "NST": 8588,
+    "NWT": 2276,
+    "NYK": 1945,
+    "PBI": 4507,
+    "PCT": 2589,
+    "PKN": 6680,
+    "PKT": 20205,
+    "PLG": 2544,
+    "PLK": 7144,
+    "PNA": 2599,
+    "PNB": 4787,
+    "PRE": 2816,
+    "PRI": 5613,
+    "PTE": 52991,
+    "PTN": 2075,
+    "PYO": 2815,
+    "RBR": 8136,
+    "RET": 5093,
+    "RNG": 1444,
+    "RYG": 23646,
+    "SBR": 1506,
+    "SKA": 15376,
+    "SKM": 1769,
+    "SKN": 23791,
+    "SKW": 3206,
+    "SNI": 15289,
+    "SNK": 4910,
+    "SPB": 5856,
+    "SPK": 64349,
+    "SRI": 10300,
+    "SRN": 4877,
+    "SSK": 3837,
+    "STI": 2445,
+    "STN": 1385,
+    "TAK": 3873,
+    "TRG": 3862,
+    "TRT": 1604,
+    "UBN": 7947,
+    "UDN": 10154,
+    "UTI": 1544,
+    "UTT": 2415,
+    "YLA": 2373,
+    "YST": 1933
+   },
+   "unplaced": 115,
+   "byName": 0,
+   "statusRule": null,
+   "changes": {
+    "coverage": null,
+    "evidenced": null,
+    "basis": "ข้อมูลเป็นยอดรวมรายจังหวัด ไม่มีรหัสรายการ จึงแยกชนิดการเปลี่ยนไม่ได้"
+   }
+  },
+  {
+   "id": "factory",
+   "name": "Factory",
+   "definition": "v1",
+   "repository": "montri-th/factory",
+   "commit": "61d595e81ab3db75bc103be3250e8a4d62b3e300",
+   "version": "0.11.20",
+   "dataDates": {
+    "builtOn": "2026-11-16",
+    "checkedOn": "2026-11-16"
+   },
+   "reads": [
+    {
+     "path": "data/factories.json",
+     "bytes": 12184043,
+     "sha256": "fd569b1d5800929b1d7f71b2f69141437fc0f63ed6b836e06e428ca1fde918d3"
+    }
+   ],
+   "total": 74047,
+   "byArea": {
+    "ACR": 173,
+    "ATG": 328,
+    "AYA": 1933,
+    "BKK": 5786,
+    "BKN": 156,
+    "BRM": 438,
+    "CBI": 5171,
+    "CCO": 2124,
+    "CMI": 1135,
+    "CNT": 340,
+    "CPM": 430,
+    "CPN": 519,
+    "CRI": 689,
+    "CTI": 336,
+    "KBI": 343,
+    "KKN": 960,
+    "KPT": 653,
+    "KRI": 1013,
+    "KSN": 428,
+    "LEI": 288,
+    "LPG": 540,
+    "LPN": 462,
+    "LRI": 670,
+    "MDH": 139,
+    "MKM": 253,
+    "MSN": 61,
+    "NAN": 195,
+    "NBI": 1628,
+    "NBP": 123,
+    "NKI": 241,
+    "NMA": 1925,
+    "NPM": 234,
+    "NPT": 3449,
+    "NSN": 826,
+    "NST": 929,
+    "NWT": 190,
+    "NYK": 169,
+    "PBI": 549,
+    "PCT": 358,
+    "PKN": 457,
+    "PKT": 293,
+    "PLG": 374,
+    "PLK": 457,
+    "PNA": 271,
+    "PNB": 550,
+    "PRE": 321,
+    "PRI": 1061,
+    "PTE": 3651,
+    "PTN": 179,
+    "PYO": 237,
+    "RBR": 1402,
+    "RET": 433,
+    "RNG": 245,
+    "RYG": 2935,
+    "SBR": 202,
+    "SKA": 1257,
+    "SKM": 227,
+    "SKN": 6961,
+    "SKW": 436,
+    "SNI": 1154,
+    "SNK": 367,
+    "SPB": 753,
+    "SPK": 7171,
+    "SRI": 1599,
+    "SRN": 401,
+    "SSK": 383,
+    "STI": 344,
+    "STN": 186,
+    "TAK": 494,
+    "TRG": 463,
+    "TRT": 214,
+    "UBN": 813,
+    "UDN": 805,
+    "UTI": 141,
+    "UTT": 239,
+    "YLA": 174,
+    "YST": 213
+   },
+   "unplaced": 0,
+   "byName": 0,
+   "keys": {
+    "count": 74047,
+    "unique": true,
+    "sha256": "c40c63beebf32de48564f3a4428695017287c4c8208c09870779c9dc716f2a44"
+   },
+   "statusCounts": {
+    "": 42508,
+    "จำหน่าย": 9,
+    "ดำเนินการ": 27007,
+    "หยุดดำเนินการ": 902,
+    "ได้รับใบอนุญาต": 3621
+   },
+   "statusRule": {
+    "open": [
+     "ดำเนินการ"
+    ],
+    "closed": [
+     "จำหน่าย",
+     "หยุดดำเนินการ"
+    ],
+    "notYet": [
+     "ได้รับใบอนุญาต"
+    ]
+   },
+   "changes": {
+    "coverage": {
+     "added": {
+      "TH": 0
+     },
+     "removed": {
+      "TH": 0
+     },
+     "moved": {
+      "TH": 0
+     }
+    },
+    "evidenced": {
+     "opened": {
+      "TH": 0
+     },
+     "closed": {
+      "TH": 0
+     }
+    },
+    "basis": "เทียบรหัสรายการกับรอบ 2026-12 (montri-th/factory@414eeed)"
+   }
+  },
+  {
+   "id": "fitness",
+   "name": "Fitness",
+   "definition": "v1",
+   "repository": "montri-th/fitness",
+   "commit": "57b278af9697328e0d899e3359f9d2a71858613f",
+   "version": "0.7.21",
+   "dataDates": {
+    "asOf": "2026-12-31",
+    "builtOn": "2027-01-01",
+    "checkedOn": "2026-10-26"
+   },
+   "reads": [
+    {
+     "path": "data/fitness.json",
+     "bytes": 281622,
+     "sha256": "483c75689196c4c3e778ccf32b2e38d6bb8f484fa8c203c47ce873a01481253d"
+    }
+   ],
+   "total": 800,
+   "byArea": {
+    "ATG": 1,
+    "AYA": 3,
+    "BKK": 334,
+    "BRM": 2,
+    "CBI": 57,
+    "CMI": 76,
+    "CRI": 9,
+    "CTI": 4,
+    "KBI": 15,
+    "KKN": 9,
+    "KPT": 2,
+    "KRI": 1,
+    "LEI": 2,
+    "LPG": 1,
+    "MKM": 1,
+    "MSN": 7,
+    "NAN": 2,
+    "NBI": 38,
+    "NMA": 9,
+    "NPT": 4,
+    "NSN": 1,
+    "NST": 1,
+    "PBI": 2,
+    "PKN": 8,
+    "PKT": 67,
+    "PLG": 1,
+    "PLK": 3,
+    "PNA": 3,
+    "PRE": 1,
+    "PTE": 7,
+    "PTN": 1,
+    "PYO": 2,
+    "RNG": 2,
+    "RYG": 5,
+    "SKA": 1,
+    "SKN": 3,
+    "SNI": 41,
+    "SPB": 1,
+    "SPK": 14,
+    "SRI": 2,
+    "SSK": 2,
+    "STI": 1,
+    "STN": 1,
+    "TAK": 1,
+    "TRG": 2,
+    "TRT": 4,
+    "UDN": 6,
+    "UTI": 1
+   },
+   "unplaced": 39,
+   "byName": 0,
+   "keys": {
+    "count": 800,
+    "unique": true,
+    "sha256": "e78899ac1b686a47a401fec41c96e265036e66eaed0b708fe22d0094e7372efd"
+   },
+   "statusCounts": {
+    "announced": 20,
+    "closed": 2,
+    "listed": 627,
+    "review": 151
+   },
+   "statusRule": {
+    "open": [
+     "listed"
+    ],
+    "closed": [
+     "closed"
+    ],
+    "notYet": [
+     "announced"
+    ]
+   },
+   "changes": {
+    "coverage": {
+     "added": {
+      "TH": 416,
+      "ATG": 1,
+      "AYA": 1,
+      "BKK": 117,
+      "BRM": 2,
+      "CBI": 45,
+      "CMI": 58,
+      "CRI": 8,
+      "CTI": 3,
+      "KBI": 13,
+      "KKN": 5,
+      "KPT": 2,
+      "KRI": 1,
+      "LEI": 2,
+      "LPG": 1,
+      "MKM": 1,
+      "MSN": 7,
+      "NAN": 2,
+      "NBI": 14,
+      "NMA": 4,
+      "NPT": 1,
+      "NST": 1,
+      "PBI": 1,
+      "PKN": 7,
+      "PKT": 39,
+      "PLG": 1,
+      "PLK": 3,
+      "PNA": 3,
+      "PRE": 1,
+      "PTE": 2,
+      "PTN": 1,
+      "PYO": 2,
+      "RNG": 2,
+      "RYG": 2,
+      "SKN": 1,
+      "SNI": 36,
+      "SPK": 5,
+      "SRI": 1,
+      "SSK": 2,
+      "STI": 1,
+      "STN": 1,
+      "TAK": 1,
+      "TRG": 1,
+      "TRT": 4,
+      "UDN": 4,
+      "UTI": 1
+     },
+     "removed": {
+      "TH": 0
+     },
+     "moved": {
+      "TH": 0
+     }
+    },
+    "evidenced": {
+     "opened": {
+      "TH": 0
+     },
+     "closed": {
+      "TH": 0
+     }
+    },
+    "basis": "เทียบรหัสรายการกับรอบ 2026-12 (montri-th/fitness@ad6a215)"
+   }
+  },
+  {
+   "id": "governmentoffice",
+   "name": "Government Office",
+   "definition": "v1",
+   "repository": "montri-th/governmentoffice",
+   "commit": "190f232cc8cf96ee4846630e76d8d373ae3ba235",
+   "version": "0.9.19",
+   "dataDates": {
+    "builtOn": "2026-11-06",
+    "readOn": "2026-11-06",
+    "checkedOn": "2026-11-06"
+   },
+   "reads": [
+    {
+     "path": "data/offices.json",
+     "bytes": 3389601,
+     "sha256": "b3efa5b6053411fd6766155f2a15046252770ea0afaa1f74c69c05375d6b03bf"
+    },
+    {
+     "path": "data/groups/education.json",
+     "bytes": 7793814,
+     "sha256": "a750131273c799adcfde8ce2600e787a40457dceb1635475f3ef5194cd4ec1bb"
+    },
+    {
+     "path": "data/groups/religion.json",
+     "bytes": 10541203,
+     "sha256": "30201b4620f2a49f9ad307a1fed2b8fa72f0c6a222e5c4609efcb2e2d2def1a1"
+    },
+    {
+     "path": "data/groups/community.json",
+     "bytes": 18195223,
+     "sha256": "bc7b439ed5f134057dae6b0350d8e1a7bf60747b00d3aa5fe927366bd61784fc"
+    }
+   ],
+   "total": 440005,
+   "byArea": {
+    "ACR": 3809,
+    "ATG": 2478,
+    "AYA": 6321,
+    "BKK": 521,
+    "BKN": 3492,
+    "BRM": 13707,
+    "CBI": 4869,
+    "CCO": 4253,
+    "CMI": 14037,
+    "CNT": 2671,
+    "CPM": 9965,
+    "CPN": 3702,
+    "CRI": 12124,
+    "CTI": 3914,
+    "KBI": 2803,
+    "KKN": 14207,
+    "KPT": 5488,
+    "KRI": 5173,
+    "KSN": 8397,
+    "LEI": 5056,
+    "LPG": 6578,
+    "LPN": 3673,
+    "LRI": 5645,
+    "MDH": 3288,
+    "MKM": 9430,
+    "MSN": 3288,
+    "NAN": 5481,
+    "NBI": 2537,
+    "NBP": 4207,
+    "NKI": 4071,
+    "NMA": 20003,
+    "NPM": 6950,
+    "NPT": 3889,
+    "NSN": 7772,
+    "NST": 8494,
+    "NWT": 6198,
+    "NYK": 1949,
+    "PBI": 3451,
+    "PCT": 4771,
+    "PKN": 3142,
+    "PKT": 898,
+    "PLG": 3915,
+    "PLK": 5624,
+    "PNA": 2110,
+    "PNB": 8054,
+    "PRE": 4244,
+    "PRI": 3659,
+    "PTE": 2922,
+    "PTN": 6443,
+    "PYO": 4576,
+    "RBR": 4835,
+    "RET": 13122,
+    "RNG": 1266,
+    "RYG": 3160,
+    "SBR": 1915,
+    "SKA": 7939,
+    "SKM": 1503,
+    "SKN": 1745,
+    "SKW": 4085,
+    "SNI": 6661,
+    "SNK": 9672,
+    "SPB": 5213,
+    "SPK": 1967,
+    "SRI": 4584,
+    "SRN": 12156,
+    "SSK": 13530,
+    "STI": 4764,
+    "STN": 2598,
+    "TAK": 4308,
+    "TRG": 4307,
+    "TRT": 1579,
+    "UBN": 16575,
+    "UDN": 11954,
+    "UTI": 3581,
+    "UTT": 3537,
+    "YLA": 3830,
+    "YST": 5370
+   },
+   "unplaced": 0,
+   "byName": 0,
+   "keys": {
+    "count": 440005,
+    "unique": true,
+    "sha256": "046c0050c517503cdc8abd90cbd151f8e0731ced4b629930a16b7b32f4e7b9f5"
+   },
+   "statusRule": null,
+   "changes": {
+    "coverage": {
+     "added": {
+      "TH": 0
+     },
+     "removed": {
+      "TH": 0
+     },
+     "moved": {
+      "TH": 0
+     }
+    },
+    "evidenced": null,
+    "basis": "เทียบรหัสรายการกับรอบ 2026-12 (montri-th/governmentoffice@0568d9e) · ข้อมูลไม่มีช่องสถานะที่บอกเปิดหรือปิด จึงไม่นับชนิดที่มีหลักฐาน"
+   }
+  },
+  {
+   "id": "grocery",
+   "name": "Grocery",
+   "definition": "v1",
+   "repository": "montri-th/grocery",
+   "commit": "31202c840cd0eda4f22fc5e5ac303610efe56c80",
+   "version": "0.5.23",
+   "dataDates": {
+    "asOf": "2026-10-22"
+   },
+   "reads": [
+    {
+     "path": "data/grocery.json",
+     "bytes": 3548361,
+     "sha256": "b8c562d97141b5798ac467bc23ef0cbbe2d28c8575e005dcb41c64c32287d3cc"
+    },
+    {
+     "path": "data/areas.json",
+     "bytes": 799887,
+     "sha256": "2eadce757b4352267b0e48788c10bd750efbb48cf952af8ae3c0dc76c35c89b5"
+    }
+   ],
+   "total": 27607,
+   "byArea": {
+    "ACR": 80,
+    "ATG": 76,
+    "AYA": 445,
+    "BKK": 5310,
+    "BKN": 124,
+    "BRM": 385,
+    "CBI": 1761,
+    "CCO": 322,
+    "CMI": 731,
+    "CNT": 83,
+    "CPM": 267,
+    "CPN": 156,
+    "CRI": 379,
+    "CTI": 230,
+    "KBI": 168,
+    "KKN": 619,
+    "KPT": 157,
+    "KRI": 320,
+    "KSN": 236,
+    "LEI": 172,
+    "LPG": 190,
+    "LPN": 134,
+    "LRI": 252,
+    "MDH": 104,
+    "MKM": 256,
+    "MSN": 39,
+    "NAN": 79,
+    "NBI": 1077,
+    "NBP": 113,
+    "NKI": 148,
+    "NMA": 879,
+    "NPM": 181,
+    "NPT": 554,
+    "NSN": 272,
+    "NST": 291,
+    "NWT": 82,
+    "NYK": 96,
+    "PBI": 240,
+    "PCT": 142,
+    "PKN": 281,
+    "PKT": 489,
+    "PLG": 74,
+    "PLK": 289,
+    "PNA": 82,
+    "PNB": 267,
+    "PRE": 96,
+    "PRI": 227,
+    "PTE": 987,
+    "PTN": 85,
+    "PYO": 118,
+    "RBR": 301,
+    "RET": 294,
+    "RNG": 52,
+    "RYG": 612,
+    "SBR": 57,
+    "SKA": 391,
+    "SKM": 84,
+    "SKN": 475,
+    "SKW": 161,
+    "SNI": 514,
+    "SNK": 286,
+    "SPB": 268,
+    "SPK": 1157,
+    "SRI": 333,
+    "SRN": 308,
+    "SSK": 309,
+    "STI": 137,
+    "STN": 45,
+    "TAK": 133,
+    "TRG": 106,
+    "TRT": 90,
+    "UBN": 489,
+    "UDN": 474,
+    "UTI": 67,
+    "UTT": 118,
+    "YLA": 89,
+    "YST": 112
+   },
+   "unplaced": 0,
+   "byName": 0,
+   "keys": {
+    "count": 27607,
+    "unique": true,
+    "sha256": "1ff93850b23defa65d3d5834b9829a87d2c0d263e6dfb69c9d92cdb7ef96ebe4"
+   },
+   "statusRule": null,
+   "changes": {
+    "coverage": {
+     "added": {
+      "TH": 0
+     },
+     "removed": {
+      "TH": 0
+     },
+     "moved": {
+      "TH": 0
+     }
+    },
+    "evidenced": null,
+    "basis": "เทียบรหัสรายการกับรอบ 2026-12 (montri-th/grocery@c56f42d) · ข้อมูลไม่มีช่องสถานะที่บอกเปิดหรือปิด จึงไม่นับชนิดที่มีหลักฐาน"
+   }
+  },
+  {
+   "id": "hospital",
+   "name": "Hospital",
+   "definition": "v1",
+   "repository": "montri-th/hospital",
+   "commit": "f0bace0477c222eaf33bbb6d0cf75cd2dcfce5c3",
+   "version": "0.8.17",
+   "dataDates": {
+    "builtOn": "2026-11-05",
+    "readOn": "2026-11-05",
+    "checkedOn": "2026-11-01"
+   },
+   "reads": [
+    {
+     "path": "data/hospitals.json",
+     "bytes": 8168602,
+     "sha256": "3794e843ec020cb359143f5da16f3f752e196987930764d642ce67537b71ecb9"
+    }
+   ],
+   "total": 41828,
+   "byArea": {
+    "ACR": 234,
+    "ATG": 211,
+    "AYA": 579,
+    "BKK": 3439,
+    "BKN": 206,
+    "BRM": 900,
+    "CBI": 929,
+    "CCO": 417,
+    "CMI": 1070,
+    "CNT": 218,
+    "CPM": 768,
+    "CPN": 283,
+    "CRI": 719,
+    "CTI": 363,
+    "KBI": 359,
+    "KKN": 870,
+    "KPT": 378,
+    "KRI": 448,
+    "KSN": 607,
+    "LEI": 490,
+    "LPG": 595,
+    "LPN": 425,
+    "LRI": 559,
+    "MDH": 220,
+    "MKM": 667,
+    "MSN": 147,
+    "NAN": 328,
+    "NBI": 1017,
+    "NBP": 268,
+    "NKI": 330,
+    "NMA": 1415,
+    "NPM": 406,
+    "NPT": 677,
+    "NSN": 583,
+    "NST": 775,
+    "NWT": 312,
+    "NYK": 154,
+    "PBI": 378,
+    "PCT": 415,
+    "PKN": 293,
+    "PKT": 349,
+    "PLG": 327,
+    "PLK": 690,
+    "PNA": 140,
+    "PNB": 831,
+    "PRE": 399,
+    "PRI": 335,
+    "PTE": 773,
+    "PTN": 375,
+    "PYO": 295,
+    "RBR": 482,
+    "RET": 1083,
+    "RNG": 115,
+    "RYG": 700,
+    "SBR": 169,
+    "SKA": 924,
+    "SKM": 136,
+    "SKN": 303,
+    "SKW": 256,
+    "SNI": 888,
+    "SNK": 708,
+    "SPB": 496,
+    "SPK": 793,
+    "SRI": 456,
+    "SRN": 607,
+    "SSK": 819,
+    "STI": 450,
+    "STN": 172,
+    "TAK": 421,
+    "TRG": 462,
+    "TRT": 162,
+    "UBN": 1077,
+    "UDN": 950,
+    "UTI": 205,
+    "UTT": 351,
+    "YLA": 310,
+    "YST": 367
+   },
+   "unplaced": 0,
+   "byName": 0,
+   "keys": {
+    "count": 41828,
+    "unique": true,
+    "sha256": "229ef13c40e3ba67487f2dd4a534ac5cefe85b88e0a050384d329cca0886b115"
+   },
+   "statusRule": null,
+   "changes": {
+    "coverage": {
+     "added": {
+      "TH": 0
+     },
+     "removed": {
+      "TH": 0
+     },
+     "moved": {
+      "TH": 0
+     }
+    },
+    "evidenced": null,
+    "basis": "เทียบรหัสรายการกับรอบ 2026-12 (montri-th/hospital@180504e) · ข้อมูลไม่มีช่องสถานะที่บอกเปิดหรือปิด จึงไม่นับชนิดที่มีหลักฐาน"
+   }
+  },
+  {
+   "id": "hotel",
+   "name": "Hotel",
+   "definition": "v1",
+   "repository": "montri-th/hotel",
+   "commit": "8e721abd4b6e3582add057dee2f9b5ba5026ce48",
+   "version": "0.8.22",
+   "dataDates": {
+    "builtOn": "2026-11-08",
+    "checkedOn": "2026-11-08"
+   },
+   "reads": [
+    {
+     "path": "data/hotels.json",
+     "bytes": 6143803,
+     "sha256": "06b014bc64b17351c2a912bf6821459dc6b60c7255fada416b18c97857797a65"
+    }
+   ],
+   "total": 30701,
+   "byArea": {
+    "ACR": 86,
+    "ATG": 69,
+    "AYA": 259,
+    "BKK": 1579,
+    "BKN": 149,
+    "BRM": 308,
+    "CBI": 1459,
+    "CCO": 189,
+    "CMI": 1349,
+    "CNT": 81,
+    "CPM": 213,
+    "CPN": 491,
+    "CRI": 928,
+    "CTI": 381,
+    "KBI": 932,
+    "KKN": 522,
+    "KPT": 179,
+    "KRI": 829,
+    "KSN": 180,
+    "LEI": 654,
+    "LPG": 203,
+    "LPN": 125,
+    "LRI": 162,
+    "MDH": 196,
+    "MKM": 217,
+    "MSN": 560,
+    "NAN": 644,
+    "NBI": 113,
+    "NBP": 71,
+    "NKI": 327,
+    "NMA": 847,
+    "NPM": 307,
+    "NPT": 146,
+    "NSN": 239,
+    "NST": 613,
+    "NWT": 103,
+    "NYK": 316,
+    "PBI": 461,
+    "PCT": 111,
+    "PKN": 761,
+    "PKT": 2222,
+    "PLG": 236,
+    "PLK": 280,
+    "PNA": 403,
+    "PNB": 688,
+    "PRE": 190,
+    "PRI": 194,
+    "PTE": 127,
+    "PTN": 43,
+    "PYO": 175,
+    "RBR": 435,
+    "RET": 223,
+    "RNG": 301,
+    "RYG": 539,
+    "SBR": 75,
+    "SKA": 610,
+    "SKM": 286,
+    "SKN": 80,
+    "SKW": 176,
+    "SNI": 1778,
+    "SNK": 365,
+    "SPB": 196,
+    "SPK": 208,
+    "SRI": 212,
+    "SRN": 223,
+    "SSK": 146,
+    "STI": 226,
+    "STN": 260,
+    "TAK": 339,
+    "TRG": 358,
+    "TRT": 527,
+    "UBN": 277,
+    "UDN": 410,
+    "UTI": 134,
+    "UTT": 212,
+    "YLA": 86,
+    "YST": 102
+   },
+   "unplaced": 0,
+   "byName": 0,
+   "keys": {
+    "count": 30701,
+    "unique": true,
+    "sha256": "a6c477ba81207715fed6cd02dcc47637b568a47bbcc7c879972e04cd3c9362ab"
+   },
+   "statusRule": null,
+   "changes": {
+    "coverage": {
+     "added": {
+      "TH": 0
+     },
+     "removed": {
+      "TH": 28,
+      "BKK": 4,
+      "CMI": 1,
+      "LEI": 1,
+      "PKN": 1,
+      "PKT": 1,
+      "PLK": 1,
+      "PNB": 1,
+      "SKA": 16,
+      "SNI": 1,
+      "TRT": 1
+     },
+     "moved": {
+      "TH": 0
+     }
+    },
+    "evidenced": null,
+    "basis": "เทียบรหัสรายการกับรอบ 2026-12 (montri-th/hotel@4b0e8e5) · ข้อมูลไม่มีช่องสถานะที่บอกเปิดหรือปิด จึงไม่นับชนิดที่มีหลักฐาน"
+   }
+  },
+  {
+   "id": "housingestate",
+   "name": "Housing Estate",
+   "definition": "v1",
+   "repository": "montri-th/housingestate",
+   "commit": "0519a37be4bd2c59a46502d69ad8ab547db89563",
+   "version": "0.4.19",
+   "dataDates": {
+    "readOn": "2026-11-18",
+    "checkedOn": "2026-11-18"
+   },
+   "reads": [
+    {
+     "path": "data/estates.json",
+     "bytes": 463789,
+     "sha256": "81871bd7b28c8a2a926a4fcd2d7f63f6aa4702b221b78971c3f4ffe808d65b52"
+    }
+   ],
+   "total": 19753,
+   "byArea": {
+    "ACR": 10,
+    "ATG": 15,
+    "AYA": 372,
+    "BKK": 3767,
+    "BKN": 4,
+    "BRM": 117,
+    "CBI": 2849,
+    "CCO": 349,
+    "CMI": 873,
+    "CNT": 13,
+    "CPM": 47,
+    "CPN": 37,
+    "CRI": 223,
+    "CTI": 157,
+    "KBI": 27,
+    "KKN": 325,
+    "KPT": 35,
+    "KRI": 136,
+    "KSN": 8,
+    "LEI": 5,
+    "LPG": 37,
+    "LPN": 60,
+    "LRI": 67,
+    "MDH": 7,
+    "MKM": 86,
+    "MSN": 5,
+    "NAN": 37,
+    "NBI": 1153,
+    "NBP": 1,
+    "NKI": 12,
+    "NMA": 672,
+    "NPM": 23,
+    "NPT": 492,
+    "NSN": 115,
+    "NST": 191,
+    "NWT": 3,
+    "NYK": 40,
+    "PBI": 88,
+    "PCT": 34,
+    "PKN": 124,
+    "PKT": 463,
+    "PLG": 21,
+    "PLK": 284,
+    "PNA": 14,
+    "PNB": 44,
+    "PRE": 8,
+    "PRI": 175,
+    "PTE": 1294,
+    "PTN": 15,
+    "PYO": 9,
+    "RBR": 194,
+    "RET": 36,
+    "RNG": 15,
+    "RYG": 1190,
+    "SBR": 4,
+    "SKA": 309,
+    "SKM": 16,
+    "SKN": 631,
+    "SKW": 24,
+    "SNI": 98,
+    "SNK": 38,
+    "SPB": 115,
+    "SPK": 1278,
+    "SRI": 285,
+    "SRN": 98,
+    "SSK": 25,
+    "STI": 6,
+    "STN": 3,
+    "TAK": 19,
+    "TRG": 59,
+    "TRT": 17,
+    "UBN": 129,
+    "UDN": 124,
+    "UTI": 18,
+    "UTT": 34,
+    "YLA": 38,
+    "YST": 7
+   },
+   "unplaced": 0,
+   "byName": 0,
+   "statusRule": null,
+   "changes": {
+    "coverage": null,
+    "evidenced": null,
+    "basis": "ข้อมูลเป็นยอดรวมรายจังหวัด ไม่มีรหัสรายการ จึงแยกชนิดการเปลี่ยนไม่ได้"
+   }
+  },
+  {
+   "id": "industrialestate",
+   "name": "Industrial Estate",
+   "definition": "v1",
+   "repository": "montri-th/factory",
+   "commit": "61d595e81ab3db75bc103be3250e8a4d62b3e300",
+   "version": "1.5.16",
+   "dataDates": {
+    "builtOn": "2026-11-17"
+   },
+   "reads": [
+    {
+     "path": "industrialestate/data/estates.json",
+     "bytes": 144405,
+     "sha256": "685e7fbb25280541149507fa5f12258e15138b8c81a4d50023de568cb7ef6dde"
+    }
+   ],
+   "total": 106,
+   "byArea": {
+    "ATG": 1,
+    "AYA": 4,
+    "BKK": 3,
+    "CBI": 31,
+    "CCO": 8,
+    "LPN": 4,
+    "NMA": 2,
+    "NSN": 1,
+    "PCT": 1,
+    "PRI": 7,
+    "PTE": 2,
+    "RBR": 1,
+    "RYG": 23,
+    "SKA": 2,
+    "SKN": 3,
+    "SKW": 1,
+    "SPK": 6,
+    "SRI": 3,
+    "TAK": 1,
+    "UBN": 1,
+    "UDN": 1
+   },
+   "unplaced": 0,
+   "byName": 0,
+   "keys": {
+    "count": 106,
+    "unique": true,
+    "sha256": "b303c0fd648b167e28ef899fd45fc9c2e8fc6954ad48953d18a2515b81942a76"
+   },
+   "statusRule": null,
+   "changes": {
+    "coverage": {
+     "added": {
+      "TH": 0
+     },
+     "removed": {
+      "TH": 0
+     },
+     "moved": {
+      "TH": 0
+     }
+    },
+    "evidenced": null,
+    "basis": "เทียบรหัสรายการกับรอบ 2026-12 (montri-th/factory@414eeed) · ข้อมูลไม่มีช่องสถานะที่บอกเปิดหรือปิด จึงไม่นับชนิดที่มีหลักฐาน"
+   }
+  },
+  {
+   "id": "luxurybrands",
+   "name": "Luxury Brands",
+   "definition": "v1",
+   "repository": "montri-th/luxurybrands",
+   "commit": "e2d3b7578372d37ec78744b7472ed8a2d5f33310",
+   "version": "0.9.12",
+   "dataDates": {
+    "asOf": "2026-12-19",
+    "readOn": "2026-12-24"
+   },
+   "reads": [
+    {
+     "path": "data/luxury.json",
+     "bytes": 951890,
+     "sha256": "07d8f4c288b0bd4d18322d34406d7e11bf1e12ae9329362ec88d166aab400efa"
+    },
+    {
+     "path": "data/provinces.geojson",
+     "bytes": 323848,
+     "sha256": "74c755e84fed638ad4f9479e1d5d5e10c3a369c20747415acd2aae6ca9931fea"
+    }
+   ],
+   "total": 1063,
+   "byArea": {
+    "AYA": 2,
+    "BKK": 772,
+    "BRM": 1,
+    "CBI": 23,
+    "CCO": 1,
+    "CMI": 32,
+    "CRI": 2,
+    "CTI": 2,
+    "KKN": 8,
+    "KRI": 1,
+    "LPG": 1,
+    "LRI": 1,
+    "MDH": 1,
+    "NBI": 25,
+    "NKI": 1,
+    "NMA": 7,
+    "NPT": 4,
+    "NSN": 2,
+    "NST": 2,
+    "PBI": 2,
+    "PKN": 1,
+    "PKT": 46,
+    "PLK": 4,
+    "PRI": 1,
+    "PTE": 11,
+    "RBR": 4,
+    "RET": 1,
+    "RYG": 2,
+    "SKA": 8,
+    "SNI": 5,
+    "SNK": 1,
+    "SPB": 2,
+    "SPK": 74,
+    "SRI": 1,
+    "SRN": 1,
+    "TAK": 1,
+    "TRG": 2,
+    "UBN": 2,
+    "UDN": 6
+   },
+   "unplaced": 0,
+   "byName": 1063,
+   "keys": {
+    "count": 1063,
+    "unique": true,
+    "sha256": "7d19c33a1a3d862dcbf83cadc9362aa0863a0eda4cde01c1eb4d17e197798554"
+   },
+   "statusCounts": {
+    "closure_conflict_review": 4,
+    "not_revalidated": 1,
+    "permanently closed": 21,
+    "provider_listed_not_field_verified": 193,
+    "source_listed": 842,
+    "temporarily closed": 2
+   },
+   "statusRule": {
+    "open": [
+     "not_revalidated",
+     "provider_listed_not_field_verified",
+     "source_listed"
+    ],
+    "closed": [
+     "permanently closed"
+    ],
+    "notYet": []
+   },
+   "changes": {
+    "coverage": {
+     "added": {
+      "TH": 498,
+      "AYA": 2,
+      "BKK": 284,
+      "BRM": 1,
+      "CBI": 22,
+      "CCO": 1,
+      "CMI": 25,
+      "CRI": 2,
+      "CTI": 2,
+      "KKN": 8,
+      "KRI": 1,
+      "LPG": 1,
+      "LRI": 1,
+      "MDH": 1,
+      "NBI": 20,
+      "NKI": 1,
+      "NMA": 6,
+      "NPT": 4,
+      "NSN": 2,
+      "NST": 2,
+      "PBI": 2,
+      "PKN": 1,
+      "PKT": 25,
+      "PLK": 4,
+      "PRI": 1,
+      "PTE": 10,
+      "RBR": 4,
+      "RET": 1,
+      "RYG": 2,
+      "SKA": 8,
+      "SNI": 5,
+      "SNK": 1,
+      "SPB": 2,
+      "SPK": 34,
+      "SRI": 1,
+      "SRN": 1,
+      "TAK": 1,
+      "TRG": 2,
+      "UBN": 2,
+      "UDN": 5
+     },
+     "removed": {
+      "TH": 0
+     },
+     "moved": {
+      "TH": 0
+     }
+    },
+    "evidenced": {
+     "opened": {
+      "TH": 0
+     },
+     "closed": {
+      "TH": 0
+     }
+    },
+    "basis": "เทียบรหัสรายการกับรอบ 2026-12 (montri-th/luxurybrands@c8d23e2)"
+   }
+  },
+  {
+   "id": "office",
+   "name": "Office",
+   "definition": "v1",
+   "repository": "montri-th/office",
+   "commit": "a8ba5635bf973c0ae78fe2d9f6e5a112aaaa2532",
+   "version": "0.7.20",
+   "dataDates": {
+    "builtOn": "2026-12-13",
+    "readOn": "2026-12-13",
+    "checkedOn": "2026-11-20"
+   },
+   "reads": [
+    {
+     "path": "data/offices.json",
+     "bytes": 267010,
+     "sha256": "cd625d99ce37b15a6ab71d469914397f794490f43785a116b28746ecb7805fa0"
+    }
+   ],
+   "total": 608,
+   "byArea": {
+    "ACR": 1,
+    "ATG": 1,
+    "AYA": 3,
+    "BKK": 429,
+    "BKN": 1,
+    "BRM": 1,
+    "CBI": 13,
+    "CCO": 1,
+    "CMI": 16,
+    "CNT": 1,
+    "CPM": 1,
+    "CPN": 1,
+    "CRI": 2,
+    "CTI": 1,
+    "KBI": 2,
+    "KKN": 7,
+    "KPT": 1,
+    "KRI": 1,
+    "KSN": 1,
+    "LEI": 1,
+    "LPG": 1,
+    "LPN": 1,
+    "LRI": 1,
+    "MDH": 1,
+    "MKM": 1,
+    "MSN": 1,
+    "NAN": 1,
+    "NBI": 8,
+    "NBP": 1,
+    "NKI": 1,
+    "NMA": 6,
+    "NPM": 1,
+    "NPT": 2,
+    "NSN": 2,
+    "NST": 2,
+    "NWT": 1,
+    "NYK": 1,
+    "PBI": 1,
+    "PCT": 1,
+    "PKN": 1,
+    "PKT": 13,
+    "PLG": 1,
+    "PLK": 5,
+    "PNA": 1,
+    "PNB": 1,
+    "PRE": 1,
+    "PRI": 2,
+    "PTE": 2,
+    "PTN": 1,
+    "PYO": 1,
+    "RBR": 1,
+    "RET": 1,
+    "RNG": 1,
+    "RYG": 3,
+    "SBR": 1,
+    "SKA": 8,
+    "SKM": 1,
+    "SKN": 2,
+    "SKW": 1,
+    "SNI": 6,
+    "SNK": 1,
+    "SPB": 1,
+    "SPK": 12,
+    "SRI": 1,
+    "SRN": 1,
+    "SSK": 1,
+    "STI": 1,
+    "STN": 1,
+    "TAK": 1,
+    "TRG": 2,
+    "TRT": 3,
+    "UBN": 1,
+    "UDN": 4,
+    "UTI": 1,
+    "UTT": 2,
+    "YLA": 1,
+    "YST": 1
+   },
+   "unplaced": 0,
+   "byName": 0,
+   "keys": {
+    "count": 608,
+    "unique": true,
+    "sha256": "2dd3f4c31e0d5c0eb7ff1a1189e0b2df3785eeac5ec23bb3be21e96dfce1babc"
+   },
+   "statusRule": null,
+   "changes": {
+    "coverage": {
+     "added": {
+      "TH": 0
+     },
+     "removed": {
+      "TH": 0
+     },
+     "moved": {
+      "TH": 0
+     }
+    },
+    "evidenced": null,
+    "basis": "เทียบรหัสรายการกับรอบ 2026-12 (montri-th/office@a16f59f) · ข้อมูลไม่มีช่องสถานะที่บอกเปิดหรือปิด จึงไม่นับชนิดที่มีหลักฐาน"
+   }
+  },
+  {
+   "id": "opticalshops",
+   "name": "Optical Shops",
+   "definition": "v1",
+   "repository": "montri-th/opticalshops",
+   "commit": "c8eb52d35633911ba2144e189de4e2225779460b",
+   "version": "0.3.2",
+   "dataDates": {
+    "asOf": "2026-10-25",
+    "readOn": "2026-12-19"
+   },
+   "reads": [
+    {
+     "path": "data/optical.json",
+     "bytes": 4488545,
+     "sha256": "444654d6403ab067cb74fd7806560eb2a705f292d24e3f74304cd83afbe5ec90"
+    }
+   ],
+   "total": 4356,
+   "byArea": {
+    "ACR": 10,
+    "ATG": 17,
+    "AYA": 62,
+    "BKK": 1019,
+    "BKN": 15,
+    "BRM": 48,
+    "CBI": 197,
+    "CCO": 34,
+    "CMI": 125,
+    "CNT": 15,
+    "CPM": 31,
+    "CPN": 30,
+    "CRI": 61,
+    "CTI": 39,
+    "KBI": 32,
+    "KKN": 96,
+    "KPT": 22,
+    "KRI": 33,
+    "KSN": 33,
+    "LEI": 22,
+    "LPG": 41,
+    "LPN": 22,
+    "LRI": 38,
+    "MDH": 18,
+    "MKM": 38,
+    "MSN": 9,
+    "NAN": 19,
+    "NBI": 192,
+    "NBP": 18,
+    "NKI": 26,
+    "NMA": 121,
+    "NPM": 17,
+    "NPT": 73,
+    "NSN": 57,
+    "NST": 62,
+    "NWT": 25,
+    "NYK": 14,
+    "PBI": 34,
+    "PCT": 22,
+    "PKN": 39,
+    "PKT": 84,
+    "PLG": 21,
+    "PLK": 45,
+    "PNA": 19,
+    "PNB": 39,
+    "PRE": 19,
+    "PRI": 32,
+    "PTE": 141,
+    "PTN": 24,
+    "PYO": 22,
+    "RBR": 38,
+    "RET": 39,
+    "RNG": 7,
+    "RYG": 71,
+    "SBR": 14,
+    "SKA": 72,
+    "SKM": 20,
+    "SKN": 40,
+    "SKW": 31,
+    "SNI": 95,
+    "SNK": 31,
+    "SPB": 46,
+    "SPK": 145,
+    "SRI": 45,
+    "SRN": 38,
+    "SSK": 38,
+    "STI": 27,
+    "STN": 16,
+    "TAK": 18,
+    "TRG": 25,
+    "TRT": 20,
+    "UBN": 59,
+    "UDN": 64,
+    "UTI": 18,
+    "UTT": 23,
+    "YLA": 29,
+    "YST": 15
+   },
+   "unplaced": 0,
+   "byName": 4356,
+   "keys": {
+    "count": 4356,
+    "unique": true,
+    "sha256": "aff26a6358d2d7f20718171a1f311c23f7d66fdb379a25dcab41192940e57f69"
+   },
+   "statusCounts": {
+    "historical_current_status_unresolved": 1,
+    "source_listed_not_field_verified": 4354,
+    "source_listed_temporary_format_dates_unconfirmed": 1
+   },
+   "statusRule": null,
+   "changes": {
+    "coverage": {
+     "added": {
+      "TH": 1143,
+      "ACR": 2,
+      "ATG": 7,
+      "AYA": 9,
+      "BKK": 331,
+      "BKN": 4,
+      "BRM": 14,
+      "CBI": 34,
+      "CCO": 9,
+      "CMI": 21,
+      "CNT": 5,
+      "CPM": 9,
+      "CPN": 8,
+      "CRI": 14,
+      "CTI": 14,
+      "KBI": 8,
+      "KKN": 17,
+      "KPT": 8,
+      "KRI": 9,
+      "KSN": 8,
+      "LEI": 4,
+      "LPG": 10,
+      "LPN": 3,
+      "LRI": 10,
+      "MDH": 7,
+      "MKM": 6,
+      "MSN": 2,
+      "NAN": 6,
+      "NBI": 50,
+      "NBP": 5,
+      "NKI": 8,
+      "NMA": 30,
+      "NPM": 6,
+      "NPT": 13,
+      "NSN": 15,
+      "NST": 9,
+      "NWT": 7,
+      "NYK": 4,
+      "PBI": 10,
+      "PCT": 3,
+      "PKN": 10,
+      "PKT": 9,
+      "PLG": 9,
+      "PLK": 15,
+      "PNA": 6,
+      "PNB": 10,
+      "PRE": 11,
+      "PRI": 10,
+      "PTE": 31,
+      "PTN": 6,
+      "PYO": 7,
+      "RBR": 13,
+      "RET": 5,
+      "RNG": 2,
+      "RYG": 15,
+      "SBR": 7,
+      "SKA": 16,
+      "SKM": 10,
+      "SKN": 9,
+      "SKW": 9,
+      "SNI": 19,
+      "SNK": 7,
+      "SPB": 12,
+      "SPK": 31,
+      "SRI": 7,
+      "SRN": 13,
+      "SSK": 11,
+      "STI": 11,
+      "STN": 10,
+      "TAK": 5,
+      "TRG": 8,
+      "TRT": 9,
+      "UBN": 9,
+      "UDN": 17,
+      "UTI": 4,
+      "UTT": 9,
+      "YLA": 11,
+      "YST": 1
+     },
+     "removed": {
+      "TH": 0
+     },
+     "moved": {
+      "TH": 58,
+      "AYA": 1,
+      "BKK": 15,
+      "CBI": 1,
+      "CMI": 2,
+      "KKN": 1,
+      "LPG": 1,
+      "LPN": 1,
+      "LRI": 1,
+      "MDH": 1,
+      "NBI": 6,
+      "NMA": 3,
+      "NPT": 2,
+      "NST": 1,
+      "PBI": 2,
+      "PLG": 1,
+      "PTE": 1,
+      "PTN": 2,
+      "RET": 1,
+      "RYG": 1,
+      "SBR": 1,
+      "SKA": 1,
+      "SNI": 7,
+      "SNK": 1,
+      "SPK": 2,
+      "SSK": 1,
+      "TAK": 1
+     }
+    },
+    "evidenced": null,
+    "basis": "เทียบรหัสรายการกับรอบ 2026-12 (montri-th/opticalshops@4aa555b) · ข้อมูลไม่มีช่องสถานะที่บอกเปิดหรือปิด จึงไม่นับชนิดที่มีหลักฐาน"
+   }
+  },
+  {
+   "id": "pharmacy",
+   "name": "Pharmacy",
+   "definition": "v1",
+   "repository": "montri-th/pharmacy",
+   "commit": "13d6f59e84cbb91ae7e2a01e81adc4ab71f59a97",
+   "version": "0.5.33",
+   "dataDates": {
+    "asOf": "2026-10-22",
+    "builtOn": "2026-10-23",
+    "checkedOn": "2026-10-22"
+   },
+   "reads": [
+    {
+     "path": "data/pharmacies.json",
+     "bytes": 3257165,
+     "sha256": "42996d4aba4d3cb3e8914d3c920bcf626ae1f2222d3294e05433dd249bead007"
+    }
+   ],
+   "total": 23246,
+   "byArea": {
+    "ACR": 54,
+    "ATG": 54,
+    "AYA": 309,
+    "BKK": 5595,
+    "BKN": 67,
+    "BRM": 208,
+    "CBI": 1392,
+    "CCO": 219,
+    "CMI": 852,
+    "CNT": 72,
+    "CPM": 138,
+    "CPN": 152,
+    "CRI": 295,
+    "CTI": 211,
+    "KBI": 195,
+    "KKN": 484,
+    "KPT": 99,
+    "KRI": 169,
+    "KSN": 145,
+    "LEI": 92,
+    "LPG": 136,
+    "LPN": 145,
+    "LRI": 153,
+    "MDH": 71,
+    "MKM": 196,
+    "MSN": 27,
+    "NAN": 112,
+    "NBI": 806,
+    "NBP": 52,
+    "NKI": 116,
+    "NMA": 535,
+    "NPM": 118,
+    "NPT": 466,
+    "NSN": 210,
+    "NST": 433,
+    "NWT": 98,
+    "NYK": 57,
+    "PBI": 129,
+    "PCT": 72,
+    "PKN": 216,
+    "PKT": 761,
+    "PLG": 108,
+    "PLK": 212,
+    "PNA": 88,
+    "PNB": 147,
+    "PRE": 99,
+    "PRI": 143,
+    "PTE": 764,
+    "PTN": 91,
+    "PYO": 128,
+    "RBR": 268,
+    "RET": 197,
+    "RNG": 53,
+    "RYG": 451,
+    "SBR": 49,
+    "SKA": 496,
+    "SKM": 49,
+    "SKN": 289,
+    "SKW": 105,
+    "SNI": 552,
+    "SNK": 157,
+    "SPB": 185,
+    "SPK": 760,
+    "SRI": 201,
+    "SRN": 134,
+    "SSK": 153,
+    "STI": 95,
+    "STN": 74,
+    "TAK": 138,
+    "TRG": 184,
+    "TRT": 84,
+    "UBN": 316,
+    "UDN": 356,
+    "UTI": 39,
+    "UTT": 87,
+    "YLA": 94,
+    "YST": 78
+   },
+   "unplaced": 111,
+   "byName": 0,
+   "keys": {
+    "count": 23246,
+    "unique": true,
+    "sha256": "f17acc072972043d9c45fa8d61d51acf9762184d943151c88fd97cd3e19a67be"
+   },
+   "statusCounts": {
+    "not_field_verified": 23238,
+    "source_future_opening_review": 1,
+    "source_temporary_closed": 7
+   },
+   "statusRule": {
+    "open": [
+     "not_field_verified"
+    ],
+    "closed": [],
+    "notYet": [
+     "source_future_opening_review"
+    ]
+   },
+   "changes": {
+    "coverage": {
+     "added": {
+      "TH": 0
+     },
+     "removed": {
+      "TH": 0
+     },
+     "moved": {
+      "TH": 0
+     }
+    },
+    "evidenced": {
+     "opened": {
+      "TH": 0
+     },
+     "closed": {
+      "TH": 0
+     }
+    },
+    "basis": "เทียบรหัสรายการกับรอบ 2026-12 (montri-th/pharmacy@9b6b443)"
+   }
+  },
+  {
+   "id": "restaurant",
+   "name": "Restaurants",
+   "definition": "v1",
+   "repository": "montri-th/restaurant",
+   "commit": "2de2da38e971a0c05439391005e6a498adb2dceb",
+   "version": "0.13.39",
+   "dataDates": {
+    "asOf": "2026-10-22",
+    "checkedOn": "2026-10-22",
+    "retrievedOn": "2026-10-22"
+   },
+   "reads": [
+    {
+     "path": "data/restaurants.json",
+     "bytes": 8541293,
+     "sha256": "2833b5942761a4f7f50418dcd766c21827a6ba236eb5aac1ace779121027e328"
+    }
+   ],
+   "total": 70214,
+   "byArea": {
+    "BKK": 44086,
+    "CCO": 189,
+    "NBI": 11532,
+    "NPT": 20,
+    "PTE": 1999,
+    "SKN": 883,
+    "SPK": 11505
+   },
+   "unplaced": 0,
+   "byName": 0,
+   "keys": {
+    "count": 70214,
+    "unique": true,
+    "sha256": "76e0eb30aab2a4c48f9eaf737828a844ff3743684ff2dc0863d57155ad07896c"
+   },
+   "statusRule": null,
+   "changes": {
+    "coverage": {
+     "added": {
+      "TH": 0
+     },
+     "removed": {
+      "TH": 0
+     },
+     "moved": {
+      "TH": 0
+     }
+    },
+    "evidenced": null,
+    "basis": "เทียบรหัสรายการกับรอบ 2026-12 (montri-th/restaurant@a9e90fc) · ข้อมูลไม่มีช่องสถานะที่บอกเปิดหรือปิด จึงไม่นับชนิดที่มีหลักฐาน"
+   }
+  },
+  {
+   "id": "road",
+   "name": "Road",
+   "definition": "v1",
+   "repository": "montri-th/road",
+   "commit": "bfb1c03480717b505afc335bbbd5242ed38ae0e1",
+   "version": "0.9.16",
+   "dataDates": {
+    "asOf": "2026-12-04",
+    "built": "2026-12-05"
+   },
+   "reads": [
+    {
+     "path": "data/road.json",
+     "bytes": 5419985,
+     "sha256": "f4b0804eded6e93e7c0659eb57da24cf59b6bfa7ff65f2f1e9274d3458d5a77d"
+    },
+    {
+     "path": "js/provinces-list.js",
+     "bytes": 7558,
+     "sha256": "ccd0bd921f0857345d2cf8fe698d9f86002d3158418252afc0bae606c3a428d3"
+    }
+   ],
+   "total": 18091,
+   "byArea": {
+    "ACR": 40,
+    "ATG": 47,
+    "AYA": 106,
+    "BKK": 10706,
+    "BKN": 46,
+    "BRM": 126,
+    "CBI": 184,
+    "CCO": 89,
+    "CMI": 163,
+    "CNT": 79,
+    "CPM": 93,
+    "CPN": 79,
+    "CRI": 138,
+    "CTI": 78,
+    "KBI": 60,
+    "KKN": 386,
+    "KPT": 72,
+    "KRI": 169,
+    "KSN": 114,
+    "LEI": 74,
+    "LPG": 73,
+    "LPN": 94,
+    "LRI": 157,
+    "MDH": 40,
+    "MKM": 72,
+    "MSN": 42,
+    "NAN": 66,
+    "NBI": 223,
+    "NBP": 50,
+    "NKI": 50,
+    "NMA": 204,
+    "NPM": 85,
+    "NPT": 81,
+    "NSN": 118,
+    "NST": 154,
+    "NWT": 103,
+    "NYK": 44,
+    "PBI": 73,
+    "PCT": 95,
+    "PKN": 61,
+    "PKT": 238,
+    "PLG": 81,
+    "PLK": 96,
+    "PNA": 45,
+    "PNB": 119,
+    "PRE": 77,
+    "PRI": 71,
+    "PTE": 99,
+    "PTN": 89,
+    "PYO": 78,
+    "RBR": 90,
+    "RET": 104,
+    "RNG": 31,
+    "RYG": 74,
+    "SBR": 52,
+    "SKA": 110,
+    "SKM": 28,
+    "SKN": 60,
+    "SKW": 104,
+    "SNI": 137,
+    "SNK": 115,
+    "SPB": 131,
+    "SPK": 106,
+    "SRI": 109,
+    "SRN": 89,
+    "SSK": 129,
+    "STI": 94,
+    "STN": 57,
+    "TAK": 61,
+    "TRG": 74,
+    "TRT": 61,
+    "UBN": 163,
+    "UDN": 148,
+    "UTI": 53,
+    "UTT": 81,
+    "YLA": 55,
+    "YST": 48
+   },
+   "unplaced": 0,
+   "byName": 0,
+   "keys": {
+    "count": 18091,
+    "unique": true,
+    "sha256": "7bceeae2cbffc740206bb8ef27f697769a1a1127b2af994ea79b063e460ce0b1"
+   },
+   "statusRule": null,
+   "changes": {
+    "coverage": {
+     "added": {
+      "TH": 0
+     },
+     "removed": {
+      "TH": 0
+     },
+     "moved": {
+      "TH": 0
+     }
+    },
+    "evidenced": null,
+    "basis": "เทียบรหัสรายการกับรอบ 2026-12 (montri-th/road@e939e9e) · ข้อมูลไม่มีช่องสถานะที่บอกเปิดหรือปิด จึงไม่นับชนิดที่มีหลักฐาน"
+   }
+  },
+  {
+   "id": "school",
+   "name": "School",
+   "definition": "v1",
+   "repository": "montri-th/school",
+   "commit": "2a47c8ae5856b56c49ea4e8d8bf6bc8aacd82cbf",
+   "version": "0.7.21",
+   "dataDates": {
+    "builtOn": "2026-11-05",
+    "readOn": "2026-11-05",
+    "checkedOn": "2026-10-31"
+   },
+   "reads": [
+    {
+     "path": "data/schools.json",
+     "bytes": 7591408,
+     "sha256": "2811bc5108bc5b28c584ddcc403bc44760b97062a6fb0eacde0ef12802ee590e"
+    }
+   ],
+   "total": 40828,
+   "byArea": {
+    "ACR": 353,
+    "ATG": 204,
+    "AYA": 512,
+    "BKK": 1335,
+    "BKN": 309,
+    "BRM": 1078,
+    "CBI": 557,
+    "CCO": 450,
+    "CMI": 1106,
+    "CNT": 241,
+    "CPM": 853,
+    "CPN": 344,
+    "CRI": 821,
+    "CTI": 295,
+    "KBI": 323,
+    "KKN": 1321,
+    "KPT": 564,
+    "KRI": 556,
+    "KSN": 724,
+    "LEI": 572,
+    "LPG": 440,
+    "LPN": 249,
+    "LRI": 419,
+    "MDH": 336,
+    "MKM": 708,
+    "MSN": 394,
+    "NAN": 407,
+    "NBI": 273,
+    "NBP": 398,
+    "NKI": 362,
+    "NMA": 1786,
+    "NPM": 640,
+    "NPT": 400,
+    "NSN": 730,
+    "NST": 1027,
+    "NWT": 529,
+    "NYK": 201,
+    "PBI": 404,
+    "PCT": 374,
+    "PKN": 312,
+    "PKT": 124,
+    "PLG": 390,
+    "PLK": 551,
+    "PNA": 202,
+    "PNB": 623,
+    "PRE": 288,
+    "PRI": 332,
+    "PTE": 343,
+    "PTN": 528,
+    "PYO": 323,
+    "RBR": 448,
+    "RET": 1021,
+    "RNG": 113,
+    "RYG": 313,
+    "SBR": 150,
+    "SKA": 781,
+    "SKM": 118,
+    "SKN": 159,
+    "SKW": 359,
+    "SNI": 707,
+    "SNK": 911,
+    "SPB": 527,
+    "SPK": 303,
+    "SRI": 389,
+    "SRN": 1095,
+    "SSK": 1159,
+    "STI": 437,
+    "STN": 251,
+    "TAK": 403,
+    "TRG": 394,
+    "TRT": 157,
+    "UBN": 1480,
+    "UDN": 1076,
+    "UTI": 291,
+    "UTT": 320,
+    "YLA": 382,
+    "YST": 473
+   },
+   "unplaced": 0,
+   "byName": 0,
+   "keys": {
+    "count": 40828,
+    "unique": true,
+    "sha256": "d0c8de7cace427bff9260206778700d281a4263943efbff59a71d37c59313378"
+   },
+   "statusCounts": {
+    "closed": 1,
+    "open": 40827
+   },
+   "statusRule": {
+    "open": [
+     "open"
+    ],
+    "closed": [
+     "closed"
+    ],
+    "notYet": []
+   },
+   "changes": {
+    "coverage": {
+     "added": {
+      "TH": 0
+     },
+     "removed": {
+      "TH": 0
+     },
+     "moved": {
+      "TH": 0
+     }
+    },
+    "evidenced": {
+     "opened": {
+      "TH": 0
+     },
+     "closed": {
+      "TH": 0
+     }
+    },
+    "basis": "เทียบรหัสรายการกับรอบ 2026-12 (montri-th/school@c10f951)"
+   }
+  },
+  {
+   "id": "shoppingcenter",
+   "name": "Shopping Center",
+   "definition": "v1",
+   "repository": "montri-th/shoppingcenter",
+   "commit": "ca04f515f8aa9bf5ebb38c02f0692fafdd82fce9",
+   "version": "0.29.0",
+   "dataDates": {
+    "asOf": "2026-12-31",
+    "generatedAt": "2026-12-31"
+   },
+   "reads": [
+    {
+     "path": "data/venues.json",
+     "bytes": 3871822,
+     "sha256": "589858b3c23e549085e034470407a26756d783255754385ca6d6fe887942ed98"
+    }
+   ],
+   "total": 6597,
+   "byArea": {
+    "ACR": 21,
+    "ATG": 28,
+    "AYA": 116,
+    "BKK": 994,
+    "BKN": 22,
+    "BRM": 57,
+    "CBI": 290,
+    "CCO": 78,
+    "CMI": 253,
+    "CNT": 32,
+    "CPM": 39,
+    "CPN": 46,
+    "CRI": 116,
+    "CTI": 90,
+    "KBI": 58,
+    "KKN": 151,
+    "KPT": 51,
+    "KRI": 82,
+    "KSN": 47,
+    "LEI": 44,
+    "LPG": 88,
+    "LPN": 43,
+    "LRI": 75,
+    "MDH": 37,
+    "MKM": 45,
+    "MSN": 24,
+    "NAN": 40,
+    "NBI": 185,
+    "NBP": 18,
+    "NKI": 49,
+    "NMA": 189,
+    "NPM": 34,
+    "NPT": 134,
+    "NSN": 85,
+    "NST": 115,
+    "NWT": 34,
+    "NYK": 42,
+    "PBI": 61,
+    "PCT": 36,
+    "PKN": 67,
+    "PKT": 139,
+    "PLG": 35,
+    "PLK": 77,
+    "PNA": 46,
+    "PNB": 51,
+    "PRE": 56,
+    "PRI": 63,
+    "PTE": 166,
+    "PTN": 49,
+    "PYO": 35,
+    "RBR": 95,
+    "RET": 62,
+    "RNG": 28,
+    "RYG": 135,
+    "SBR": 25,
+    "SKA": 122,
+    "SKM": 27,
+    "SKN": 104,
+    "SKW": 42,
+    "SNI": 144,
+    "SNK": 60,
+    "SPB": 101,
+    "SPK": 191,
+    "SRI": 96,
+    "SRN": 59,
+    "SSK": 43,
+    "STI": 37,
+    "STN": 23,
+    "TAK": 39,
+    "TRG": 48,
+    "TRT": 27,
+    "UBN": 105,
+    "UDN": 97,
+    "UTI": 20,
+    "UTT": 52,
+    "YLA": 42,
+    "YST": 15
+   },
+   "unplaced": 25,
+   "byName": 267,
+   "keys": {
+    "count": 6597,
+    "unique": true,
+    "sha256": "43056a5a3072578b27e7679d6923669166a46f6d4bf4b8cae03f89cb15f45513"
+   },
+   "statusCounts": {
+    "closed": 11,
+    "planned": 4,
+    "supply": 6582
+   },
+   "statusRule": {
+    "open": [
+     "supply"
+    ],
+    "closed": [
+     "closed"
+    ],
+    "notYet": [
+     "planned"
+    ]
+   },
+   "changes": {
+    "coverage": {
+     "added": {
+      "TH": 68,
+      "BKK": 16,
+      "CBI": 4,
+      "CCO": 1,
+      "CMI": 6,
+      "CNT": 1,
+      "KKN": 2,
+      "LEI": 1,
+      "NAN": 1,
+      "NBI": 1,
+      "NMA": 1,
+      "NPM": 1,
+      "NPT": 1,
+      "PKN": 2,
+      "PKT": 5,
+      "PLK": 1,
+      "PRE": 1,
+      "PTN": 2,
+      "PYO": 2,
+      "RET": 1,
+      "SKA": 3,
+      "SKN": 1,
+      "SNI": 3,
+      "SNK": 1,
+      "SPB": 1,
+      "SPK": 3,
+      "SRI": 1,
+      "STI": 1,
+      "TAK": 1,
+      "UBN": 2,
+      "UTT": 1
+     },
+     "removed": {
+      "TH": 0
+     },
+     "moved": {
+      "TH": 0
+     }
+    },
+    "evidenced": {
+     "opened": {
+      "TH": 0
+     },
+     "closed": {
+      "TH": 9,
+      "BKK": 2,
+      "CPN": 1,
+      "MKM": 1,
+      "NMA": 1,
+      "SBR": 1,
+      "SKW": 1,
+      "UBN": 1,
+      "YST": 1
+     }
+    },
+    "basis": "เทียบรหัสรายการกับรอบ 2026-12 (montri-th/shoppingcenter@78d7c11)"
+   }
+  },
+  {
+   "id": "touristdestination",
+   "name": "Tourist Destination",
+   "definition": "v1",
+   "repository": "montri-th/touristdestination",
+   "commit": "b4a25e878f1e2e8c26a67ae83b357e7aeb376760",
+   "version": "0.3.20",
+   "dataDates": {
+    "builtOn": "2026-11-27",
+    "readOn": "2026-11-27",
+    "checkedOn": "2026-11-27"
+   },
+   "reads": [
+    {
+     "path": "data/tourism.json",
+     "bytes": 4033528,
+     "sha256": "eeb05b9fddb6d692ff9c3dfd48679bd20dcc2f003615726f571601cda197abe0"
+    }
+   ],
+   "total": 16849,
+   "byArea": {
+    "ACR": 66,
+    "ATG": 195,
+    "AYA": 335,
+    "BKK": 964,
+    "BKN": 33,
+    "BRM": 214,
+    "CBI": 269,
+    "CCO": 257,
+    "CMI": 1608,
+    "CNT": 94,
+    "CPM": 206,
+    "CPN": 229,
+    "CRI": 373,
+    "CTI": 262,
+    "KBI": 278,
+    "KKN": 163,
+    "KPT": 78,
+    "KRI": 330,
+    "KSN": 71,
+    "LEI": 195,
+    "LPG": 241,
+    "LPN": 143,
+    "LRI": 123,
+    "MDH": 95,
+    "MKM": 159,
+    "MSN": 317,
+    "NAN": 185,
+    "NBI": 179,
+    "NBP": 78,
+    "NKI": 49,
+    "NMA": 640,
+    "NPM": 148,
+    "NPT": 256,
+    "NSN": 67,
+    "NST": 136,
+    "NWT": 59,
+    "NYK": 177,
+    "PBI": 380,
+    "PCT": 61,
+    "PKN": 496,
+    "PKT": 325,
+    "PLG": 81,
+    "PLK": 115,
+    "PNA": 232,
+    "PNB": 135,
+    "PRE": 207,
+    "PRI": 159,
+    "PTE": 176,
+    "PTN": 75,
+    "PYO": 233,
+    "RBR": 391,
+    "RET": 59,
+    "RNG": 135,
+    "RYG": 466,
+    "SBR": 71,
+    "SKA": 239,
+    "SKM": 236,
+    "SKN": 221,
+    "SKW": 114,
+    "SNI": 252,
+    "SNK": 116,
+    "SPB": 445,
+    "SPK": 175,
+    "SRI": 252,
+    "SRN": 103,
+    "SSK": 87,
+    "STI": 122,
+    "STN": 138,
+    "TAK": 157,
+    "TRG": 169,
+    "TRT": 178,
+    "UBN": 228,
+    "UDN": 78,
+    "UTI": 79,
+    "UTT": 177,
+    "YLA": 154,
+    "YST": 60
+   },
+   "unplaced": 0,
+   "byName": 0,
+   "keys": {
+    "count": 16849,
+    "unique": true,
+    "sha256": "f59c17a6389058e12817348fa9d8a9b828630f8c11cea1bc9124fb54247c3b57"
+   },
+   "statusRule": null,
+   "changes": {
+    "coverage": {
+     "added": {
+      "TH": 0
+     },
+     "removed": {
+      "TH": 0
+     },
+     "moved": {
+      "TH": 0
+     }
+    },
+    "evidenced": null,
+    "basis": "เทียบรหัสรายการกับรอบ 2026-12 (montri-th/touristdestination@96370d6) · ข้อมูลไม่มีช่องสถานะที่บอกเปิดหรือปิด จึงไม่นับชนิดที่มีหลักฐาน"
+   }
+  },
+  {
+   "id": "transit",
+   "name": "Transit",
+   "definition": "v1",
+   "repository": "montri-th/transit",
+   "commit": "c5aa962d02908e8ce743e9b2cb7f8133ec8fce3e",
+   "version": "0.5.19",
+   "dataDates": {
+    "asOf": "2026-10-31"
+   },
+   "reads": [
+    {
+     "path": "data/transit.json",
+     "bytes": 593889,
+     "sha256": "8c363b3962ce9c518f2d4a3f4412fbd8aaf86ab683c4496ad3cf1ebcc007e481"
+    }
+   ],
+   "total": 305,
+   "byArea": {
+    "AYA": 1,
+    "BKK": 197,
+    "CRI": 11,
+    "KKN": 3,
+    "LPG": 3,
+    "MDH": 6,
+    "MKM": 6,
+    "NBI": 25,
+    "NMA": 2,
+    "NPM": 6,
+    "PRE": 6,
+    "PTE": 3,
+    "PYO": 6,
+    "RET": 9,
+    "SPK": 17,
+    "SRI": 2,
+    "YST": 2
+   },
+   "unplaced": 0,
+   "byName": 0,
+   "keys": {
+    "count": 305,
+    "unique": true,
+    "sha256": "3f31231563a21920a319c41937175a7910437f993a44f5702f96f4016b02a665"
+   },
+   "statusCounts": {
+    "construction": 106,
+    "operating": 195,
+    "unverified": 4
+   },
+   "statusRule": {
+    "open": [
+     "operating"
+    ],
+    "closed": [],
+    "notYet": [
+     "construction"
+    ]
+   },
+   "changes": {
+    "coverage": {
+     "added": {
+      "TH": 0
+     },
+     "removed": {
+      "TH": 0
+     },
+     "moved": {
+      "TH": 0
+     }
+    },
+    "evidenced": {
+     "opened": {
+      "TH": 0
+     },
+     "closed": {
+      "TH": 0
+     }
+    },
+    "basis": "เทียบรหัสรายการกับรอบ 2026-12 (montri-th/transit@699c628)"
+   }
+  },
+  {
+   "id": "university",
+   "name": "University",
+   "definition": "v1",
+   "repository": "montri-th/university",
+   "commit": "afd89cf0a335b75dd71aab1a067513ed0b0828ca",
+   "version": "0.1.51",
+   "dataDates": {
+    "readOn": "2026-12-31",
+    "checkedOn": "2026-11-10"
+   },
+   "reads": [
+    {
+     "path": "data/universities.json",
+     "bytes": 834236,
+     "sha256": "fbd3dac6ecc39613363d3db017f56e1461604888a05241b50edc2af386eed68c"
+    }
+   ],
+   "total": 303,
+   "byArea": {
+    "ACR": 1,
+    "ATG": 1,
+    "AYA": 6,
+    "BKK": 69,
+    "BRM": 4,
+    "CBI": 9,
+    "CCO": 3,
+    "CMI": 11,
+    "CPM": 3,
+    "CPN": 3,
+    "CRI": 6,
+    "CTI": 3,
+    "KBI": 1,
+    "KKN": 6,
+    "KRI": 3,
+    "KSN": 2,
+    "LEI": 3,
+    "LPG": 8,
+    "LPN": 2,
+    "LRI": 1,
+    "MKM": 4,
+    "NAN": 2,
+    "NBI": 4,
+    "NBP": 1,
+    "NKI": 2,
+    "NMA": 9,
+    "NPM": 2,
+    "NPT": 13,
+    "NSN": 5,
+    "NST": 9,
+    "NWT": 1,
+    "NYK": 3,
+    "PBI": 4,
+    "PCT": 1,
+    "PKN": 2,
+    "PKT": 3,
+    "PLG": 1,
+    "PLK": 6,
+    "PNB": 4,
+    "PRE": 2,
+    "PRI": 1,
+    "PTE": 10,
+    "PTN": 3,
+    "PYO": 3,
+    "RBR": 2,
+    "RET": 1,
+    "RNG": 1,
+    "RYG": 5,
+    "SKA": 5,
+    "SKM": 2,
+    "SKN": 1,
+    "SKW": 1,
+    "SNI": 4,
+    "SNK": 2,
+    "SPB": 4,
+    "SPK": 4,
+    "SRI": 1,
+    "SRN": 3,
+    "SSK": 4,
+    "STI": 1,
+    "TAK": 2,
+    "TRG": 4,
+    "UBN": 4,
+    "UDN": 7,
+    "UTI": 1,
+    "UTT": 1,
+    "YLA": 2,
+    "YST": 1
+   },
+   "unplaced": 0,
+   "byName": 0,
+   "keys": {
+    "count": 303,
+    "unique": true,
+    "sha256": "014a3664893de26bcc4dcbeab7eef943f03eb3faaa7efd8b556d45312cb8786a"
+   },
+   "statusRule": null,
+   "changes": {
+    "coverage": {
+     "added": {
+      "TH": 0
+     },
+     "removed": {
+      "TH": 0
+     },
+     "moved": {
+      "TH": 0
+     }
+    },
+    "evidenced": null,
+    "basis": "เทียบรหัสรายการกับรอบ 2026-12 (montri-th/university@cecb69a) · ข้อมูลไม่มีช่องสถานะที่บอกเปิดหรือปิด จึงไม่นับชนิดที่มีหลักฐาน"
+   }
+  }
+ ]
+}
