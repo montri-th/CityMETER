@@ -15,11 +15,12 @@
  * demo (portalFiles). Exit code 0 when every check passes, 1 when one fails, 2 on a usage error.
  */
 import {readFileSync, readdirSync, existsSync, statSync, mkdtempSync, mkdirSync, writeFileSync, rmSync} from 'node:fs';
-import {join, dirname, relative, sep} from 'node:path';
+import {join, dirname, relative, resolve, sep} from 'node:path';
 import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {checkTrend, loadAreas, isMain} from './check-trend.mjs';
+import {checkFreshness, demoAt} from './check-freshness.mjs';
 
 const HUB = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const STARTER = JSON.parse(readFileSync(join(HUB, 'docs/new-demo/starter.json'), 'utf8'));
@@ -188,7 +189,9 @@ export function checkDemo(dir, {family = null} = {}) {
   const app = ['js/app.js', 'js/panel.js'].filter(has).map(f => readFileSync(join(dir, f), 'utf8')).join('\n'), page = has('index.html') ? readFileSync(join(dir, 'index.html'), 'utf8') : '';
   const uses = module => new RegExp(`from\\s+['"]\\./shell/${module}\\.js['"]`).test(app);
   add('market', uses('market') && /\.mount\(/.test(app) && page.includes('market.css'), uses('market') ? 'uses ./shell/market.js' : 'does not import ./shell/market.js');
-  add('freshness', has('data/freshness.json') && uses('fresh-line'), `data/freshness.json ${has('data/freshness.json') ? 'is there' : 'is missing'} · ${uses('fresh-line') ? 'uses' : 'does not import'} ./shell/fresh-line.js`);
+  // Its dates are read again from the demo's own data (check-freshness.mjs): a file that is only there says nothing.
+  const sources = has('data/freshness.json') ? checkFreshness(JSON.parse(readFileSync(join(dir, 'data/freshness.json'), 'utf8')), demoAt(resolve(dir), {family: family ? dirname(resolve(family)) : null})).errors : ['is missing'];
+  add('freshness', !sources.length && uses('fresh-line'), `data/freshness.json ${sources.length ? `${sources.length} to put right, the first: ${sources[0]}` : 'says where each of its dates stands'} · ${uses('fresh-line') ? 'uses' : 'does not import'} ./shell/fresh-line.js`);
 
   // Search, links, counting and buildings (shell 0.13.0): the page has its register of names, the shell's header and, with a 3D scene, buildings that come in time.
   add('search', has('js/find.js') && uses('finder'), `js/find.js ${has('js/find.js') ? 'is there' : 'is missing'} · ${uses('finder') ? 'uses' : 'does not import'} ./shell/finder.js`);

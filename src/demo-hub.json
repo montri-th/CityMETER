@@ -4,10 +4,10 @@
   "origin": "https://montri-th.github.io",
   "shell": {
     "name": "citymeter-shell",
-    "version": "0.15.0",
+    "version": "0.16.0",
     "list": "js/shell/datasets.js",
-    "sha256": "d61a0f1f97eec1daca35da66fb13f1a63eab5be9baf59f2873d5ef87effdd72e",
-    "demos": 51
+    "sha256": "033a430dff7b6fa207dd129eae362ea2e62f395db579f6e608fd4987f8b5d5b7",
+    "demos": 54
   },
   "registry": {
     "tab": "R01_DATASETS",
@@ -87,6 +87,50 @@
       "catalog": null
     },
     {
+      "path": "condorent",
+      "name": "Condo for Rent",
+      "group": "Land",
+      "registryId": "research.TH.condo_for_rent",
+      "code": "condoRent",
+      "production": null,
+      "languages": [
+        "th",
+        "en"
+      ],
+      "question": {
+        "th": "คอนโดให้เช่าแต่ละตึก แต่ละชั้น ขอค่าเช่าเดือนละเท่าไร"
+      },
+      "questionDraft": {
+        "en": "What do condominiums for rent ask a month, building by building and floor by floor?"
+      },
+      "summary": {
+        "th": "เลือกงบต่อเดือนและแบบห้อง แล้วเปิดดูทีละตึกทีละชั้นบนอาคาร 3 มิติ แต่ละประกาศมีทางไปหน้าต้นทาง พร้อมค่าเช่าทั้งปีเทียบราคาที่ขอขายในโครงการเดียวกัน · เป็นค่าเช่าที่ขอ ไม่ใช่ค่าเช่าที่ตกลงกันจริง"
+      },
+      "catalog": null
+    },
+    {
+      "path": "condosale",
+      "name": "Condo for Sale",
+      "group": "Land",
+      "registryId": "research.TH.condo_for_sale",
+      "code": "condoSale",
+      "production": null,
+      "languages": [
+        "th",
+        "en"
+      ],
+      "question": {
+        "th": "คอนโดประกาศขายแต่ละตึก แต่ละชั้น ขอราคาเท่าไร"
+      },
+      "questionDraft": {
+        "en": "What do condominium listings ask, building by building and floor by floor?"
+      },
+      "summary": {
+        "th": "เลือกงบและแบบห้อง แล้วเปิดดูทีละตึกทีละชั้นบนอาคาร 3 มิติ แต่ละประกาศมีทางไปหน้าต้นทาง และบอกว่าขอสูงหรือต่ำกว่าราคาประเมินของรัฐในชั้นเดียวกันเท่าไร · เป็นราคาที่ขอ ไม่ใช่ราคาซื้อขาย"
+      },
+      "catalog": null
+    },
+    {
       "path": "hotel",
       "name": "Hotel",
       "group": "Land",
@@ -107,6 +151,28 @@
         "th": "แผนที่ 3 มิติของห้องพักทั่วประเทศ รายเขต/อำเภอ เครือโรงแรม และคู่เทียบรอบ 2 กม."
       },
       "catalog": "hotel"
+    },
+    {
+      "path": "housesale",
+      "name": "House for Sale",
+      "group": "Land",
+      "registryId": "research.TH.house_for_sale",
+      "code": "houseSale",
+      "production": null,
+      "languages": [
+        "th",
+        "en"
+      ],
+      "question": {
+        "th": "บ้านเดี่ยว ทาวน์เฮาส์ และบ้านแฝดที่ประกาศขาย ขอราคาเท่าไรในแต่ละพื้นที่ และหมู่บ้านไหนมีประกาศบ้าง"
+      },
+      "questionDraft": {
+        "en": "What do detached houses, townhouses and semi-detached houses for sale ask in each area, and which estates have listings?"
+      },
+      "summary": {
+        "th": "เลือกแบบบ้านและงบ แล้วดูค่ากลางรายจังหวัด อำเภอ ตำบล และหมู่บ้าน แต่ละประกาศเทียบกับบ้านแบบเดียวกันที่ที่ดินขนาดใกล้กันในอำเภอเดียวกัน และมีทางไปหน้าต้นทาง"
+      },
+      "catalog": null
     },
     {
       "path": "housingestate",
