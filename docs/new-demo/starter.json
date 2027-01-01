@@ -1,6 +1,6 @@
 {
  "schema": "citymeter-new-demo-starter/1",
- "version": "1.7.0",
+ "version": "1.8.0",
  "updated": "2027-01-01",
  "task": "TS-71 · TS-39 (docs/time-series/plan.json, template NEW-DEMO)",
  "purpose": {
@@ -15,7 +15,7 @@
  ],
  "shell": {
   "name": "citymeter-shell",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "manifest": "js/shell/manifest.json",
   "rule": {
    "th": "ไฟล์ใน js/shell/ และไฟล์ใน shared ของ manifest เป็นไบต์เดียวกันทุกเดโม ห้ามแก้ใน repo เดียว ใช้ชุดกลางรุ่นล่าสุดของครอบครัว",
@@ -697,10 +697,10 @@
   "portal": {
    "limit": 20000,
    "warnAt": 19500,
-   "files": 18298,
-   "countedAt": "2027-01-01T02:13:00+07:00",
-   "headroomToWarn": 1202,
-   "headroomToLimit": 1702
+   "files": 18473,
+   "countedAt": "2027-01-01T18:00:00+07:00",
+   "headroomToWarn": 1027,
+   "headroomToLimit": 1527
   },
   "newDemosWithin": {
    "warn": 4,
@@ -924,6 +924,11 @@
    "id": "R13",
    "th": "หน้าและเอกสารที่หน้าเปิดไม่มีลิงก์ไป GitHub · แหล่งที่อยู่บน GitHub บอกด้วยชื่อ ตามที่เจ้าของขอเมื่อ 25 ธ.ค. 2569 (`tests/no-github-link.test.js` ไบต์เดียวกันทุกเดโม)",
    "en": "the page and the documents it opens have no link to GitHub, at the owner's request of 25 December 2026; a source kept there is named in words (`tests/no-github-link.test.js`, the same bytes in every demo)"
+  },
+  {
+   "id": "R14",
+   "th": "แหล่งที่ไปไม่ถึงทั้งประเทศ (แผนที่แผ่นเดียว ทะเบียนเฉพาะบางจังหวัด) บอกในข้อมูลว่าไปถึงแค่ไหน หน้าเขียนว่า “ไปไม่ถึง” แทนเลข 0 และไม่จัดอันดับพื้นที่นั้น",
+   "en": "a source that does not reach the whole country (one sheet of a map, a register of some provinces) says in the data how far it reaches; the page says “does not reach” instead of a 0, and the area is not ranked"
   }
  ],
  "dont": [
