@@ -20,7 +20,7 @@
  * · fyq (“FY2568 Q3”) · /regex/ (its first group).
  * --self-test runs docs/upkeep/fixtures: the good file must pass, each bad one must fail with the message it names in `$expect`.
  */
-import {existsSync, readFileSync, readdirSync, realpathSync} from 'node:fs';
+import {existsSync, readFileSync, readdirSync, realpathSync, statSync} from 'node:fs';
 import {basename, dirname, join, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
@@ -52,7 +52,7 @@ function select(doc, path) {
     values = values.flatMap(v => {
       if (key === '*' || index === '*') { need(v && typeof v === 'object', 'nothing to go through there'); return Object.values(v); }
       if (key !== undefined) { need(maybe || (isObj(v) && Object.hasOwn(v, key)), `no “${key}” there`); return isObj(v) && Object.hasOwn(v, key) ? [v[key]] : []; }
-      if (index !== undefined) return [need(Array.isArray(v) && v.at(+index) !== undefined ? {x: v.at(+index)} : null, `no element ${index} there`).x];
+      if (index !== undefined) { const at = Array.isArray(v) ? v.at(+index) : undefined; need(maybe || at !== undefined, `no element ${index} there`); return at === undefined ? [] : [at]; }
       const hit = (Array.isArray(v) ? v : []).find(x => isObj(x) && String(x[field]) === wanted);
       need(hit || maybe, `no element with ${field}=${wanted}`);
       return hit ? [hit] : [];
@@ -89,7 +89,7 @@ export function readPlace(json, ref, {raw = false} = {}) {
 export function demoAt(root, {family = null} = {}) {
   const docs = new Map();
   const json = file => { need(existsSync(join(root, file)), `${file} is not there`); if (!docs.has(file)) docs.set(file, JSON.parse(readFileSync(join(root, file), 'utf8'))); return docs.get(file); };
-  const text = f => (existsSync(f) ? readFileSync(f, 'utf8') : null);
+  const text = f => (existsSync(f) && statSync(f).isFile() ? readFileSync(f, 'utf8') : null);
   const scripts = existsSync(join(root, 'js')) ? readdirSync(join(root, 'js')).filter(f => f.endsWith('.js')).map(f => readFileSync(join(root, 'js', f), 'utf8')) : [];
   const packs = existsSync(join(root, 'data/trend')) ? readdirSync(join(root, 'data/trend')).filter(f => f.endsWith('-pack') && existsSync(join(root, 'data/trend', f, 'TH.json'))) : [];
   return {root, json, scripts, packed: new Set(packs.flatMap(f => Object.keys(json(`data/trend/${f}/TH.json`).docs || {}))), has: file => existsSync(join(root, file)), page: [...scripts, text(join(root, 'index.html')) || ''].join('\n'),

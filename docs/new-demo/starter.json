@@ -1,6 +1,6 @@
 {
  "schema": "citymeter-new-demo-starter/1",
- "version": "1.8.0",
+ "version": "1.9.0",
  "updated": "2027-01-01",
  "task": "TS-71 · TS-39 (docs/time-series/plan.json, template NEW-DEMO)",
  "purpose": {
@@ -15,7 +15,7 @@
  ],
  "shell": {
   "name": "citymeter-shell",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "manifest": "js/shell/manifest.json",
   "rule": {
    "th": "ไฟล์ใน js/shell/ และไฟล์ใน shared ของ manifest เป็นไบต์เดียวกันทุกเดโม ห้ามแก้ใน repo เดียว ใช้ชุดกลางรุ่นล่าสุดของครอบครัว",
@@ -697,21 +697,21 @@
   "portal": {
    "limit": 20000,
    "warnAt": 19500,
-   "files": 18473,
-   "countedAt": "2027-01-01T18:00:00+07:00",
-   "headroomToWarn": 1027,
-   "headroomToLimit": 1527
+   "files": 19046,
+   "countedAt": "2027-01-02T05:48:00+07:00",
+   "headroomToWarn": 454,
+   "headroomToLimit": 954
   },
   "newDemosWithin": {
-   "warn": 4,
-   "limit": 6
+   "warn": 1,
+   "limit": 3
   },
   "existingDemos": {
-   "demos": 50,
-   "smallest": 120,
-   "median": 189,
+   "demos": 53,
+   "smallest": 118,
+   "median": 186,
    "largest": 4021,
-   "withinBudget": 30
+   "withinBudget": 33
   },
   "count": {
    "pageFiles": [

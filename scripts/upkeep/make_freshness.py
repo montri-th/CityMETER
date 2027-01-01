@@ -86,8 +86,9 @@ def select(doc, path, where):
                 need(maybe or (isinstance(v, dict) and key in v), where, f'no “{key}” there')
                 out += [v[key]] if key in v else []
             elif index is not None:
-                need(isinstance(v, list) and -len(v) <= int(index) < len(v), where, f'no element {index} there')
-                out.append(v[int(index)])
+                there = isinstance(v, list) and -len(v) <= int(index) < len(v)
+                need(maybe or there, where, f'no element {index} there')
+                out += [v[int(index)]] if there else []
             else:
                 hit = [x for x in v if isinstance(x, dict) and str(x.get(field)) == wanted]
                 need(hit or maybe, where, f'no element with {field}={wanted}')
@@ -168,9 +169,9 @@ def S(id, th, en, cycle, newest=None, read=None, lane='B', uses='count map', cyc
             'cyc': cyc, 'after': after, 'why': why, 'url': url, 'files': list(files), 'concludes': concludes.split()}
 
 
-def L(source, uses, demo=AA):
-    """A series the page reads beside it, from another demo's published files: that demo's file holds its dates."""
-    return {'kind': 'lent', 'demo': demo, 'source': source, 'uses': uses.split()}
+def L(source, uses, demo=AA, files=()):
+    """A series the page reads beside it, from another demo's published files: that demo's file holds its dates. `files`: the small file of that demo the page reads, or a file made from it."""
+    return {'kind': 'lent', 'demo': demo, 'source': source, 'uses': uses.split(), 'files': list(files)}
 
 
 SHEET_ROUND = (DM, 'esearch master')
@@ -178,7 +179,11 @@ SHEET_ROUND = (DM, 'esearch master')
 AREA = [L('civil-register', 'population'), L('births-moves', 'births-deaths moves'), L('employment', 'employment'), L('electricity', 'electricity-residential electricity-business')]
 #: The rail stations a demo carries from CityMETER · Transit.
 RAIL = lambda file, uses='aha-rail rail-compare action=select-station': S('rail-stations', 'สถานีรถไฟฟ้า · CityMETER Transit', 'Rail stations · CityMETER Transit', 'round', f'{file}#meta.context.rail.asOf', None, 'B', uses, (DM, 'transit-data-'))
-FILES = {}      # demo → {data file the page reads: why no source speaks for it}
+FILES = {      # demo → {data file the page reads: why no source speaks for it}, for a name that holds figures in other demos
+    'landexpropriation': {'data/districts.json': 'outlines and names of areas and lines', 'data/places.json': 'outlines and names of areas and lines'},
+    'housesale': {'data/units.json': 'shapes of buildings and grounds'},
+    'landsale': {'data/checklist.json': 'what to check before buying, in the words of the agencies it links to'},
+}
 
 PLACE_HISTORY = lambda f, uses: [
     S('rail-riders', 'ผู้โดยสารแอร์พอร์ต เรล ลิงก์ รายสถานี · กรมการขนส่งทางราง', 'Airport Rail Link riders by station · Department of Rail Transport', 'monthly', f'{f}#series.rail-riders.end', f'{f}#sources[key=ridership].readOn', 'B', uses['rail-riders'], (DM, 'entries and exits | months 2022-01')),
@@ -255,7 +260,7 @@ DEMOS = {
     AA: [
         S('civil-register', 'คนในทะเบียนราษฎรรายเดือน · กรมการปกครอง', 'Registered population by month · Department of Provincial Administration', 'monthly', f'{T}population-pack/TH.json#docs.population.areas.TH|measured', f'{T}population-pack/TH.json#docs.population.source.retrievedAt', 'A', ' '.join(MEASURES['civil-register']) + ' rule:dist-pop-up rule:dist-pop-down rule:dist-work-down', (DM, 'The monthly population files')),
         S('civil-register-card', 'คนในทะเบียนราษฎรของการ์ดจังหวัด · กรมการปกครอง', 'Registered population on the province card · Department of Provincial Administration', 'monthly', 'data/provinces-data.json#metadata.sources.bora_population_control.period|/, (\\d{4}-\\d{2})$/', 'data/index.json#meta.sheetReadOn', 'B', 'li-kpi-title li-ckpi-title', (DM, 'The monthly population files')),
-        S('visitors', 'ผู้เยี่ยมเยือนรายจังหวัดรายเดือน · กระทรวงการท่องเที่ยวและกีฬา', 'Visitors by province and month · Ministry of Tourism and Sports', 'monthly', f'{T}visitors.json#areas.*|measured', f'{T}visitors.json#source.retrievedAt', 'B', ' '.join(MEASURES['visitors']), (DM, 'visitors per month (person-visits)')),
+        S('visitors', 'ผู้เยี่ยมเยือนรายจังหวัดรายเดือน · กระทรวงการท่องเที่ยวและกีฬา', 'Visitors by province and month · Ministry of Tourism and Sports', 'monthly', f'{T}visitors.json#areas.*|measured', f'{T}visitors.json#source.retrievedAt', 'B', ' '.join(MEASURES['visitors']) + ' rule:visit-swing', (DM, 'visitors per month (person-visits)')),
         S('vehicles-new', 'รถจดทะเบียนใหม่รายเดือน · กรมการขนส่งทางบก', 'New vehicle registrations by month · Department of Land Transport', 'monthly', f'{T}vehicles-new.json#areas.TH|measured', f'{T}vehicles-new.json#source.retrievedAt', 'B', ' '.join(MEASURES['vehicles-new']), (DM, 'the Department of Land Transport\'s monthly files')),
         S('companies', 'นิติบุคคลจดใหม่และเลิกรายเดือน · กรมพัฒนาธุรกิจการค้า', 'Businesses registered and dissolved by month · Department of Business Development', 'monthly', f'{T}companies.json#areas.TH|measured', f'{T}companies.json#source.retrievedAt', 'B', ' '.join(MEASURES['companies']) + ' rule:close-rate', (DM, 'businesses registered and dissolved per month'), files=[f'{T}companies-capital.json']),
         S('births-moves', 'การเกิด การตาย และการย้ายตามทะเบียนบ้าน รายปี · กรมการปกครอง ผ่านสำนักงานสถิติแห่งชาติ', 'Births, deaths and registered moves by year · Department of Provincial Administration, through the National Statistical Office', 'yearly', f'{T}births-deaths.json#areas.TH|measured', f'{T}births-deaths.json#source.retrievedAt', 'B', ' '.join(MEASURES['births-moves']), (DM, 'read with the shared module\'s yearly rule'), url=f'{T}births-deaths.json#source.url'),
@@ -275,6 +280,7 @@ DEMOS = {
         S('area-register', 'หน่วยปกครองและสถานที่ในแต่ละหน่วย · ทะเบียนวิจัย CityMETER', 'Local governments and the places in each · CityMETER research register', 'round', None, 'data/index.json#meta.sheetReadOn', 'B', 'count map answer ranking rule:draws rule:top-shops', (DM, 'research sheet “Administrative area”'), files=['data/metrics.json']),
         S('centres', 'ศูนย์การค้าและย่านในแต่ละหน่วย · CityMETER Shopping Center และ Commercial District', 'Centres and neighbourhoods in each unit · CityMETER Shopping Center and Commercial District', 'round', 'data/context/members.json#sources.shopping.asOf', None, 'B', 'mb-title rule:ctr-high rule:planned', (DM, 'ทะเบียนปัจจุบันของ Shopping Center'), files=['data/context/members.json', 'data/context/province-figures.json']),
         *NEARBY('data/context/nearby-proxies.json', area=True),
+        S('openings', 'สิ่งที่จะเปิด ขยาย หรือปิด · ประกาศของเจ้าของและข่าว', 'What opens, grows or closes · owners’ notices and the press', 'round', None, 'data/market/coming.json#readOn', 'B', 'market', (DM, 'What opens, grows or closes'), files=['data/market/coming.json']),
         S('market-research', 'เวลาเปิด จำนวนสาขาที่บริษัทรายงาน และตัวเลขตลาด · ทะเบียนวิจัย CityMETER', 'Opening hours, stores companies report and market figures · CityMETER research register', 'round', None, 'data/market/index.json#research.readOn', 'B', 'market', (DM, 'research sheet of the market layer')),
     ],
     'pharmacy': [
@@ -324,6 +330,7 @@ DEMOS = {
         S('appraisal', 'ราคาประเมินห้องชุด · กรมธนารักษ์', 'Appraisal prices of condominium units · Treasury Department', 'event', 'data/condos.json#meta.appraisal.announced[-1]', 'data/condos.json#meta.appraisal.readOn', 'C', 'count map answer ranking', (DM, 'announcement date'), files=['data/records.json', 'data/floors/*']),
         S('record-register', 'รายการอาคารชุดและพื้นที่ · ทะเบียนวิจัย CityMETER', 'Condominium records and their areas · CityMETER research register', 'round', 'data/condos.json#meta.checkedOn', 'data/condos.json#meta.readOn', 'B', 'count map', SHEET_ROUND, files=['data/record-points.json']),
         S('units', 'จำนวนห้องชุดตามทะเบียนอาคารชุด · กรมที่ดิน', 'Units in the condominium register · Department of Lands', 'unknown', None, 'data/condos.json#meta.units.readOn', 'B', 'place'),
+        L('listings', 'offers-section', 'condosale', ['data/pair.json']), L('listings', 'offers-section', 'condorent', ['data/pair.json']),
         L('condo-registrations', 'condo-registrations condo-registrations-month condo-registrations-month-units'), L('civil-register', 'population'),
     ],
     'hotel': [
@@ -339,7 +346,7 @@ DEMOS = {
         S('developer-projects', 'บัญชีโครงการของผู้พัฒนา · ทะเบียนวิจัย CityMETER', 'Developers’ project lists · CityMETER research register', 'round', 'data/estates.json#meta.checkedOn', 'data/portfolio.json#meta.readOn', 'B', 'count launches', SHEET_ROUND),
         S('issuer-reports', 'รายงานประจำปีของบริษัทจดทะเบียน', 'Annual reports of listed companies', 'yearly', 'data/portfolio.json#projects.*.issuer?[*].asOf|max', 'data/portfolio.json#meta.readOn', 'B', 'place', (DM, 'annual-report facts')),
         RAIL('data/estates.json'),
-        L('civil-register', 'population'),
+        L('listings', 'offer-section', 'housesale', ['data/pair.json']), L('civil-register', 'population'),
     ],
     'office': [
         S('office-register', 'อาคารและสำนักงาน · ทะเบียนวิจัย CityMETER', 'Office buildings and premises · CityMETER research register', 'round', 'data/offices.json#meta.checkedOn', 'data/offices.json#meta.readOn', 'B', 'count map answer ranking', (DM, 'research master tabs exported that day')),
@@ -397,6 +404,39 @@ DEMOS = {
         L('civil-register', 'population-age-0-14'),
     ],
     'shophouserent': None, 'shophousesale': None,
+    'landsale': [
+        S('listings', 'ประกาศขายที่ดิน · เว็บประกาศที่ทีมวิจัย CityMETER เก็บ', 'Land listings · listing sites, collected by the CityMETER research team', 'round', 'data/listings.json#meta.dates[-1]', 'data/listings.json#meta.asOf', 'B', 'count map answer ranking', (DM, 'ไฟล์ส่งออกของชีตวิจัย'), files=['data/history.json']),
+        S('reic-land-index', 'ดัชนีราคาที่ดินเปล่า กรุงเทพฯ และปริมณฑล · ศูนย์ข้อมูลอสังหาริมทรัพย์', 'Vacant-land price index, Bangkok and vicinities · Real Estate Information Center', 'quarterly', 'data/official.json#index.rows[-1][3]', None, 'C', 'context', (DM, 'ไตรมาส #/####')),
+        L('civil-register', 'population'),
+    ],
+    'condosale': [
+        S('listings', 'ประกาศขายคอนโด · เว็บประกาศที่ทีมวิจัย CityMETER เก็บ', 'Condominium sale listings · listing sites, collected by the CityMETER research team', 'round', None, 'data/condos.json#meta.readOn', 'B', 'count map answer ranking', (DM, 'Research Master ####-##-##'), files=['data/records.json', 'data/floors/*']),
+        L('listings', 'pair-section', 'condorent', ['data/pair.json']), L('appraisal', 'answer', 'condominium'), L('record-register', 'map', 'condominium', ['data/record-points.json']),
+        S('units', 'จำนวนห้องชุดตามทะเบียนอาคารชุด · กรมที่ดิน', 'Units in the condominium register · Department of Lands', 'unknown', None, 'data/condos.json#meta.units.readOn', 'B', 'place'),
+        L('condo-registrations', 'condo-registrations condo-registrations-month condo-registrations-month-units'), L('civil-register', 'population'),
+    ],
+    'condorent': [
+        S('listings', 'ประกาศเช่าคอนโด · เว็บประกาศที่ทีมวิจัย CityMETER เก็บ', 'Condominium rent listings · listing sites, collected by the CityMETER research team', 'round', None, 'data/condos.json#meta.readOn', 'B', 'count map answer ranking', (DM, 'Research Master ####-##-##'), files=['data/records.json', 'data/floors/*']),
+        L('listings', 'gap-section', 'condosale', ['data/pair.json']), L('appraisal', 'floor-section', 'condominium'), L('record-register', 'map', 'condominium', ['data/record-points.json']),
+        S('units', 'จำนวนห้องชุดตามทะเบียนอาคารชุด · กรมที่ดิน', 'Units in the condominium register · Department of Lands', 'unknown', None, 'data/condos.json#meta.units.readOn', 'B', 'place'),
+        L('condo-registrations', 'condo-registrations condo-registrations-month condo-registrations-month-units'), L('civil-register', 'population'),
+    ],
+    'housesale': [
+        S('listings', 'ประกาศขายบ้าน · เว็บประกาศที่ทีมวิจัย CityMETER เก็บ', 'House listings · listing sites, collected by the CityMETER research team', 'round', 'data/pages.json#ads.*[*][3]?|max', 'data/houses.json#meta.readOn', 'B', 'count map answer ranking', (DM, 'Research Master ####-##-##'), files=['data/records.json']),
+        L('dol-allotments', 'place map', 'housingestate'), L('civil-register', 'population'),
+    ],
+    'landexpropriation': [
+        S('gazette', 'พ.ร.ฎ. กำหนดเขตที่ดินที่จะเวนคืน · ราชกิจจานุเบกษา', 'Royal decrees on land to be expropriated · Royal Gazette', 'event', 'data/landexpropriation.json#meta.indexThrough', 'data/landexpropriation.json#meta.asOf', 'B', 'count map answer ranking', (DM, 'ตัวบทและแผนที่ท้าย พ.ร.ฎ.'), files=['data/boundaries.json', 'data/checks.json', 'data/maps/*', 'data/trend/expropriation-decrees.json', 'data/decree-notes.json']),
+        S('road-maps', 'ถนนและงานก่อสร้างในเขต ณ 1 ม.ค. ของทุกปี · OpenStreetMap', 'Roads and road building in the zones on 1 January of each year · OpenStreetMap', 'yearly', 'data/ahead.json#meta.mapDate', 'data/ahead.json#meta.sources[0].checked', 'A', 'answer ranking', (DM, 'ณ 1 ม.ค. ของทุกปี'), url='data/ahead.json#meta.sources[0].url'),
+        S('road-counts', 'ปริมาณจราจรบนทางหลวง · กรมทางหลวง', 'Traffic on national highways · Department of Highways', 'yearly', 'data/highways.json#meta.years[-1]', 'data/highways.json#meta.source.checked', 'A', 'answer', (DM, 'จุดเดิมทุกปี ####–####'), url='data/highways.json#meta.source.url'),
+        S('highway-contracts', 'รายงานความก้าวหน้างานก่อสร้างทางหลวง ฉบับเดือนพฤศจิกายน · กรมทางหลวง', 'Progress reports on highway works, the November issue · Department of Highways', 'yearly', 'data/ahead.json#contracts.reports[-1]', 'data/ahead.json#contracts.source.checked', 'B', 'answer', (DM, 'ฉบับเดือนพฤศจิกายน ####–####'), url='data/ahead.json#contracts.source.url'),
+        L('places-counted', 'place', 'commercialdistrict', ['data/impact.json', 'data/impact-places.json']), L('projection', 'population'),
+    ],
+    'nonbank': [
+        S('listings', 'รายการสาขานอนแบงก์ · ทะเบียนวิจัย CityMETER', 'Listings of non-bank branches · CityMETER research register', 'round', 'data/shops.json#meta.asOf', 'data/shops.json#meta.readOn', 'B', 'count map answer ranking', (DM, 'สมุดงานรุ่นนี้')),
+        S('neighbourhoods', 'ขอบเขตย่าน · ทะเบียนย่านกลาง CityMETER', 'Neighbourhood outlines · CityMETER central neighbourhood registry', 'round', None, 'data/neighborhoods.geojson#metadata.checkedOn', 'B', 'rank-title', (DM, 'ทะเบียนย่านกลาง CityMETER')),
+        L('civil-register', 'population'),
+    ],
     'temple': [
         S('place-register', 'ศาสนสถาน · ทะเบียนวิจัย CityMETER', 'Places of worship · CityMETER research register', 'round', 'data/places.json#meta.asOf', 'data/places.json#meta.readOn', 'B', 'count map answer ranking', (DM, 'ทะเบียนวิจัย CityMETER'), files=['data/areas.json', 'data/p/*']),
         S('buddhist-register', 'ทะเบียนวัด · สำนักงานพระพุทธศาสนาแห่งชาติ', 'Temple register · National Office of Buddhism', 'unknown', 'data/places.json#sources[id=NOB-REG-2024].asOfTh|date', 'data/places.json#meta.asOf', 'B', 'count map answer ranking', url='data/places.json#sources[id=NOB-REG-2024].url'),
@@ -412,7 +452,7 @@ DEMOS = {
     ],
     'transit': [
         S('station-register', 'สถานี สาย และจุดเปลี่ยนสาย · ทะเบียนวิจัย CityMETER', 'Stations, lines and interchanges · CityMETER research register', 'round', 'data/transit.json#meta.asOf', 'data/transit.json#meta.registry.registryCheckedOn', 'B', 'count map answer ranking', (DM, 'esearch master')),
-        S('construction-progress', 'ความคืบหน้างานก่อสร้างสายใหม่ · รฟม. รฟท. และกรมการขนส่งทางราง', 'Construction progress of new lines · MRTA, SRT and the Department of Rail Transport', 'round', 'data/transit.json#lines[*].progressAll?[*].period|max', 'data/transit.json#meta.sources[id=SRC_CONSTR_MRTA_SEP2026_PDF_20261030].checkedOn', 'B', 'pipeline-title progress', (PLAN, 'ความก้าวหน้าเก็บเป็นรอบ (S7)')),
+        S('construction-progress', 'ความคืบหน้างานก่อสร้างสายใหม่ · รฟม. รฟท. และกรมการขนส่งทางราง', 'Construction progress of new lines · MRTA, SRT and the Department of Rail Transport', 'round', 'data/transit.json#lines[*].progressAll?[*].period|max', 'data/transit.json#meta.round.readOn', 'B', 'pipeline-title progress', (PLAN, 'ความก้าวหน้าเก็บเป็นรอบ (S7)')),
         S('bts-riders', 'ผู้โดยสารรถไฟฟ้า BTS รายสถานี · สถิติกรุงเทพมหานครประจำปี', 'BTS riders by station · Bangkok’s statistical yearbook', 'yearly', 'data/transit.json#meta.sources[id=SRC-TR-RAIL-BTS-RIDERSHIP-2564].period|/^(\\d{4}) /', 'data/transit.json#meta.sources[id=SRC-TR-RAIL-BTS-RIDERSHIP-2564].checkedOn', 'B', 'metric=bts_*', (DM, 'ผู้โดยสารขาออก รวมทั้งปี')),
         S('arl-riders', 'ผู้โดยสารแอร์พอร์ต เรล ลิงก์ รายสถานี เฉลี่ยทั้งปี · กรมการขนส่งทางราง', 'Airport Rail Link riders by station, mean of the year · Department of Rail Transport', 'yearly', 'data/transit.json#stations[*].ridership?[metric=arl_passenger_arrival_daily_mean_2024]?.period|/^ปี (25\\d\\d)/|max|be', 'data/transit.json#meta.sources[id=SRC-TR-RAIL-ARL-DAILY].checkedOn', 'B', 'metric=arl_*', (DM, 'เฉลี่ยต่อวัน ปี 25##')),
         S('schedules', 'ตารางเดินรถเมล์ เรือ และรถไฟทางไกล (GTFS) · สนข.', 'Bus, boat and long-distance rail schedules (GTFS) · Office of Transport Policy', 'unknown', 'data/bus.json#meta.calendarDate', 'data/layer-srt.json#meta.checkedOn', 'A', 'station-modes', files=['data/boat.json']),
@@ -458,11 +498,12 @@ DEMOS = {
     ],
     'roadaccessibility': [
         S('street-network', 'เส้นถนนทั้งประเทศ · OpenStreetMap', 'Streets of the whole country · OpenStreetMap', 'round', 'data/index.json#input.osmReplicationTimestamp', None, 'A', 'count map answer', (DM, 'ใบรับของแต่ละรอบ')),
+        S('resident-people', 'คนรอบทำเล จากทะเบียนราษฎรที่ CityMETER · Resident ประมาณลงบ้าน', 'People around a place, of the civil register, placed in homes by CityMETER · Resident', 'round', 'data/access/index.json#asOf.people', None, 'A', 'count map answer', (DM, 'คนที่ขับรถมาถึงได้')),
         L('civil-register', 'population'), L('vehicles-new', 'vehicles-new'),
     ],
     'commercialdistrict': [
         S('neighbourhood-register', 'ย่านและขอบเขตย่าน · ทะเบียนย่านกลาง CityMETER', 'Neighbourhoods and their outlines · CityMETER central neighbourhood registry', 'round', 'data/neighborhoods.json#meta.review.on', 'data/neighborhoods.json#meta.registry.readOn', 'B', 'count map answer ranking', (DM, 'ทะเบียนย่านกลาง CityMETER'), files=['data/hood/*', 'data/character.json', 'data/admin-units.json']),
-        S('places-counted', 'ร้านและสถานที่ในย่าน 38 ชุดข้อมูล · เดโม CityMETER', 'Shops and places in a neighbourhood, 38 datasets · CityMETER demos', 'round', 'data/neighborhoods.json#datasets[id=tourism].dates.checkedOn', None, 'B', 'count map answer ranking rule:top-count rule:top-density rule:top-rare rule:top-share rule:ctr-high', (DM, '**Which datasets.** The 16 demos'), files=['data/around.json', 'data/profile.json']),
+        S('places-counted', 'ร้านและสถานที่ในย่าน 38 ชุดข้อมูล · เดโม CityMETER', 'Shops and places in a neighbourhood, 38 datasets · CityMETER demos', 'round', 'data/neighborhoods.json#datasets[id=tourism].dates.checkedOn', None, 'B', 'count map answer ranking rule:top-count rule:top-density rule:top-rare rule:top-share rule:ctr-high rule:one-centre', (DM, '**Which datasets.** The 16 demos'), files=['data/around.json', 'data/profile.json', 'data/areas.json']),
         S('condo-prices', 'ราคาประเมินห้องชุดในย่าน · กรมธนารักษ์ ผ่านทะเบียนวิจัย CityMETER', 'Appraisal prices of units in a neighbourhood · Treasury Department, through the CityMETER research register', 'round', 'data/neighborhoods.json#meta.condo.checkedOn', 'data/neighborhoods.json#meta.condo.readOn', 'B', 'nb-character', ('condominium:' + DM, 'esearch master'), files=['data/condo/*']),
         S('residents-model', 'คนอยู่รอบย่าน แบบจำลองจากทะเบียนราษฎร · กรมการปกครอง', 'Residents round a neighbourhood, modelled from the civil register · Department of Provincial Administration', 'monthly', 'data/people/meta.json#residents.populationMonth', None, 'A', 'nb-people rule:res-high rule:res-low', (AA + ':' + DM, 'The monthly population files')),
         S('residents-months', 'คนในย่านรายเดือน แบบจำลองจากทะเบียนราษฎร · กรมการปกครอง', 'Residents of a neighbourhood by month, modelled from the civil register · Department of Provincial Administration', 'monthly', 'data/residents/meta.json#end', None, 'A', 'residents-trend rule:inres-down rule:inres-up', (DM, 'Monthly residents inside the neighbourhood')),
@@ -470,7 +511,7 @@ DEMOS = {
         S('open-map', 'สวนและศาสนสถานในย่าน · OpenStreetMap', 'Parks and places of worship in a neighbourhood · OpenStreetMap', 'unknown', 'data/neighborhoods.json#meta.osm.date', None, 'A', 'nb-around', files=['data/parks.json']),
         *PLACE_HISTORY('data/places/meta.json', {'rail-riders': 'pressed:rail-riders hs:rail-riders', 'students': 'pressed:students-obec pressed:students-all hs:students-obec', 'uni-students': 'pressed:uni-students hs:uni-students', 'health': 'pressed:opd-visits pressed:ipd-cases', 'hotel-rooms': 'pressed:hotel-rooms', 'allocations': 'pressed:allocations'}),
         GUESTS('data/people/meta.json#gst.source.th', 'people=gst rule:gst-high'),
-        *NEARBY('data/nearby-proxies.json'), *PLACE_AREA(),
+        *NEARBY('data/nearby-proxies.json'), *PLACE_AREA(), L('openings', 'rule:draw-went'), L('visitors', 'rule:visit-swing'),
     ],
     'shoppingcenter': [
         S('venue-register', 'ศูนย์การค้าและสถานที่ค้าปลีก · ทะเบียนวิจัย CityMETER', 'Shopping centres and retail venues · CityMETER research register', 'round', 'data/venues.json#meta.asOf', None, 'B', 'count map answer ranking rule:comp-high rule:planned', (DM, 'ชุดข้อมูลจากทะเบียนวิจัย'), files=['data/details/*', 'data/directory/*', 'data/pending.json', 'data/admin-units.json']),
@@ -485,7 +526,7 @@ DEMOS = {
           r'data/lens-cards.json#rules[id=lao-high].basis.th|/\(อ่าน ([^)]*)\)/|date', 'B', 'rule:lao-high', (AA + ':' + DM, 'per fiscal year')),
         S('hatyai-flood', 'รายงานเหตุน้ำท่วมหาดใหญ่ · Thai PBS / ThaiHelp', 'Reports from the Hat Yai flood · Thai PBS / ThaiHelp', 'event', r'data/lens-cards.json#rules[id=hatyai-flood].th|/–(\d+ พ\.ย\. 25\d\d)/|date',
           r'data/lens-cards.json#rules[id=hatyai-flood].basis.th|/\(อ่าน ([^)]*)\)/|date', 'B', 'rule:hatyai-flood', (DM, '`hatyai-flood`')),
-        *NEARBY('data/nearby-proxies.json'), *PLACE_AREA(),
+        *NEARBY('data/nearby-proxies.json'), *PLACE_AREA(), L('openings', 'rule:rival-went'), L('visitors', 'rule:visit-swing'),
     ],
 }
 DEMOS[AA] = with_figures(DEMOS[AA])
@@ -495,7 +536,7 @@ for _name in ('apparel bank beautyclinic beautystores carservice cinematheatre f
     DEMOS[_name] = shop(_name)
 for _name, _offer in (('shophouserent', ('อาคารพาณิชย์ให้เช่า', 'Shophouses for rent')), ('shophousesale', ('อาคารพาณิชย์เสนอขาย', 'Shophouses for sale'))):
     DEMOS[_name] = [
-        S('listings', f'ประกาศ{_offer[0]} · ทะเบียนวิจัย CityMETER', f'{_offer[1]}, public listings · CityMETER research register', 'round', 'data/listings.json#meta.asOf', 'data/listings.json#meta.master.exportedOn', 'B', 'count map answer ranking', (DM, 'ชีตวิจัย')),
+        S('listings', f'ประกาศ{_offer[0]} · เว็บประกาศที่ทีมวิจัย CityMETER เก็บ', f'{_offer[1]}, public listings · listing sites, collected by the CityMETER research team', 'round', 'data/listings.json#meta.checkedRange[1]', 'data/listings.json#meta.asOf', 'B', 'count map answer ranking', (DM, 'ชีตวิจัย')),
         L('civil-register', 'population')]
 
 #: Evidence cards that blend several sources in one sentence: the page cannot tell which figure is in it, so its builder has to leave late figures out.
@@ -617,6 +658,8 @@ def build(repos, hub, name, on):
             row = {'id': e['source'] if e['source'] not in {r['id'] for r in rows} else f'{e["demo"]}-{e["source"]}', 'th': theirs['th'], 'en': theirs['en'], 'cycle': theirs['cycle'], 'newest': None, 'readOn': None,
                    'lateAfterDays': LATE[theirs['cycle']] if theirs['after'] is None else theirs['after'], 'lane': theirs['lane'], 'uses': e['uses'], 'of': {'demo': e['demo'], 'source': e['source']}}
             row |= {'why': theirs['why']} if theirs['why'] else {}
+            row |= {'files': e['files']} if e.get('files') else {}
+            taken |= set(e.get('files', []))
         else:
             row = own(repos, root, hub, name, e)
             taken |= {row['from'][k].split('#')[0] for k in ('newest', 'readOn') if k in row['from']} | set(e['files'])
@@ -644,7 +687,7 @@ def build(repos, hub, name, on):
     for f in sorted(reads(root)):
         if any(f == t or fnmatch.fnmatch(f, t) or fnmatch.fnmatch(t, f) for t in taken):
             continue
-        silent[f] = next((w for pat, w in NO_FIGURES if re.search(pat, f)), None)
+        silent[f] = FILES.get(name, {}).get(f) or next((w for pat, w in NO_FIGURES if re.search(pat, f)), None)
     dumb = [f for f, why in silent.items() if not why]
     need(not dumb, name, f'the page reads {", ".join(dumb)}, which no source speaks for: name them in `files` of a source, or in NO_FIGURES with the reason')
     doc = {'schema': SCHEMA, 'demo': name.split('/')[-1], 'builtOn': on, 'sources': rows}
