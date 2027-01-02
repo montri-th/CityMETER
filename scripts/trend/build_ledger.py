@@ -16,6 +16,7 @@ kind it cannot tell as null, with the reason. Nothing of the ledger is shown on 
 gate G-T3).
 
     python3 -I scripts/trend/build_ledger.py --sources DIR --round 2026-12 [--ref origin/main] [--at 2026-12-13T22:30+07:00]
+    python3 -I scripts/trend/build_ledger.py --sources DIR --round 2027-01 --add   # only the datasets that round lacks
     python3 -I scripts/trend/build_ledger.py --sources DIR --check   # re-read every round at its commits, rebuild, compare
     python3 -I scripts/trend/build_ledger.py --self-test             # the change rules on a synthetic pair of rounds
 
@@ -23,9 +24,9 @@ DIR holds a clone of every demo repository under the repository's name (montri-t
 `git show <commit>:<path>`, never from a working tree. The script writes docs/time-series/ledger/rounds/<round>.json,
 the record of the round, then rebuilds docs/time-series/ledger/<dataset>.json (citymeter-trend/1, kind S7) from every
 round. Provinces are read by code (a 3-letter province id, or the first two digits of a district or subdistrict code
-through the area index); four datasets whose rows carry only a province name look the name up, letter for letter, in
+through the area index); datasets whose rows carry only a province name look the name up, letter for letter, in
 the official list of 77 provinces (or the demo's own province table), and a name that is not there stays at country
-level. The ledger counts records in our data: a province with no record in a round is a measured zero of our data,
+level. A dataset that joins the ledger later has its first round then; its entry says when it was read (`takenAt`). The ledger counts records in our data: a province with no record in a round is a measured zero of our data,
 never a statement that the place has none.
 """
 import argparse
@@ -329,6 +330,101 @@ def a_university(r, A):
     return rows_result(rows), d['meta']
 
 
+def a_shops(r, A):
+    """The shop demos share one file: one row per listing of the research master, the province by its English name."""
+    d = r.json('data/shops.json')
+    if 'packed' in d:  # the largest one keeps its rows by column (js/rows.js of the demo)
+        pk, n = d['packed'], d['packed']['n']
+
+        def column(c):
+            if 'c' in c:
+                return [c['c']] * n
+            return [c['d'][j] for j in c['i']] if c.get('i') else c['v']
+        cols = {k: column(pk['cols'][k]) for k in ('id', 'province', 'status')}
+        data = list(zip(cols['id'], cols['province'], cols['status']))
+    else:
+        data = [(x['id'], x['province'], x['status']) for x in d['rows']]
+    rows = [(k, A.by_en.get(p) if p else None, st) for k, p, st in data]
+    assert len(rows) == d['meta']['records']
+    assert all(p is not None or not name for (_, p, _), (_, name, _) in zip(rows, data)), 'a province name that is not in the official list'
+    return rows_result(rows, by_name=sum(1 for _, name, _ in data if name)), d['meta']
+
+
+def a_marketfoodcourt(r, A):
+    d = r.json('data/markets.json')
+    prov = r.json('data/areas.json')['provinces']
+    abbr = [x[prov['fields'].index('abbr')] for x in prov['rows']]
+    f = {name: i for i, name in enumerate(d['fields'])}
+    rows = [(x[f['id']], A.check(at(abbr, x[f['p']])), at(d['statuses'], x[f['status']])) for x in d['rows']]
+    assert len(rows) == d['meta']['counts']['rows']
+    return rows_result(rows), d['meta']
+
+
+def a_condominium(r, A):
+    d = r.json('data/records.json')
+    rows = [(k, A.check(at(d['provinces'], d['cols']['p'][i])), None) for i, k in enumerate(d['cols']['id'])]
+    assert len(rows) == d['meta']['records']
+    return rows_result(rows), d['meta']
+
+
+def a_offers_by_place(r, A):
+    """Offers counted by the building or the estate they belong to: the demo keeps no id of a single offer."""
+    d = r.json('data/records.json')
+    c, totals = d['cols'], Counter()
+    for p, n in zip(c['p'], c['n']):
+        totals[A.check(at(d['provinces'], p))] += n
+    assert None not in totals and sum(totals.values()) == d['meta']['listings']
+    return {'totals': dict(totals), 'total': d['meta']['listings']}, d['meta']
+
+
+def a_landsale(r, A):
+    d = r.json('data/listings.json')
+    f = {name: i for i, name in enumerate(d['fields'])}
+    rows = [(x[f['id']], A.check(x[f['province']]), None) for x in d['rows']]
+    assert len(rows) == d['meta']['counts']['rows']
+    return rows_result(rows), d['meta']
+
+
+def a_shophouse(r, A):
+    d = r.json('data/listings.json')
+    rows = [(x['id'], A.check(x['province']), None) for x in d['rows']]
+    assert len(rows) == d['meta']['counts']['rows']
+    return rows_result(rows), d['meta']
+
+
+def a_landexpropriation(r, A):
+    d = r.json('data/landexpropriation.json')
+    f = {name: i for i, name in enumerate(d['cols'])}
+    # A decree that runs through several provinces belongs to none of them alone: it counts for the country only.
+    rows = [(x[f['id']], A.check(x[f['provinces']][0]) if len(x[f['provinces']]) == 1 else None, None) for x in d['rows']]
+    assert len(rows) == d['meta']['counts']['decrees']
+    return rows_result(rows), d['meta']
+
+
+def a_artsedutainment(r, A):
+    d = r.json('data/arts-edutainment.json')
+    rows = cols_rows(d, A)
+    assert len(rows) == d['meta']['rows']
+    return rows_result(rows), d['meta']
+
+
+def a_park(r, A):
+    d = r.json('data/parks.json')
+    rows = cols_rows(d, A, province_list=[p['id'] for p in d['provinces']])
+    assert len(rows) == d['meta']['records']
+    return rows_result(rows), d['meta']
+
+
+def a_temple(r, A):
+    d = r.json('data/places.json')
+    prov = r.json('data/areas.json')['provinces']
+    abbr = [x[prov['fields'].index('abbr')] for x in prov['rows']]
+    f = {name: i for i, name in enumerate(d['fields'])}
+    rows = [(x[f['key']], A.check(at(abbr, x[f['p']])), None) for x in d['rows']]
+    assert len(rows) == d['meta']['records']
+    return rows_result(rows), d['meta']
+
+
 def S(open_, closed, not_yet=()):
     return {'open': sorted(open_), 'closed': sorted(closed), 'notYet': sorted(not_yet)}
 
@@ -358,6 +454,36 @@ DATASETS = {
     'touristdestination': ('touristdestination', 'Tourist Destination', 'แหล่งท่องเที่ยว กิจกรรม และชุมชนในข้อมูลเดโม', 'Attractions, activities and communities in the demo data', a_touristdestination, None),
     'transit': ('transit', 'Transit', 'สถานีรถไฟฟ้าและรถไฟในข้อมูลเดโม', 'Rail stations in the demo data', a_transit, S({'operating'}, set(), {'construction'})),
     'university': ('university', 'University', 'หน่วยมหาวิทยาลัยรายจังหวัดในข้อมูลเดโม', 'University units by province in the demo data', a_university, None),
+    # joined in round 2027-01
+    'apparel': ('apparel', 'Apparel', 'รายการร้านเสื้อผ้าในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว', 'Apparel store listings in the demo data, province by the province name in the row', a_shops, S({'source_listed_not_field_verified'}, {'permanently closed'}, {'announced_not_open'})),
+    'bank': ('bank', 'Bank', 'รายการสาขาธนาคารในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว', 'Bank branch listings in the demo data, province by the province name in the row', a_shops, S({'source_listed_not_field_verified'}, {'permanently closed'}, {'announced_not_open'})),
+    'beautyclinic': ('beautyclinic', 'Beauty Clinic', 'รายการคลินิกความงามในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว', 'Beauty clinic listings in the demo data, province by the province name in the row', a_shops, S({'source_listed_not_field_verified'}, {'permanently closed'}, {'announced_not_open'})),
+    'beautystores': ('beautystores', 'Beauty Stores', 'รายการร้านเครื่องสำอางและความงามในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว', 'Beauty store listings in the demo data, province by the province name in the row', a_shops, S({'source_listed_not_field_verified'}, {'permanently closed'}, {'announced_not_open'})),
+    'carservice': ('carservice', 'Car Service', 'รายการศูนย์บริการรถยนต์ในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว', 'Car service listings in the demo data, province by the province name in the row', a_shops, S({'source_listed_not_field_verified'}, {'permanently closed'}, {'announced_not_open'})),
+    'cinematheatre': ('cinematheatre', 'Cinema and Theatre', 'รายการโรงภาพยนตร์และโรงละครในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว', 'Cinema and theatre listings in the demo data, province by the province name in the row', a_shops, S({'source_listed_not_field_verified'}, {'permanently closed'}, {'announced_not_open'})),
+    'furniture': ('furniture', 'Furniture and DIY', 'รายการร้านเฟอร์นิเจอร์ ของแต่งบ้าน และเครื่องครัวในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว', 'Furniture, home and kitchen store listings in the demo data, province by the province name in the row', a_shops, S({'source_listed_not_field_verified'}, {'permanently closed'}, {'announced_not_open'})),
+    'goldshops': ('goldshops', 'Gold Shops', 'รายการร้านทองในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว', 'Gold shop listings in the demo data, province by the province name in the row', a_shops, S({'source_listed_not_field_verified'}, {'permanently closed'}, {'announced_not_open'})),
+    'hobbystores': ('hobbystores', 'Hobby Stores', 'รายการร้านงานอดิเรกในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว', 'Hobby store listings in the demo data, province by the province name in the row', a_shops, S({'source_listed_not_field_verified'}, {'permanently closed'}, {'announced_not_open'})),
+    'massagespa': ('massagespa', 'Massage and Spa', 'รายการร้านนวด สปา และออนเซ็นในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว', 'Massage, spa and onsen listings in the demo data, province by the province name in the row', a_shops, S({'source_listed_not_field_verified'}, {'permanently closed'}, {'announced_not_open'})),
+    'nail': ('nail', 'Nail Salon', 'รายการร้านทำเล็บในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว', 'Nail salon listings in the demo data, province by the province name in the row', a_shops, S({'source_listed_not_field_verified'}, {'permanently closed'}, {'announced_not_open'})),
+    'nonbank': ('nonbank', 'Non-bank', 'รายการสาขานอนแบงก์ในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว', 'Non-bank branch listings in the demo data, province by the province name in the row', a_shops, S({'source_listed_not_field_verified'}, {'permanently closed'}, {'announced_not_open'})),
+    'pet': ('pet', 'Pet', 'รายการร้านและบริการสัตว์เลี้ยงในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว', 'Pet shop and service listings in the demo data, province by the province name in the row', a_shops, S({'source_listed_not_field_verified'}, {'permanently closed'}, {'announced_not_open'})),
+    'playground': ('playground', 'Playground', 'รายการสนามเด็กเล่นและศูนย์กิจกรรมครอบครัวในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว', 'Playground and family centre listings in the demo data, province by the province name in the row', a_shops, S({'source_listed_not_field_verified'}, {'permanently closed'}, {'announced_not_open'})),
+    'salonbarber': ('salonbarber', 'Salon and Barber', 'รายการร้านทำผมและบาร์เบอร์ในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว', 'Hair salon and barber listings in the demo data, province by the province name in the row', a_shops, S({'source_listed_not_field_verified'}, {'permanently closed'}, {'announced_not_open'})),
+    'sportstores': ('sportstores', 'Sport Stores', 'รายการร้านอุปกรณ์กีฬาในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว', 'Sports store listings in the demo data, province by the province name in the row', a_shops, S({'source_listed_not_field_verified'}, {'permanently closed'}, {'announced_not_open'})),
+    'marketfoodcourt': ('marketfoodcourt', 'Market and Food Court', 'ตลาดและศูนย์อาหารในข้อมูลเดโม', 'Markets and food courts in the demo data', a_marketfoodcourt,
+                        S({'operating_source_evidence', 'official_listing_not_field_verified'}, {'closed_source_evidence'}, {'future_project'})),
+    'condominium': ('condominium', 'Condominium', 'อาคารชุดในข้อมูลเดโม', 'Condominiums in the demo data', a_condominium, None),
+    'condorent': ('condorent', 'Condo for Rent', 'ประกาศให้เช่าห้องชุดในข้อมูลเดโม ตามจังหวัดของอาคาร', 'Condo rental offers in the demo data, by the province of the building', a_offers_by_place, None),
+    'condosale': ('condosale', 'Condo for Sale', 'ประกาศขายห้องชุดในข้อมูลเดโม ตามจังหวัดของอาคาร', 'Condo sale offers in the demo data, by the province of the building', a_offers_by_place, None),
+    'housesale': ('housesale', 'House for Sale', 'ประกาศขายบ้านในข้อมูลเดโม ตามจังหวัดของหมู่บ้านหรือตำบล', 'House sale offers in the demo data, by the province of the estate or subdistrict', a_offers_by_place, None),
+    'landsale': ('landsale', 'Land for Sale', 'ประกาศขายที่ดินในข้อมูลเดโม', 'Land sale offers in the demo data', a_landsale, None),
+    'shophouserent': ('shophouserent', 'Shophouse for Rent', 'ประกาศให้เช่าอาคารพาณิชย์ในข้อมูลเดโม', 'Shophouse rental offers in the demo data', a_shophouse, None),
+    'shophousesale': ('shophousesale', 'Shophouse for Sale', 'ประกาศขายอาคารพาณิชย์ในข้อมูลเดโม', 'Shophouse sale offers in the demo data', a_shophouse, None),
+    'landexpropriation': ('landexpropriation', 'Land Expropriation', 'พระราชกฤษฎีกาเวนคืนที่ดินในข้อมูลเดโม', 'Land expropriation decrees in the demo data', a_landexpropriation, None),
+    'artsedutainment': ('artsedutainment', 'Arts and Edutainment', 'สถานที่ศิลปะและแหล่งเรียนรู้ในข้อมูลเดโม', 'Arts and learning places in the demo data', a_artsedutainment, None),
+    'park': ('park', 'Park', 'สวนในทะเบียนของเดโม ทั้งที่นับและที่รอหลักฐาน', 'Parks in the demo register, counted or awaiting evidence', a_park, None),
+    'temple': ('temple', 'Temple', 'ศาสนสถานในทะเบียนของเดโม', 'Places of worship in the demo register', a_temple, None),
 }
 NOTES = {
     'company': 'ยอดรวมรายจังหวัดของเดโม ไม่มีรหัสรายการ จึงแยกชนิดการเปลี่ยนไม่ได้',
@@ -366,7 +492,12 @@ NOTES = {
     'restaurant': 'ข้อมูลของเดโมครอบคลุม 7 จังหวัด',
     'road': 'นับแถวช่วงถนนใน data/road.json (sections) ไม่ใช่ยอดระเบียนของทะเบียนวิจัย และไม่รวมยอดถนนท้องถิ่นรายจังหวัด',
     'shoppingcenter': 'จังหวัดจากรหัสจังหวัดของจุด ถ้าไม่มีใช้ชื่อจังหวัดในที่อยู่ตามรายชื่อทางการ',
+    'condorent': 'เดโมไม่เก็บรหัสของประกาศแต่ละใบ จึงแยกชนิดการเปลี่ยนไม่ได้ · นับทุกประกาศที่อ่าน รวมประกาศที่อาจเป็นห้องเดียวกัน (condosale และ housesale แบบเดียวกัน)',
+    'landexpropriation': 'พระราชกฤษฎีกาที่ผ่านหลายจังหวัดหรือยังไม่รู้จังหวัด นับเฉพาะทั้งประเทศ',
+    'park': 'นับทั้งทะเบียน จำนวนที่หน้าเว็บนับน้อยกว่านี้ เพราะนับเฉพาะสวนที่มีหลักฐานว่าเปิดให้ใช้',
 }
+# Demos that hold a value per area or per cell, not a register of records: their own series say how they change.
+NOT_A_REGISTER = {'population': 'จำนวนคนรายพื้นที่', 'resident': 'จำนวนคนรายพื้นที่และรายอาคาร', 'roadaccessibility': 'ค่าของช่องตารางทั่วประเทศ'}
 DEFINITION = 'v1'  # bump for a dataset whose adapter changes what one record is; the trend file then starts a segment
 DATE_KEYS = ('asOf', 'builtOn', 'readOn', 'checkedOn', 'snapshot', 'sheetReadOn', 'built', 'generatedAt', 'retrievedOn')
 
@@ -454,7 +585,9 @@ def changes_for(dataset, prev_round, rows, sources, A):
     if rows is None:
         return {'coverage': None, 'evidenced': None,
                 'basis': 'ข้อมูลเป็นยอดรวมรายจังหวัด ไม่มีรหัสรายการ จึงแยกชนิดการเปลี่ยนไม่ได้'}
-    entry = next(e for e in prev_round['datasets'] if e['id'] == dataset)
+    entry = next((e for e in prev_round['datasets'] if e['id'] == dataset), None)
+    if entry is None:
+        return {'coverage': None, 'evidenced': None, 'basis': 'รอบแรกของชุดนี้ในสมุด ไม่มีรอบก่อนให้เทียบ'}
     repo_name = DATASETS[dataset][0]
     _, prev_result, _ = read_dataset(sources, entry['commit'], dataset, A)
     cov, ev = classify(prev_result['rows'], rows, status)
@@ -464,21 +597,18 @@ def changes_for(dataset, prev_round, rows, sources, A):
     return {'coverage': cov, 'evidenced': ev, 'basis': basis}
 
 
+def add_to_round(sources, ref, rnd, taken_at, previous):
+    """The datasets a round lacks, read now: what the round already holds stays as it is, byte for byte."""
+    idx = rnd['areaIndex']
+    A = Areas(Repo(sources, idx['repository'].split('/')[1], idx['commit']).json(AREA_INDEX[1]))
+    have = {e['id'] for e in rnd['datasets']}
+    return {**rnd, 'datasets': rnd['datasets'] + read_entries(sources, ref, [d for d in DATASETS if d not in have], A, previous, taken_at)}
+
+
 def take_round(sources, ref, round_id, taken_at, previous):
     idx_repo = Repo(sources, AREA_INDEX[0], ref)
     A = Areas(idx_repo.json(AREA_INDEX[1]))
-    datasets = []
-    for dataset in DATASETS:
-        repo, result, meta = read_dataset(sources, ref, dataset, A)
-        summary, rows = summarise(result)
-        entry = {
-            'id': dataset, 'name': DATASETS[dataset][1], 'definition': DEFINITION,
-            'repository': f'{OWNER}/{repo.repo}', 'commit': repo.commit, 'version': version_of(repo, dataset),
-            'dataDates': data_dates(meta), 'reads': repo.reads, **summary,
-            'statusRule': DATASETS[dataset][5],
-            'changes': changes_for(dataset, previous, rows, sources, A),
-        }
-        datasets.append(entry)
+    datasets = read_entries(sources, ref, DATASETS, A, previous)
     return {
         'schema': SCHEMA, 'round': round_id, 'takenAt': taken_at,
         'about': 'สมุดรอบข้อมูลของครอบครัวเดโม CityMETER (แผนชุดเวลา TS-30 · ชุด S7): จำนวนระเบียนรายจังหวัดของข้อมูลทุกเดโม '
@@ -489,9 +619,26 @@ def take_round(sources, ref, round_id, taken_at, previous):
     }
 
 
+def read_entries(sources, ref, names, A, previous, taken_at=None):
+    datasets = []
+    for dataset in names:
+        repo, result, meta = read_dataset(sources, ref, dataset, A)
+        summary, rows = summarise(result)
+        entry = {
+            'id': dataset, 'name': DATASETS[dataset][1], 'definition': DEFINITION,
+            'repository': f'{OWNER}/{repo.repo}', 'commit': repo.commit, 'version': version_of(repo, dataset),
+            'dataDates': data_dates(meta), 'reads': repo.reads, **summary,
+            'statusRule': DATASETS[dataset][5],
+            'changes': changes_for(dataset, previous, rows, sources, A),
+        }
+        if taken_at:
+            entry['takenAt'] = taken_at
+        datasets.append(entry)
+    return datasets
+
 def trend_file(dataset, rounds):
     repo_name, name, th, en, _, _ = DATASETS[dataset]
-    entries = [(r['round'], r['takenAt'], next(e for e in r['datasets'] if e['id'] == dataset)) for r in rounds]
+    entries = [(r['round'], e.get('takenAt', r['takenAt']), e) for r in rounds for e in r['datasets'] if e['id'] == dataset]
     areas = sorted({p for _, _, e in entries for p in e['byArea']})
     points = {'TH': [[rid, e['total'], 'measured' if e['total'] else 'measured_zero'] for rid, _, e in entries]}
     for p in areas:
@@ -562,6 +709,7 @@ def rule_text(rule):
 def readme(rounds):
     """docs/time-series/ledger/README.md, rebuilt with every round so its numbers are the files' numbers."""
     last = rounds[-1]
+    later = [e for e in last['datasets'] if 'takenAt' in e]
     lines = [
         '# สมุดรอบข้อมูลรายเดือน · ชุด S7 (แผนชุดเวลา TS-30)',
         '',
@@ -571,7 +719,7 @@ def readme(rounds):
         '| เรื่อง | รายละเอียด |',
         '|---|---|',
         f"| รอบในสมุด | {len(rounds)} รอบ · ล่าสุด {last['round']} อ่าน {thai_time(last['takenAt'])} |",
-        '| แสดงบนหน้าเว็บ | ยังไม่แสดง จนครบ 3 รอบ (ด่าน G-T3) |',
+        '| แสดงบนหน้าเว็บ | ยังไม่แสดง จนชุดนั้นครบ 3 รอบ (ด่าน G-T3) |',
         '| ขอบเขต | 77 จังหวัดตามตารางพื้นที่ของครอบครัวเดโม (School `data/area-index.json`) และทั้งประเทศ (TH) |',
         '| นับอะไร | ระเบียนในข้อมูลของเดโม ไม่ใช่จำนวนในโลกจริง · จังหวัดที่ไม่มีระเบียนในรอบหนึ่งเป็นศูนย์ของข้อมูลเรา ไม่ใช่คำยืนยันว่าพื้นที่นั้นไม่มี |',
         '',
@@ -588,6 +736,7 @@ def readme(rounds):
         f"## ชุดข้อมูลรอบ {last['round']}",
         '',
         f"Observed fact · ที่มา: ไฟล์ข้อมูลของแต่ละเดโมที่ commit ในตาราง อ่าน {thai_time(last['takenAt'])} · ขอบเขต: จังหวัดและทั้งประเทศ",
+        *([''] + [f"{len(later)} ชุดเริ่มในรอบนี้ อ่าน {thai_time(later[0]['takenAt'])}: " + ' · '.join(e['name'] for e in later)] if later else []),
         '',
         '| ชุด | นับอะไร | ระเบียน | จังหวัดที่มี | ไม่ระบุจังหวัด | จังหวัดจากชื่อ | รุ่นและ commit | กติกาสถานะ |',
         '|---|---|---:|---:|---:|---:|---|---|',
@@ -606,8 +755,9 @@ def readme(rounds):
     ]
     for dataset, note in NOTES.items():
         lines.append(f'- `{dataset}`: {note}')
+    lines.append('- ไม่อยู่ในสมุดเพราะไม่ใช่ทะเบียนที่นับเป็นรายการ: ' + ' · '.join(f'`{k}` ({v})' for k, v in NOT_A_REGISTER.items()))
     lines += [
-        '- จังหวัดอ่านจากรหัส ยกเว้น Camera Shops และ Optical Shops ที่แถวมีแต่ชื่อจังหวัด Luxury Brands ที่ใช้ตารางจังหวัดของเดโมเอง และ Shopping Center ที่ไม่มีรหัสจังหวัดบางแถว: ใช้ชื่อเทียบรายชื่อทางการแบบตรงทุกตัวอักษร ชื่อที่ไม่ตรงนับเฉพาะทั้งประเทศ',
+        '- จังหวัดอ่านจากรหัส ยกเว้น Camera Shops, Optical Shops และเดโมร้าน 16 ชุดที่เริ่มในรอบ 2027-01 ซึ่งแถวมีแต่ชื่อจังหวัด Luxury Brands ที่ใช้ตารางจังหวัดของเดโมเอง และ Shopping Center ที่ไม่มีรหัสจังหวัดบางแถว: ใช้ชื่อเทียบรายชื่อทางการแบบตรงทุกตัวอักษร ชื่อที่ไม่ตรงนับเฉพาะทั้งประเทศ',
         '- Road ใช้อักษรย่อจังหวัดของตัวเอง สองจังหวัดต่างจากตารางพื้นที่ของครอบครัว (UTD แทน UTT · NRT แทน NST) สมุดแปลงผ่านรหัสจังหวัดของกรมการปกครอง',
         '',
         '## ไฟล์',
@@ -622,6 +772,7 @@ def readme(rounds):
         '```sh',
         '# DIR มี clone ของทุก repository เดโมของ montri-th ชื่อตาม repository',
         'python3 -I scripts/trend/build_ledger.py --sources DIR --round yyyy-mm      # อ่าน origin/main ของทุกเดโม',
+        'python3 -I scripts/trend/build_ledger.py --sources DIR --round yyyy-mm --add  # เติมเฉพาะชุดที่รอบนั้นยังไม่มี',
         'python3 -I scripts/trend/build_ledger.py --sources DIR --check              # อ่านทุกรอบซ้ำที่ commit เดิม แล้วเทียบไบต์',
         'python3 -I scripts/trend/build_ledger.py --self-test                        # กติกาแยกชนิดการเปลี่ยน',
         'node scripts/check-trend.mjs docs/time-series/ledger/*.json',
@@ -682,6 +833,7 @@ def main():
     ap.add_argument('--round', help='round id yyyy-mm')
     ap.add_argument('--ref', default='origin/main', help='ref of each demo repository to read (default origin/main)')
     ap.add_argument('--at', help='time of the read, ISO with offset (default now, Asia/Bangkok)')
+    ap.add_argument('--add', action='store_true', help='read only the datasets the round lacks; the rest of the round stays')
     ap.add_argument('--check', action='store_true', help='re-read every round at its commits and compare bytes')
     ap.add_argument('--self-test', action='store_true')
     a = ap.parse_args()
@@ -704,7 +856,11 @@ def main():
         ap.error('--round yyyy-mm is required')
     taken = a.at or dt.datetime.now(ICT).strftime('%Y-%m-%dT%H:%M+07:00')
     earlier = [r for r in rounds if r['round'] < a.round]
-    rnd = take_round(a.sources, a.ref, a.round, taken, earlier[-1] if earlier else None)
+    same = next((r for r in rounds if r['round'] == a.round), None)
+    if a.add and same is None:
+        ap.error(f'--add needs the round {a.round} in the ledger')
+    rnd = (add_to_round(a.sources, a.ref, same, taken, earlier[-1] if earlier else None) if a.add
+           else take_round(a.sources, a.ref, a.round, taken, earlier[-1] if earlier else None))
     ROUNDS.mkdir(parents=True, exist_ok=True)
     (ROUNDS / f'{a.round}.json').write_text(dump_round(rnd), 'utf-8')
     rounds = load_rounds()
@@ -729,6 +885,7 @@ def rebuild_round(sources, rnd, prev):
             'dataDates': data_dates(meta), 'reads': repo.reads, **summary,
             'statusRule': DATASETS[e['id']][5],
             'changes': changes_for(e['id'], prev, rows, sources, A),
+            **({'takenAt': e['takenAt']} if 'takenAt' in e else {}),
         })
     return {**{k: rnd[k] for k in ('schema', 'round', 'takenAt', 'about')},
             'areaIndex': {'repository': idx['repository'], 'commit': idx_repo.commit, 'reads': idx_repo.reads},

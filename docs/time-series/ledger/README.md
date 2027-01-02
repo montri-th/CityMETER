@@ -5,7 +5,7 @@
 | เรื่อง | รายละเอียด |
 |---|---|
 | รอบในสมุด | 2 รอบ · ล่าสุด 2027-01 อ่าน 1 ม.ค. 2570 18:04 น. |
-| แสดงบนหน้าเว็บ | ยังไม่แสดง จนครบ 3 รอบ (ด่าน G-T3) |
+| แสดงบนหน้าเว็บ | ยังไม่แสดง จนชุดนั้นครบ 3 รอบ (ด่าน G-T3) |
 | ขอบเขต | 77 จังหวัดตามตารางพื้นที่ของครอบครัวเดโม (School `data/area-index.json`) และทั้งประเทศ (TH) |
 | นับอะไร | ระเบียนในข้อมูลของเดโม ไม่ใช่จำนวนในโลกจริง · จังหวัดที่ไม่มีระเบียนในรอบหนึ่งเป็นศูนย์ของข้อมูลเรา ไม่ใช่คำยืนยันว่าพื้นที่นั้นไม่มี |
 
@@ -21,6 +21,8 @@
 ## ชุดข้อมูลรอบ 2027-01
 
 Observed fact · ที่มา: ไฟล์ข้อมูลของแต่ละเดโมที่ commit ในตาราง อ่าน 1 ม.ค. 2570 18:04 น. · ขอบเขต: จังหวัดและทั้งประเทศ
+
+28 ชุดเริ่มในรอบนี้ อ่าน 2 ม.ค. 2570 10:23 น.: Apparel · Bank · Beauty Clinic · Beauty Stores · Car Service · Cinema and Theatre · Furniture and DIY · Gold Shops · Hobby Stores · Massage and Spa · Nail Salon · Non-bank · Pet · Playground · Salon and Barber · Sport Stores · Market and Food Court · Condominium · Condo for Rent · Condo for Sale · House for Sale · Land for Sale · Shophouse for Rent · Shophouse for Sale · Land Expropriation · Arts and Edutainment · Park · Temple
 
 | ชุด | นับอะไร | ระเบียน | จังหวัดที่มี | ไม่ระบุจังหวัด | จังหวัดจากชื่อ | รุ่นและ commit | กติกาสถานะ |
 |---|---|---:|---:|---:|---:|---|---|
@@ -47,8 +49,36 @@ Observed fact · ที่มา: ไฟล์ข้อมูลของแต�
 | `touristdestination` Tourist Destination | แหล่งท่องเที่ยว กิจกรรม และชุมชนในข้อมูลเดโม | 16,849 | 77 | 0 | 0 | 0.3.20 · `b4a25e8` | — |
 | `transit` Transit | สถานีรถไฟฟ้าและรถไฟในข้อมูลเดโม | 305 | 17 | 0 | 0 | 0.5.19 · `c5aa962` | เปิด: `operating`<br>ยังไม่เปิด: `construction` |
 | `university` University | หน่วยมหาวิทยาลัยรายจังหวัดในข้อมูลเดโม | 303 | 68 | 0 | 0 | 0.1.51 · `afd89cf` | — |
+| `apparel` Apparel | รายการร้านเสื้อผ้าในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว | 3,338 | 76 | 32 | 3,306 | 0.3.13 · `045d0ca` | เปิด: `source_listed_not_field_verified`<br>ปิด: `permanently closed`<br>ยังไม่เปิด: `announced_not_open` |
+| `bank` Bank | รายการสาขาธนาคารในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว | 7,280 | 77 | 9 | 7,271 | 0.4.8 · `e6075a7` | เปิด: `source_listed_not_field_verified`<br>ปิด: `permanently closed`<br>ยังไม่เปิด: `announced_not_open` |
+| `beautyclinic` Beauty Clinic | รายการคลินิกความงามในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว | 1,323 | 74 | 5 | 1,318 | 0.3.13 · `06053b4` | เปิด: `source_listed_not_field_verified`<br>ปิด: `permanently closed`<br>ยังไม่เปิด: `announced_not_open` |
+| `beautystores` Beauty Stores | รายการร้านเครื่องสำอางและความงามในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว | 4,876 | 77 | 43 | 4,833 | 0.3.13 · `dd0966a` | เปิด: `source_listed_not_field_verified`<br>ปิด: `permanently closed`<br>ยังไม่เปิด: `announced_not_open` |
+| `carservice` Car Service | รายการศูนย์บริการรถยนต์ในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว | 5,961 | 77 | 40 | 5,921 | 0.3.14 · `70a4c31` | เปิด: `source_listed_not_field_verified`<br>ปิด: `permanently closed`<br>ยังไม่เปิด: `announced_not_open` |
+| `cinematheatre` Cinema and Theatre | รายการโรงภาพยนตร์และโรงละครในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว | 390 | 72 | 0 | 390 | 0.3.12 · `9c21454` | เปิด: `source_listed_not_field_verified`<br>ปิด: `permanently closed`<br>ยังไม่เปิด: `announced_not_open` |
+| `furniture` Furniture and DIY | รายการร้านเฟอร์นิเจอร์ ของแต่งบ้าน และเครื่องครัวในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว | 4,301 | 77 | 0 | 4,301 | 0.3.14 · `f522e89` | เปิด: `source_listed_not_field_verified`<br>ปิด: `permanently closed`<br>ยังไม่เปิด: `announced_not_open` |
+| `goldshops` Gold Shops | รายการร้านทองในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว | 2,953 | 77 | 0 | 2,953 | 0.3.13 · `c5a5ea1` | เปิด: `source_listed_not_field_verified`<br>ปิด: `permanently closed`<br>ยังไม่เปิด: `announced_not_open` |
+| `hobbystores` Hobby Stores | รายการร้านงานอดิเรกในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว | 3,329 | 77 | 7 | 3,322 | 0.3.13 · `fbe0f71` | เปิด: `source_listed_not_field_verified`<br>ปิด: `permanently closed`<br>ยังไม่เปิด: `announced_not_open` |
+| `massagespa` Massage and Spa | รายการร้านนวด สปา และออนเซ็นในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว | 1,703 | 47 | 14 | 1,689 | 0.3.12 · `345cd9f` | เปิด: `source_listed_not_field_verified`<br>ปิด: `permanently closed`<br>ยังไม่เปิด: `announced_not_open` |
+| `nail` Nail Salon | รายการร้านทำเล็บในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว | 315 | 27 | 14 | 301 | 0.3.12 · `ec2abd2` | เปิด: `source_listed_not_field_verified`<br>ปิด: `permanently closed`<br>ยังไม่เปิด: `announced_not_open` |
+| `nonbank` Non-bank | รายการสาขานอนแบงก์ในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว | 24,838 | 77 | 0 | 24,838 | 0.1.7 · `2586b4a` | เปิด: `source_listed_not_field_verified`<br>ปิด: `permanently closed`<br>ยังไม่เปิด: `announced_not_open` |
+| `pet` Pet | รายการร้านและบริการสัตว์เลี้ยงในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว | 883 | 51 | 59 | 824 | 0.3.12 · `dcfe7bf` | เปิด: `source_listed_not_field_verified`<br>ปิด: `permanently closed`<br>ยังไม่เปิด: `announced_not_open` |
+| `playground` Playground | รายการสนามเด็กเล่นและศูนย์กิจกรรมครอบครัวในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว | 574 | 44 | 4 | 570 | 0.3.13 · `92a0c07` | เปิด: `source_listed_not_field_verified`<br>ปิด: `permanently closed`<br>ยังไม่เปิด: `announced_not_open` |
+| `salonbarber` Salon and Barber | รายการร้านทำผมและบาร์เบอร์ในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว | 822 | 44 | 30 | 792 | 0.3.13 · `893483f` | เปิด: `source_listed_not_field_verified`<br>ปิด: `permanently closed`<br>ยังไม่เปิด: `announced_not_open` |
+| `sportstores` Sport Stores | รายการร้านอุปกรณ์กีฬาในข้อมูลเดโม จังหวัดตามชื่อจังหวัดในแถว | 1,099 | 53 | 4 | 1,095 | 0.3.13 · `1aeacbb` | เปิด: `source_listed_not_field_verified`<br>ปิด: `permanently closed`<br>ยังไม่เปิด: `announced_not_open` |
+| `marketfoodcourt` Market and Food Court | ตลาดและศูนย์อาหารในข้อมูลเดโม | 4,361 | 77 | 25 | 0 | 0.1.15 · `717cdca` | เปิด: `official_listing_not_field_verified` · `operating_source_evidence`<br>ปิด: `closed_source_evidence`<br>ยังไม่เปิด: `future_project` |
+| `condominium` Condominium | อาคารชุดในข้อมูลเดโม | 8,559 | 51 | 0 | 0 | 0.3.4 · `c1ca929` | — |
+| `condorent` Condo for Rent | ประกาศให้เช่าห้องชุดในข้อมูลเดโม ตามจังหวัดของอาคาร | 11,999 | 28 | 0 | 0 | 0.1.0 · `2dbf3cd` | — |
+| `condosale` Condo for Sale | ประกาศขายห้องชุดในข้อมูลเดโม ตามจังหวัดของอาคาร | 10,372 | 34 | 0 | 0 | 0.1.0 · `b8b1497` | — |
+| `housesale` House for Sale | ประกาศขายบ้านในข้อมูลเดโม ตามจังหวัดของหมู่บ้านหรือตำบล | 10,712 | 72 | 0 | 0 | 0.1.0 · `515e07f` | — |
+| `landsale` Land for Sale | ประกาศขายที่ดินในข้อมูลเดโม | 5,249 | 76 | 0 | 0 | 0.1.2 · `7125607` | — |
+| `shophouserent` Shophouse for Rent | ประกาศให้เช่าอาคารพาณิชย์ในข้อมูลเดโม | 1,280 | 63 | 0 | 0 | 0.3.6 · `9009625` | — |
+| `shophousesale` Shophouse for Sale | ประกาศขายอาคารพาณิชย์ในข้อมูลเดโม | 2,317 | 77 | 0 | 0 | 0.3.6 · `efd862f` | — |
+| `landexpropriation` Land Expropriation | พระราชกฤษฎีกาเวนคืนที่ดินในข้อมูลเดโม | 1,817 | 77 | 857 | 0 | 0.5.6 · `7ab9705` | — |
+| `artsedutainment` Arts and Edutainment | สถานที่ศิลปะและแหล่งเรียนรู้ในข้อมูลเดโม | 1,307 | 76 | 2 | 0 | 0.1.15 · `8b45250` | — |
+| `park` Park | สวนในทะเบียนของเดโม ทั้งที่นับและที่รอหลักฐาน | 2,722 | 77 | 0 | 0 | 0.3.8 · `258e8d4` | — |
+| `temple` Temple | ศาสนสถานในทะเบียนของเดโม | 53,045 | 77 | 37 | 0 | 0.2.12 · `e8ba397` | — |
 
-รวม 23 ชุด 1,873,676 ระเบียน (ห้ามอ่านเป็นยอดรวมของเมือง เพราะแต่ละชุดนับคนละสิ่ง)
+รวม 51 ชุด 2,051,401 ระเบียน (ห้ามอ่านเป็นยอดรวมของเมือง เพราะแต่ละชุดนับคนละสิ่ง)
 
 ## ข้อจำกัดที่ต้องรู้
 
@@ -58,7 +88,11 @@ Observed fact · ที่มา: ไฟล์ข้อมูลของแต�
 - `restaurant`: ข้อมูลของเดโมครอบคลุม 7 จังหวัด
 - `road`: นับแถวช่วงถนนใน data/road.json (sections) ไม่ใช่ยอดระเบียนของทะเบียนวิจัย และไม่รวมยอดถนนท้องถิ่นรายจังหวัด
 - `shoppingcenter`: จังหวัดจากรหัสจังหวัดของจุด ถ้าไม่มีใช้ชื่อจังหวัดในที่อยู่ตามรายชื่อทางการ
-- จังหวัดอ่านจากรหัส ยกเว้น Camera Shops และ Optical Shops ที่แถวมีแต่ชื่อจังหวัด Luxury Brands ที่ใช้ตารางจังหวัดของเดโมเอง และ Shopping Center ที่ไม่มีรหัสจังหวัดบางแถว: ใช้ชื่อเทียบรายชื่อทางการแบบตรงทุกตัวอักษร ชื่อที่ไม่ตรงนับเฉพาะทั้งประเทศ
+- `condorent`: เดโมไม่เก็บรหัสของประกาศแต่ละใบ จึงแยกชนิดการเปลี่ยนไม่ได้ · นับทุกประกาศที่อ่าน รวมประกาศที่อาจเป็นห้องเดียวกัน (condosale และ housesale แบบเดียวกัน)
+- `landexpropriation`: พระราชกฤษฎีกาที่ผ่านหลายจังหวัดหรือยังไม่รู้จังหวัด นับเฉพาะทั้งประเทศ
+- `park`: นับทั้งทะเบียน จำนวนที่หน้าเว็บนับน้อยกว่านี้ เพราะนับเฉพาะสวนที่มีหลักฐานว่าเปิดให้ใช้
+- ไม่อยู่ในสมุดเพราะไม่ใช่ทะเบียนที่นับเป็นรายการ: `population` (จำนวนคนรายพื้นที่) · `resident` (จำนวนคนรายพื้นที่และรายอาคาร) · `roadaccessibility` (ค่าของช่องตารางทั่วประเทศ)
+- จังหวัดอ่านจากรหัส ยกเว้น Camera Shops, Optical Shops และเดโมร้าน 16 ชุดที่เริ่มในรอบ 2027-01 ซึ่งแถวมีแต่ชื่อจังหวัด Luxury Brands ที่ใช้ตารางจังหวัดของเดโมเอง และ Shopping Center ที่ไม่มีรหัสจังหวัดบางแถว: ใช้ชื่อเทียบรายชื่อทางการแบบตรงทุกตัวอักษร ชื่อที่ไม่ตรงนับเฉพาะทั้งประเทศ
 - Road ใช้อักษรย่อจังหวัดของตัวเอง สองจังหวัดต่างจากตารางพื้นที่ของครอบครัว (UTD แทน UTT · NRT แทน NST) สมุดแปลงผ่านรหัสจังหวัดของกรมการปกครอง
 
 ## ไฟล์
@@ -73,6 +107,7 @@ Observed fact · ที่มา: ไฟล์ข้อมูลของแต�
 ```sh
 # DIR มี clone ของทุก repository เดโมของ montri-th ชื่อตาม repository
 python3 -I scripts/trend/build_ledger.py --sources DIR --round yyyy-mm      # อ่าน origin/main ของทุกเดโม
+python3 -I scripts/trend/build_ledger.py --sources DIR --round yyyy-mm --add  # เติมเฉพาะชุดที่รอบนั้นยังไม่มี
 python3 -I scripts/trend/build_ledger.py --sources DIR --check              # อ่านทุกรอบซ้ำที่ commit เดิม แล้วเทียบไบต์
 python3 -I scripts/trend/build_ledger.py --self-test                        # กติกาแยกชนิดการเปลี่ยน
 node scripts/check-trend.mjs docs/time-series/ledger/*.json
